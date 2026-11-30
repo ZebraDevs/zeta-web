@@ -1,0 +1,16 @@
+import { Canvas, Meta, Description, ArgTypes, Title } from "@storybook/blocks";
+import * as ScreenHeaderBar from "./screen-header-bar.stories";
+
+<Meta of={ScreenHeaderBar} title="Screen Header Bar" />
+
+<Title />
+
+<Description of="zeta-screen-header-bar" />
+<Canvas of={ScreenHeaderBar.ScreenHeaderBar} />
+<ArgTypes of="zeta-screen-header-bar" />
+
+# Root screen
+
+Turn off `showLeadingIcon` on a root screen with nowhere to go back to.
+
+<Canvas of={ScreenHeaderBar.RootScreen} />
