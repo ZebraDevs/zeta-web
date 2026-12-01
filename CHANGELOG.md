@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.6](https://github.com/ZebraDevs/zeta-web/compare/zeta-web-v1.5.5...zeta-web-v1.5.6) (2026-12-01)
+
+
+### ⛓️ Dependencies
+
+* bump @storybook/test-runner from 0.26.0 to 0.26.1 in the dev-dependencies group ([#331](https://github.com/ZebraDevs/zeta-web/issues/331)) ([e8ebf95](https://github.com/ZebraDevs/zeta-web/commit/e8ebf9527c7d1ff2d7b9228a1934251a0df5da02))
+* bump cross-spawn from 7.0.6 to 7.1.2 ([#339](https://github.com/ZebraDevs/zeta-web/issues/339)) ([287edc9](https://github.com/ZebraDevs/zeta-web/commit/287edc95dd9e64c5bf7b2434bf77cbff3c741ac5))
+* Update zeta-icons ([#337](https://github.com/ZebraDevs/zeta-web/issues/337)) ([a1c338a](https://github.com/ZebraDevs/zeta-web/commit/a1c338ad2d9396d4ffddbeb0b4f2a4766b8b38be))
+
 ## [1.5.5](https://github.com/ZebraDevs/zeta-web/compare/zeta-web-v1.5.4...zeta-web-v1.5.5) (2026-11-26)
 
 
