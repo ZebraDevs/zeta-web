@@ -14,6 +14,9 @@ export class ZetaDroppable extends Contourable(LitElement) {
   /** Controls the open state of the droppable. */
   @property({ type: Boolean, reflect: true }) open: boolean = false;
 
+  /** Tightens the inset of the panel, for a menu that has to fit a rail that cannot spare the room. */
+  @property({ type: Boolean, reflect: true }) compact: boolean = false;
+
   /** Controls whether the droppable is fit to the width of the anchor */
   @property({ type: Boolean }) matchParentWidth: boolean = false;
 

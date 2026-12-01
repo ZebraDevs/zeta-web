@@ -13,33 +13,123 @@ Source: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-Sys
     - Template/Dropdown/Trigger Component/Button (INSTANCE)
   - Template/Dropdown/Dropdown Menu (INSTANCE)
 
+### Dimensions (measured in Figma)
+
+| Layer                                                 | Width | Height | Sizing (H / V) | Auto layout                 |
+| ----------------------------------------------------- | ----- | ------ | -------------- | --------------------------- |
+| Template/Dropdown                                     | 76    | 36     | HUG / HUG      | VERTICAL, — / —             |
+| Trigger Component                                     | 76    | 36     | HUG / HUG      | VERTICAL, — / —             |
+| Trigger Component/Button                              | 76    | 36     | HUG / FIXED    | HORIZONTAL, CENTER / CENTER |
+| Trigger Component/Button/Label                        | 52    | 20     | HUG / HUG      | HORIZONTAL, CENTER / CENTER |
+| Trigger Component/Button/Label/Label (text: "Button") | 44    | 20     | HUG / HUG      | —                           |
+
 ### Resolved tokens (default variant: Open=false, Position=bottom, Align=left)
 
-| Layer                                      | Field          | Raw     | Token                                  |
-| ------------------------------------------ | -------------- | ------- | -------------------------------------- |
-| Template/Dropdown                          | itemSpacing    | 10      | —                                      |
-| Template/Dropdown/Trigger Component        | itemSpacing    | 10      | —                                      |
-| Template/Dropdown/Trigger Component/Button | height         | 36      | control.sm                             |
-| Template/Dropdown/Trigger Component/Button | fill[0]        | #1f69ff | interactive.primary.background.default |
-| Template/Dropdown/Trigger Component/Button | stroke[0]      | #1f69ff | interactive.primary.border.default     |
-| Template/Dropdown/Trigger Component/Button | cornerRadius   | 4       | radius.element-sm                      |
-| Template/Dropdown/Trigger Component/Button | strokeWeight   | 0       | stroke.base                            |
-| Template/Dropdown/Trigger Component/Button | padding.left   | 12      | space.md                               |
-| Template/Dropdown/Trigger Component/Button | padding.right  | 12      | space.md                               |
-| Template/Dropdown/Trigger Component/Button | padding.top    | 4       | space.2xs                              |
-| Template/Dropdown/Trigger Component/Button | padding.bottom | 4       | space.2xs                              |
+| Layer                                | Field          | Raw     | Token                                  |
+| ------------------------------------ | -------------- | ------- | -------------------------------------- |
+| Template/Dropdown                    | itemSpacing    | 10      | —                                      |
+| Trigger Component                    | itemSpacing    | 10      | —                                      |
+| Trigger Component/Button             | height         | 36      | control.sm                             |
+| Trigger Component/Button             | fill[0]        | #1f69ff | interactive.primary.background.default |
+| Trigger Component/Button             | stroke[0]      | #1f69ff | interactive.primary.border.default     |
+| Trigger Component/Button             | cornerRadius   | 4       | radius.element-sm                      |
+| Trigger Component/Button             | strokeWeight   | 0       | stroke.base                            |
+| Trigger Component/Button             | padding.left   | 12      | space.md                               |
+| Trigger Component/Button             | padding.right  | 12      | space.md                               |
+| Trigger Component/Button             | padding.top    | 4       | space.2xs                              |
+| Trigger Component/Button             | padding.bottom | 4       | space.2xs                              |
+| Trigger Component/Button/Label       | padding.left   | 4       | space.2xs                              |
+| Trigger Component/Button/Label       | padding.right  | 4       | space.2xs                              |
+| Trigger Component/Button/Label/Label | fill[0]        | #ffffff | interactive.primary.foreground.default |
+| Trigger Component/Button/Label/Label | fontSize       | 14      | label.medium.font size                 |
+| Trigger Component/Button/Label/Label | lineHeight     | 20      | label.medium.line height               |
+| Trigger Component/Button/Label/Label | letterSpacing  | 0       | label.medium.letter spacing            |
 
 ### Token changes by property
 
-| Property | Value | Layer                           | Field          | Token             |
-| -------- | ----- | ------------------------------- | -------------- | ----------------- |
-| Open     | true  | Template/Dropdown/Dropdown Menu | fill[0]        | surface.menu      |
-| Open     | true  | Template/Dropdown/Dropdown Menu | cornerRadius   | radius.element-md |
-| Open     | true  | Template/Dropdown/Dropdown Menu | itemSpacing    | space.3xs         |
-| Open     | true  | Template/Dropdown/Dropdown Menu | padding.left   | space.card        |
-| Open     | true  | Template/Dropdown/Dropdown Menu | padding.right  | space.card        |
-| Open     | true  | Template/Dropdown/Dropdown Menu | padding.top    | space.card        |
-| Open     | true  | Template/Dropdown/Dropdown Menu | padding.bottom | space.card        |
+| Property | Value | Layer                                                                                          | Field          | Token                                  |
+| -------- | ----- | ---------------------------------------------------------------------------------------------- | -------------- | -------------------------------------- |
+| Open     | true  | Template/Dropdown/Dropdown Menu                                                                | fill[0]        | surface.overlay                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu                                                                | cornerRadius   | radius.element-md                      |
+| Open     | true  | Template/Dropdown/Dropdown Menu                                                                | itemSpacing    | space.3xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu                                                                | padding.left   | space.card                             |
+| Open     | true  | Template/Dropdown/Dropdown Menu                                                                | padding.right  | space.card                             |
+| Open     | true  | Template/Dropdown/Dropdown Menu                                                                | padding.top    | space.card                             |
+| Open     | true  | Template/Dropdown/Dropdown Menu                                                                | padding.bottom | space.card                             |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content                                                        | itemSpacing    | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]                                           | height         | control.md                             |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]                                           | fill[0]        | interactive.ghost.background.default   |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]                                           | cornerRadius   | radius.sm                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]                                           | itemSpacing    | space.sm                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]                                           | padding.left   | space.md                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]                                           | padding.right  | space.md                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]                                           | padding.top    | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]                                           | padding.bottom | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]/Leading Icon                              | width          | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]/Leading Icon/Verified                     | width          | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]/Leading Icon/Verified                     | height         | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]/Leading Icon/Verified/Icon                | fill[0]        | interactive.neutral.foreground.default |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]/Label                                     | padding.left   | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]/Label                                     | padding.right  | space.xl                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]/Label/Label                               | fill[0]        | interactive.neutral.foreground.default |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]/Label/Label                               | fontSize       | label.medium.font size                 |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]/Label/Label                               | lineHeight     | label.medium.line height               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[1]/Label/Label                               | letterSpacing  | label.medium.letter spacing            |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]                                           | height         | control.md                             |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]                                           | fill[0]        | interactive.ghost.background.default   |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]                                           | cornerRadius   | radius.sm                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]                                           | itemSpacing    | space.sm                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]                                           | padding.left   | space.md                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]                                           | padding.right  | space.md                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]                                           | padding.top    | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]                                           | padding.bottom | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]/Leading Icon                              | width          | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]/Leading Icon/Verified                     | width          | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]/Leading Icon/Verified                     | height         | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]/Leading Icon/Verified/Icon                | fill[0]        | interactive.neutral.foreground.default |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]/Label                                     | padding.left   | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]/Label                                     | padding.right  | space.xl                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]/Label/Label                               | fill[0]        | interactive.neutral.foreground.default |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]/Label/Label                               | fontSize       | label.medium.font size                 |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]/Label/Label                               | lineHeight     | label.medium.line height               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Menu Item[2]/Label/Label                               | letterSpacing  | label.medium.letter spacing            |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container                                         | itemSpacing    | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]                            | height         | control.md                             |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]                            | fill[0]        | interactive.ghost.background.default   |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]                            | cornerRadius   | radius.sm                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]                            | itemSpacing    | space.sm                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]                            | padding.left   | space.md                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]                            | padding.right  | space.md                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]                            | padding.top    | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]                            | padding.bottom | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]/Leading Icon               | width          | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]/Leading Icon/Verified      | width          | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]/Leading Icon/Verified      | height         | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]/Leading Icon/Verified/Icon | fill[0]        | interactive.neutral.foreground.default |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]/Label                      | padding.left   | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]/Label                      | padding.right  | space.xl                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]/Label/Label                | fill[0]        | interactive.neutral.foreground.default |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]/Label/Label                | fontSize       | label.medium.font size                 |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]/Label/Label                | lineHeight     | label.medium.line height               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[1]/Label/Label                | letterSpacing  | label.medium.letter spacing            |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]                            | height         | control.md                             |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]                            | fill[0]        | interactive.ghost.background.default   |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]                            | cornerRadius   | radius.sm                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]                            | itemSpacing    | space.sm                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]                            | padding.left   | space.md                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]                            | padding.right  | space.md                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]                            | padding.top    | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]                            | padding.bottom | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]/Leading Icon               | width          | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]/Leading Icon/Verified      | width          | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]/Leading Icon/Verified      | height         | control.icon-sm                        |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]/Leading Icon/Verified/Icon | fill[0]        | interactive.neutral.foreground.default |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]/Label                      | padding.left   | space.2xs                              |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]/Label                      | padding.right  | space.xl                               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]/Label/Label                | fill[0]        | interactive.neutral.foreground.default |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]/Label/Label                | fontSize       | label.medium.font size                 |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]/Label/Label                | lineHeight     | label.medium.line height               |
+| Open     | true  | Template/Dropdown/Dropdown Menu/Content/Slot Container/Menu Item[2]/Label/Label                | letterSpacing  | label.medium.letter spacing            |
 
 ## Menu Item
 
@@ -68,7 +158,7 @@ A single row inside a Dropdown Menu, with a leading element, a label and an opti
 | Label           | text           | Menu Item | The option's name. The row fills the menu's width and the text neither wraps nor truncates, so a long label widens the entire menu.                                                                            |
 | Leading Element | true           | true      | Shows the leading element: the Icon, the Checkbox or Radio Button, or the slot.                                                                                                                                |
 | Leading Element | false          | -         | Hides it and the label shifts to the leading edge. A menu mixing rows with and without it loses the alignment that makes a list scannable.                                                                     |
-| Trailing Icon   | false          | true      | No trailing icon.                                                                                                                                                                                              |
+| Trailing Icon   | false          | true      | —                                                                                                                                                                                                              |
 | Trailing Icon   | true           | -         | Adds an icon at the trailing edge, for a submenu arrow or an external-link mark. The label already reserves room on that side, so it takes space from the text.                                                |
 
 ### States & Triggers
@@ -133,14 +223,14 @@ A single row inside a Dropdown Menu, with a leading element, a label and an opti
 | Property                   | Type              | Description                                                                                                                                                                                                                                                                                                                                        |
 | -------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Width                      | Fill              | Fills the menu that holds it, drawn at 221px. The row never hugs its label, so the menu's width sets it.                                                                                                                                                                                                                                           |
-| Height                     | Fixed             | 40px on control/md at every variant.                                                                                                                                                                                                                                                                                                               |
-| Padding                    | Fixed per Type    | 4px (space/2xs) top and bottom, 12px (space/md) left and right. Checkbox and radio rows use none (space/none) on the leading side, so the 40px control starts at the edge and its box lines up with an Icon row's glyph.                                                                                                                           |
-| Gap                        | Fixed             | 8px (space/sm) between the leading element, the label and the trailing icon. Checkbox and radio rows use none (space/none), because the control's 40px target already spaces the label.                                                                                                                                                            |
-| Label inset                | Fixed             | The label wrapper adds 4px (space/xs) on its leading edge and reserves 24px (space/xl) on its trailing edge, which keeps labels clear of a trailing icon even when one is not shown.                                                                                                                                                               |
+| Height                     | Fixed             | control/md at every variant.                                                                                                                                                                                                                                                                                                                       |
+| Padding                    | Fixed per Type    | space/2xs top and bottom, space/md left and right. Checkbox and radio rows use space/none on the leading side, so the 40px control starts at the edge and its box lines up with an Icon row's glyph.                                                                                                                                               |
+| Gap                        | Fixed             | space/sm between the leading element, the label and the trailing icon. Checkbox and radio rows use space/none, because the control's 40px target already spaces the label.                                                                                                                                                                         |
+| Label inset                | Fixed             | The label wrapper adds space/xs on its leading edge and reserves space/xl on its trailing edge, which keeps labels clear of a trailing icon even when one is not shown.                                                                                                                                                                            |
 | Radius                     | Fixed per Rounded | radius/none when false, radius/sm when true.                                                                                                                                                                                                                                                                                                       |
 | Leading and trailing icons | Fixed             | Both 16px Icon instances at Size=small with Framed off. Checkbox and radio rows lead with a 40px control instead.                                                                                                                                                                                                                                  |
 | Border                     | Fixed per State   | None at rest. Focus and selected focus add a 1px ring on border/focus, drawn on all four edges inside the row.                                                                                                                                                                                                                                     |
-| Label type                 | Fixed             | label/medium (14/20), IBM Plex Sans Medium.                                                                                                                                                                                                                                                                                                        |
+| Label type                 | Fixed             | label/medium.                                                                                                                                                                                                                                                                                                                                      |
 | Colour                     | Theming           | Backgrounds come from the interactive/ghost family: transparent at rest, 5 percent on hover, a 10 percent brand tint on selected, and transparent again on focus and disabled. The label is interactive/neutral/foreground/default, foreground/primary when selected (the same colour), and interactive/neutral/foreground/disabled when disabled. |
 
 ### Layer structure
@@ -152,52 +242,92 @@ A single row inside a Dropdown Menu, with a leading element, a label and an opti
   - Menu Item/Trailing Icon (INSTANCE, icon: chevron_right)
   - Menu Item/Leading Slot (SLOT)
 
+### Dimensions (measured in Figma)
+
+| Layer                           | Width | Height | Sizing (H / V) | Auto layout                 |
+| ------------------------------- | ----- | ------ | -------------- | --------------------------- |
+| Menu Item                       | 221   | 40     | FIXED / FIXED  | HORIZONTAL, CENTER / CENTER |
+| Leading Icon                    | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —             |
+| Leading Icon/Verified           | 16    | 16     | FILL / FILL    | —                           |
+| Leading Icon/Verified/Icon      | 16    | 16     | —              | —                           |
+| Label                           | 173   | 20     | FILL / HUG     | HORIZONTAL, — / CENTER      |
+| Label/Label (text: "Menu Item") | 70    | 20     | HUG / HUG      | —                           |
+
 ### Resolved tokens (default variant: State=Default, Type=Icon, Rounded=false)
 
-| Layer                  | Field          | Raw       | Token                                  |
-| ---------------------- | -------------- | --------- | -------------------------------------- |
-| Menu Item              | height         | 40        | control.md                             |
-| Menu Item              | fill[0]        | #0c0d0e00 | interactive.ghost.background.default   |
-| Menu Item              | cornerRadius   | 0         | radius.none                            |
-| Menu Item              | itemSpacing    | 8         | space.sm                               |
-| Menu Item              | padding.left   | 12        | space.md                               |
-| Menu Item              | padding.right  | 12        | space.md                               |
-| Menu Item              | padding.top    | 4         | space.2xs                              |
-| Menu Item              | padding.bottom | 4         | space.2xs                              |
-| Menu Item/Leading Icon | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
-| Menu Item/Label        | padding.left   | 4         | space.2xs                              |
-| Menu Item/Label        | padding.right  | 24        | space.xl                               |
-| Menu Item/Label/Label  | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
-| Menu Item/Label/Label  | fontSize       | 14        | label.medium.font size                 |
-| Menu Item/Label/Label  | lineHeight     | 20        | label.medium.line height               |
-| Menu Item/Label/Label  | letterSpacing  | 0         | label.medium.letter spacing            |
+| Layer                      | Field          | Raw       | Token                                  |
+| -------------------------- | -------------- | --------- | -------------------------------------- |
+| Menu Item                  | height         | 40        | control.md                             |
+| Menu Item                  | fill[0]        | #0c0d0e00 | interactive.ghost.background.default   |
+| Menu Item                  | cornerRadius   | 0         | radius.none                            |
+| Menu Item                  | itemSpacing    | 8         | space.sm                               |
+| Menu Item                  | padding.left   | 12        | space.md                               |
+| Menu Item                  | padding.right  | 12        | space.md                               |
+| Menu Item                  | padding.top    | 4         | space.2xs                              |
+| Menu Item                  | padding.bottom | 4         | space.2xs                              |
+| Leading Icon               | width          | 16        | control.icon-sm                        |
+| Leading Icon/Verified      | width          | 16        | control.icon-sm                        |
+| Leading Icon/Verified      | height         | 16        | control.icon-sm                        |
+| Leading Icon/Verified/Icon | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Label                      | padding.left   | 4         | space.2xs                              |
+| Label                      | padding.right  | 24        | space.xl                               |
+| Label/Label                | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Label/Label                | fontSize       | 14        | label.medium.font size                 |
+| Label/Label                | lineHeight     | 20        | label.medium.line height               |
+| Label/Label                | letterSpacing  | 0         | label.medium.letter spacing            |
 
 ### Token changes by property
 
-| Property | Value          | Layer                  | Field        | Token                                   |
-| -------- | -------------- | ---------------------- | ------------ | --------------------------------------- |
-| State    | hover          | Menu Item              | fill[0]      | interactive.ghost.background.hover      |
-| State    | selected       | Menu Item              | fill[0]      | interactive.ghost.background.selected   |
-| State    | selected       | Menu Item/Leading Icon | fill[0]      | foreground.primary                      |
-| State    | selected       | Menu Item/Label/Label  | fill[0]      | foreground.primary                      |
-| State    | focus          | Menu Item              | fill[0]      | interactive.ghost.background.focused    |
-| State    | focus          | Menu Item              | stroke[0]    | border.focus                            |
-| State    | focus          | Menu Item              | strokeWeight | stroke.thin                             |
-| State    | selected focus | Menu Item              | fill[0]      | interactive.ghost.background.selected   |
-| State    | selected focus | Menu Item              | stroke[0]    | border.focus                            |
-| State    | selected focus | Menu Item              | strokeWeight | stroke.thin                             |
-| State    | disabled       | Menu Item              | fill[0]      | interactive.ghost.background.disabled   |
-| State    | disabled       | Menu Item/Leading Icon | fill[0]      | interactive.neutral.foreground.disabled |
-| State    | disabled       | Menu Item/Label/Label  | fill[0]      | interactive.neutral.foreground.disabled |
-| Type     | checkbox       | Menu Item              | itemSpacing  | —                                       |
-| Type     | checkbox       | Menu Item              | padding.left | —                                       |
-| Type     | checkbox       | Menu Item/Leading Icon | fill[0]      | —                                       |
-| Type     | radio          | Menu Item              | itemSpacing  | —                                       |
-| Type     | radio          | Menu Item              | padding.left | —                                       |
-| Type     | radio          | Menu Item/Leading Icon | fill[0]      | —                                       |
-| Type     | radio          | Menu Item/Leading Icon | cornerRadius | radius.none                             |
-| Type     | custom         | Menu Item/Leading Icon | fill[0]      | —                                       |
-| Rounded  | true           | Menu Item              | cornerRadius | radius.sm                               |
+| Property | Value          | Layer                                            | Field          | Token                                   |
+| -------- | -------------- | ------------------------------------------------ | -------------- | --------------------------------------- |
+| State    | hover          | Menu Item                                        | fill[0]        | interactive.ghost.background.hover      |
+| State    | selected       | Menu Item                                        | fill[0]        | interactive.ghost.background.selected   |
+| State    | selected       | Menu Item/Leading Icon/Verified/Icon             | fill[0]        | foreground.primary                      |
+| State    | selected       | Menu Item/Label/Label                            | fill[0]        | foreground.primary                      |
+| State    | focus          | Menu Item                                        | fill[0]        | interactive.ghost.background.focused    |
+| State    | focus          | Menu Item                                        | stroke[0]      | border.focus                            |
+| State    | focus          | Menu Item                                        | strokeWeight   | stroke.thin                             |
+| State    | selected focus | Menu Item                                        | fill[0]        | interactive.ghost.background.selected   |
+| State    | selected focus | Menu Item                                        | stroke[0]      | border.focus                            |
+| State    | selected focus | Menu Item                                        | strokeWeight   | stroke.thin                             |
+| State    | disabled       | Menu Item                                        | fill[0]        | interactive.ghost.background.disabled   |
+| State    | disabled       | Menu Item/Leading Icon/Verified/Icon             | fill[0]        | interactive.neutral.foreground.disabled |
+| State    | disabled       | Menu Item/Label/Label                            | fill[0]        | interactive.neutral.foreground.disabled |
+| Type     | checkbox       | Menu Item                                        | itemSpacing    | —                                       |
+| Type     | checkbox       | Menu Item                                        | padding.left   | —                                       |
+| Type     | checkbox       | Menu Item/Leading Icon                           | width          | —                                       |
+| Type     | checkbox       | Menu Item/Leading Icon/Verified                  | width          | —                                       |
+| Type     | checkbox       | Menu Item/Leading Icon/Verified                  | height         | —                                       |
+| Type     | checkbox       | Menu Item/Leading Icon/Verified/Icon             | fill[0]        | —                                       |
+| Type     | checkbox       | Menu Item/Leading Icon/Target                    | width          | control.target-min                      |
+| Type     | checkbox       | Menu Item/Leading Icon/Target                    | height         | control.target-min                      |
+| Type     | checkbox       | Menu Item/Leading Icon/Target/Box                | width          | control.icon-sm                         |
+| Type     | checkbox       | Menu Item/Leading Icon/Target/Box                | height         | control.icon-sm                         |
+| Type     | checkbox       | Menu Item/Leading Icon/Target/Box                | stroke[0]      | interactive.selection.border.default    |
+| Type     | checkbox       | Menu Item/Leading Icon/Target/Box                | cornerRadius   | radius.xs                               |
+| Type     | checkbox       | Menu Item/Leading Icon/Target/Box                | strokeWeight   | stroke.thick                            |
+| Type     | radio          | Menu Item                                        | itemSpacing    | —                                       |
+| Type     | radio          | Menu Item                                        | padding.left   | —                                       |
+| Type     | radio          | Menu Item/Leading Icon                           | width          | —                                       |
+| Type     | radio          | Menu Item/Leading Icon                           | cornerRadius   | radius.none                             |
+| Type     | radio          | Menu Item/Leading Icon/Verified                  | width          | —                                       |
+| Type     | radio          | Menu Item/Leading Icon/Verified                  | height         | —                                       |
+| Type     | radio          | Menu Item/Leading Icon/Verified/Icon             | fill[0]        | —                                       |
+| Type     | radio          | Menu Item/Leading Icon/Radio Button              | width          | control.target-min                      |
+| Type     | radio          | Menu Item/Leading Icon/Radio Button              | height         | control.target-min                      |
+| Type     | radio          | Menu Item/Leading Icon/Radio Button/Radio Button | height         | control.icon-sm                         |
+| Type     | radio          | Menu Item/Leading Icon/Radio Button/Radio Button | stroke[0]      | interactive.selection.border.default    |
+| Type     | radio          | Menu Item/Leading Icon/Radio Button/Radio Button | cornerRadius   | radius.pill                             |
+| Type     | radio          | Menu Item/Leading Icon/Radio Button/Radio Button | strokeWeight   | stroke.thick                            |
+| Type     | radio          | Menu Item/Leading Icon/Radio Button/Radio Button | padding.left   | space.3xs                               |
+| Type     | radio          | Menu Item/Leading Icon/Radio Button/Radio Button | padding.right  | space.3xs                               |
+| Type     | radio          | Menu Item/Leading Icon/Radio Button/Radio Button | padding.top    | space.3xs                               |
+| Type     | radio          | Menu Item/Leading Icon/Radio Button/Radio Button | padding.bottom | space.3xs                               |
+| Type     | custom         | Menu Item/Leading Icon                           | width          | —                                       |
+| Type     | custom         | Menu Item/Leading Icon/Verified                  | width          | —                                       |
+| Type     | custom         | Menu Item/Leading Icon/Verified                  | height         | —                                       |
+| Type     | custom         | Menu Item/Leading Icon/Verified/Icon             | fill[0]        | —                                       |
+| Rounded  | true           | Menu Item                                        | cornerRadius   | radius.sm                               |
 
 ## Dropdown Menu
 
@@ -268,14 +398,14 @@ The surface a dropdown opens onto, a floating panel holding a list of Menu Item 
 
 ### Layout & Theming Intents
 
-| Property  | Type              | Description                                                                                                                                                                                                                   |
-| --------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Size      | Hug on both axes  | 213×196px at the default density and 201×184px when Compact is true, growing with whatever is placed inside. There is no fixed width, so the longest row sets the panel width.                                                |
-| Padding   | Fixed             | 12px (space/card) on all four sides, dropping to 6px (space/xs) when Compact is true.                                                                                                                                         |
-| Gap       | Fixed             | 4px (space/2xs) between rows, both in the built-in stack and inside the slot. The panel's own item spacing is 2px (space/3xs), or none when Compact is true, but it holds a single content frame so that spacing never shows. |
-| Radius    | Fixed per Rounded | radius/none when Rounded is false, radius/element-md when true. The rows inside take radius/none and radius/sm respectively, a lighter step than the panel itself.                                                            |
-| Elevation | Fixed             | The Shadow/medium effect style, two stacked drop shadows. Applied to the panel only and unchanged by any property.                                                                                                            |
-| Colour    | Theming           | The panel is surface/menu and binds nothing else. Every other colour in the menu comes from the rows.                                                                                                                         |
+| Property  | Type              | Description                                                                                                                                                                                                       |
+| --------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Size      | Hug on both axes  | 213×196px at the default density and 201×184px when Compact is true, growing with whatever is placed inside. There is no fixed width, so the longest row sets the panel width.                                    |
+| Padding   | Fixed             | space/card on all four sides, dropping to space/xs when Compact is true.                                                                                                                                          |
+| Gap       | Fixed             | space/2xs between rows, both in the built-in stack and inside the slot. The panel's own item spacing is space/3xs, or none when Compact is true, but it holds a single content frame so that spacing never shows. |
+| Radius    | Fixed per Rounded | radius/none when Rounded is false, radius/element-md when true. The rows inside take radius/none and radius/sm respectively, a lighter step than the panel itself.                                                |
+| Elevation | Fixed             | The Shadow/medium effect style, two stacked drop shadows. Applied to the panel only and unchanged by any property.                                                                                                |
+| Colour    | Theming           | The panel is surface/menu and binds nothing else. Every other colour in the menu comes from the rows.                                                                                                             |
 
 ### Layer structure
 
@@ -285,48 +415,138 @@ The surface a dropdown opens onto, a floating panel holding a list of Menu Item 
     - Dropdown Menu/Content/Menu Item[2] (INSTANCE)
     - Dropdown Menu/Content/Slot Container (SLOT)
 
+### Dimensions (measured in Figma)
+
+| Layer                                                               | Width | Height | Sizing (H / V) | Auto layout                 |
+| ------------------------------------------------------------------- | ----- | ------ | -------------- | --------------------------- |
+| Dropdown Menu                                                       | 213   | 196    | HUG / HUG      | VERTICAL, — / —             |
+| Content                                                             | 189   | 172    | HUG / HUG      | VERTICAL, — / —             |
+| Content/Menu Item[1]                                                | 189   | 40     | FIXED / FIXED  | HORIZONTAL, CENTER / CENTER |
+| Content/Menu Item[1]/Leading Icon                                   | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —             |
+| Content/Menu Item[1]/Leading Icon/Verified                          | 16    | 16     | FILL / FILL    | —                           |
+| Content/Menu Item[1]/Leading Icon/Verified/Icon                     | 16    | 16     | —              | —                           |
+| Content/Menu Item[1]/Label                                          | 141   | 20     | FILL / HUG     | HORIZONTAL, — / CENTER      |
+| Content/Menu Item[1]/Label/Label (text: "Menu Item")                | 70    | 20     | HUG / HUG      | —                           |
+| Content/Menu Item[2]                                                | 189   | 40     | FIXED / FIXED  | HORIZONTAL, CENTER / CENTER |
+| Content/Menu Item[2]/Leading Icon                                   | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —             |
+| Content/Menu Item[2]/Leading Icon/Verified                          | 16    | 16     | FILL / FILL    | —                           |
+| Content/Menu Item[2]/Leading Icon/Verified/Icon                     | 16    | 16     | —              | —                           |
+| Content/Menu Item[2]/Label                                          | 141   | 20     | FILL / HUG     | HORIZONTAL, — / CENTER      |
+| Content/Menu Item[2]/Label/Label (text: "Menu Item")                | 70    | 20     | HUG / HUG      | —                           |
+| Content/Slot Container                                              | 189   | 84     | FILL / HUG     | VERTICAL, — / —             |
+| Content/Slot Container/Menu Item[1]                                 | 189   | 40     | FIXED / FIXED  | HORIZONTAL, CENTER / CENTER |
+| Content/Slot Container/Menu Item[1]/Leading Icon                    | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —             |
+| Content/Slot Container/Menu Item[1]/Leading Icon/Verified           | 16    | 16     | FILL / FILL    | —                           |
+| Content/Slot Container/Menu Item[1]/Leading Icon/Verified/Icon      | 16    | 16     | —              | —                           |
+| Content/Slot Container/Menu Item[1]/Label                           | 141   | 20     | FILL / HUG     | HORIZONTAL, — / CENTER      |
+| Content/Slot Container/Menu Item[1]/Label/Label (text: "Menu Item") | 70    | 20     | HUG / HUG      | —                           |
+| Content/Slot Container/Menu Item[2]                                 | 189   | 40     | FIXED / FIXED  | HORIZONTAL, CENTER / CENTER |
+| Content/Slot Container/Menu Item[2]/Leading Icon                    | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —             |
+| Content/Slot Container/Menu Item[2]/Leading Icon/Verified           | 16    | 16     | FILL / FILL    | —                           |
+| Content/Slot Container/Menu Item[2]/Leading Icon/Verified/Icon      | 16    | 16     | —              | —                           |
+| Content/Slot Container/Menu Item[2]/Label                           | 141   | 20     | FILL / HUG     | HORIZONTAL, — / CENTER      |
+| Content/Slot Container/Menu Item[2]/Label/Label (text: "Menu Item") | 70    | 20     | HUG / HUG      | —                           |
+
 ### Resolved tokens (default variant: Rounded=false, Compact=false)
 
-| Layer                                | Field          | Raw       | Token                                |
-| ------------------------------------ | -------------- | --------- | ------------------------------------ |
-| Dropdown Menu                        | fill[0]        | #ffffff   | surface.menu                         |
-| Dropdown Menu                        | cornerRadius   | 0         | radius.none                          |
-| Dropdown Menu                        | itemSpacing    | 2         | space.3xs                            |
-| Dropdown Menu                        | padding.left   | 12        | space.card                           |
-| Dropdown Menu                        | padding.right  | 12        | space.card                           |
-| Dropdown Menu                        | padding.top    | 12        | space.card                           |
-| Dropdown Menu                        | padding.bottom | 12        | space.card                           |
-| Dropdown Menu/Content                | itemSpacing    | 4         | space.2xs                            |
-| Dropdown Menu/Content/Menu Item[1]   | height         | 40        | control.md                           |
-| Dropdown Menu/Content/Menu Item[1]   | fill[0]        | #0c0d0e00 | interactive.ghost.background.default |
-| Dropdown Menu/Content/Menu Item[1]   | cornerRadius   | 0         | radius.none                          |
-| Dropdown Menu/Content/Menu Item[1]   | itemSpacing    | 8         | space.sm                             |
-| Dropdown Menu/Content/Menu Item[1]   | padding.left   | 12        | space.md                             |
-| Dropdown Menu/Content/Menu Item[1]   | padding.right  | 12        | space.md                             |
-| Dropdown Menu/Content/Menu Item[1]   | padding.top    | 4         | space.2xs                            |
-| Dropdown Menu/Content/Menu Item[1]   | padding.bottom | 4         | space.2xs                            |
-| Dropdown Menu/Content/Menu Item[2]   | height         | 40        | control.md                           |
-| Dropdown Menu/Content/Menu Item[2]   | fill[0]        | #0c0d0e00 | interactive.ghost.background.default |
-| Dropdown Menu/Content/Menu Item[2]   | cornerRadius   | 0         | radius.none                          |
-| Dropdown Menu/Content/Menu Item[2]   | itemSpacing    | 8         | space.sm                             |
-| Dropdown Menu/Content/Menu Item[2]   | padding.left   | 12        | space.md                             |
-| Dropdown Menu/Content/Menu Item[2]   | padding.right  | 12        | space.md                             |
-| Dropdown Menu/Content/Menu Item[2]   | padding.top    | 4         | space.2xs                            |
-| Dropdown Menu/Content/Menu Item[2]   | padding.bottom | 4         | space.2xs                            |
-| Dropdown Menu/Content/Slot Container | itemSpacing    | 4         | space.2xs                            |
+| Layer                                                          | Field          | Raw       | Token                                  |
+| -------------------------------------------------------------- | -------------- | --------- | -------------------------------------- |
+| Dropdown Menu                                                  | fill[0]        | #ffffff   | surface.overlay                        |
+| Dropdown Menu                                                  | cornerRadius   | 0         | radius.none                            |
+| Dropdown Menu                                                  | itemSpacing    | 2         | space.3xs                              |
+| Dropdown Menu                                                  | padding.left   | 12        | space.card                             |
+| Dropdown Menu                                                  | padding.right  | 12        | space.card                             |
+| Dropdown Menu                                                  | padding.top    | 12        | space.card                             |
+| Dropdown Menu                                                  | padding.bottom | 12        | space.card                             |
+| Content                                                        | itemSpacing    | 4         | space.2xs                              |
+| Content/Menu Item[1]                                           | height         | 40        | control.md                             |
+| Content/Menu Item[1]                                           | fill[0]        | #0c0d0e00 | interactive.ghost.background.default   |
+| Content/Menu Item[1]                                           | cornerRadius   | 0         | radius.none                            |
+| Content/Menu Item[1]                                           | itemSpacing    | 8         | space.sm                               |
+| Content/Menu Item[1]                                           | padding.left   | 12        | space.md                               |
+| Content/Menu Item[1]                                           | padding.right  | 12        | space.md                               |
+| Content/Menu Item[1]                                           | padding.top    | 4         | space.2xs                              |
+| Content/Menu Item[1]                                           | padding.bottom | 4         | space.2xs                              |
+| Content/Menu Item[1]/Leading Icon                              | width          | 16        | control.icon-sm                        |
+| Content/Menu Item[1]/Leading Icon/Verified                     | width          | 16        | control.icon-sm                        |
+| Content/Menu Item[1]/Leading Icon/Verified                     | height         | 16        | control.icon-sm                        |
+| Content/Menu Item[1]/Leading Icon/Verified/Icon                | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Content/Menu Item[1]/Label                                     | padding.left   | 4         | space.2xs                              |
+| Content/Menu Item[1]/Label                                     | padding.right  | 24        | space.xl                               |
+| Content/Menu Item[1]/Label/Label                               | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Content/Menu Item[1]/Label/Label                               | fontSize       | 14        | label.medium.font size                 |
+| Content/Menu Item[1]/Label/Label                               | lineHeight     | 20        | label.medium.line height               |
+| Content/Menu Item[1]/Label/Label                               | letterSpacing  | 0         | label.medium.letter spacing            |
+| Content/Menu Item[2]                                           | height         | 40        | control.md                             |
+| Content/Menu Item[2]                                           | fill[0]        | #0c0d0e00 | interactive.ghost.background.default   |
+| Content/Menu Item[2]                                           | cornerRadius   | 0         | radius.none                            |
+| Content/Menu Item[2]                                           | itemSpacing    | 8         | space.sm                               |
+| Content/Menu Item[2]                                           | padding.left   | 12        | space.md                               |
+| Content/Menu Item[2]                                           | padding.right  | 12        | space.md                               |
+| Content/Menu Item[2]                                           | padding.top    | 4         | space.2xs                              |
+| Content/Menu Item[2]                                           | padding.bottom | 4         | space.2xs                              |
+| Content/Menu Item[2]/Leading Icon                              | width          | 16        | control.icon-sm                        |
+| Content/Menu Item[2]/Leading Icon/Verified                     | width          | 16        | control.icon-sm                        |
+| Content/Menu Item[2]/Leading Icon/Verified                     | height         | 16        | control.icon-sm                        |
+| Content/Menu Item[2]/Leading Icon/Verified/Icon                | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Content/Menu Item[2]/Label                                     | padding.left   | 4         | space.2xs                              |
+| Content/Menu Item[2]/Label                                     | padding.right  | 24        | space.xl                               |
+| Content/Menu Item[2]/Label/Label                               | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Content/Menu Item[2]/Label/Label                               | fontSize       | 14        | label.medium.font size                 |
+| Content/Menu Item[2]/Label/Label                               | lineHeight     | 20        | label.medium.line height               |
+| Content/Menu Item[2]/Label/Label                               | letterSpacing  | 0         | label.medium.letter spacing            |
+| Content/Slot Container                                         | itemSpacing    | 4         | space.2xs                              |
+| Content/Slot Container/Menu Item[1]                            | height         | 40        | control.md                             |
+| Content/Slot Container/Menu Item[1]                            | fill[0]        | #0c0d0e00 | interactive.ghost.background.default   |
+| Content/Slot Container/Menu Item[1]                            | cornerRadius   | 0         | radius.none                            |
+| Content/Slot Container/Menu Item[1]                            | itemSpacing    | 8         | space.sm                               |
+| Content/Slot Container/Menu Item[1]                            | padding.left   | 12        | space.md                               |
+| Content/Slot Container/Menu Item[1]                            | padding.right  | 12        | space.md                               |
+| Content/Slot Container/Menu Item[1]                            | padding.top    | 4         | space.2xs                              |
+| Content/Slot Container/Menu Item[1]                            | padding.bottom | 4         | space.2xs                              |
+| Content/Slot Container/Menu Item[1]/Leading Icon               | width          | 16        | control.icon-sm                        |
+| Content/Slot Container/Menu Item[1]/Leading Icon/Verified      | width          | 16        | control.icon-sm                        |
+| Content/Slot Container/Menu Item[1]/Leading Icon/Verified      | height         | 16        | control.icon-sm                        |
+| Content/Slot Container/Menu Item[1]/Leading Icon/Verified/Icon | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Content/Slot Container/Menu Item[1]/Label                      | padding.left   | 4         | space.2xs                              |
+| Content/Slot Container/Menu Item[1]/Label                      | padding.right  | 24        | space.xl                               |
+| Content/Slot Container/Menu Item[1]/Label/Label                | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Content/Slot Container/Menu Item[1]/Label/Label                | fontSize       | 14        | label.medium.font size                 |
+| Content/Slot Container/Menu Item[1]/Label/Label                | lineHeight     | 20        | label.medium.line height               |
+| Content/Slot Container/Menu Item[1]/Label/Label                | letterSpacing  | 0         | label.medium.letter spacing            |
+| Content/Slot Container/Menu Item[2]                            | height         | 40        | control.md                             |
+| Content/Slot Container/Menu Item[2]                            | fill[0]        | #0c0d0e00 | interactive.ghost.background.default   |
+| Content/Slot Container/Menu Item[2]                            | cornerRadius   | 0         | radius.none                            |
+| Content/Slot Container/Menu Item[2]                            | itemSpacing    | 8         | space.sm                               |
+| Content/Slot Container/Menu Item[2]                            | padding.left   | 12        | space.md                               |
+| Content/Slot Container/Menu Item[2]                            | padding.right  | 12        | space.md                               |
+| Content/Slot Container/Menu Item[2]                            | padding.top    | 4         | space.2xs                              |
+| Content/Slot Container/Menu Item[2]                            | padding.bottom | 4         | space.2xs                              |
+| Content/Slot Container/Menu Item[2]/Leading Icon               | width          | 16        | control.icon-sm                        |
+| Content/Slot Container/Menu Item[2]/Leading Icon/Verified      | width          | 16        | control.icon-sm                        |
+| Content/Slot Container/Menu Item[2]/Leading Icon/Verified      | height         | 16        | control.icon-sm                        |
+| Content/Slot Container/Menu Item[2]/Leading Icon/Verified/Icon | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Content/Slot Container/Menu Item[2]/Label                      | padding.left   | 4         | space.2xs                              |
+| Content/Slot Container/Menu Item[2]/Label                      | padding.right  | 24        | space.xl                               |
+| Content/Slot Container/Menu Item[2]/Label/Label                | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Content/Slot Container/Menu Item[2]/Label/Label                | fontSize       | 14        | label.medium.font size                 |
+| Content/Slot Container/Menu Item[2]/Label/Label                | lineHeight     | 20        | label.medium.line height               |
+| Content/Slot Container/Menu Item[2]/Label/Label                | letterSpacing  | 0         | label.medium.letter spacing            |
 
 ### Token changes by property
 
-| Property | Value | Layer                              | Field          | Token             |
-| -------- | ----- | ---------------------------------- | -------------- | ----------------- |
-| Rounded  | true  | Dropdown Menu                      | cornerRadius   | radius.element-md |
-| Rounded  | true  | Dropdown Menu/Content/Menu Item[1] | cornerRadius   | radius.sm         |
-| Rounded  | true  | Dropdown Menu/Content/Menu Item[2] | cornerRadius   | radius.sm         |
-| Compact  | true  | Dropdown Menu                      | itemSpacing    | —                 |
-| Compact  | true  | Dropdown Menu                      | padding.left   | space.xs          |
-| Compact  | true  | Dropdown Menu                      | padding.right  | space.xs          |
-| Compact  | true  | Dropdown Menu                      | padding.top    | space.xs          |
-| Compact  | true  | Dropdown Menu                      | padding.bottom | space.xs          |
+| Property | Value | Layer                                             | Field          | Token             |
+| -------- | ----- | ------------------------------------------------- | -------------- | ----------------- |
+| Rounded  | true  | Dropdown Menu                                     | cornerRadius   | radius.element-md |
+| Rounded  | true  | Dropdown Menu/Content/Menu Item[1]                | cornerRadius   | radius.sm         |
+| Rounded  | true  | Dropdown Menu/Content/Menu Item[2]                | cornerRadius   | radius.sm         |
+| Rounded  | true  | Dropdown Menu/Content/Slot Container/Menu Item[1] | cornerRadius   | radius.sm         |
+| Rounded  | true  | Dropdown Menu/Content/Slot Container/Menu Item[2] | cornerRadius   | radius.sm         |
+| Compact  | true  | Dropdown Menu                                     | itemSpacing    | —                 |
+| Compact  | true  | Dropdown Menu                                     | padding.left   | space.xs          |
+| Compact  | true  | Dropdown Menu                                     | padding.right  | space.xs          |
+| Compact  | true  | Dropdown Menu                                     | padding.top    | space.xs          |
+| Compact  | true  | Dropdown Menu                                     | padding.bottom | space.xs          |
 
 ## Dropdown Template (documentation only)
 

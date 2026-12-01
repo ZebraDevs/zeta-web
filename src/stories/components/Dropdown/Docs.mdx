@@ -29,6 +29,8 @@ Use the `type` prop to define the type of dropdown menu button. The options are 
 
 By default, the dropdown menu sizes to fit its content. Set the `matchParentWidth` prop (or the `matchparentwidth` attribute) to make the menu match the width of the button. In earlier versions this defaulted to `true`, so add it to keep the previous behaviour.
 
+Set the `compact` prop (or the `compact` attribute) to tighten the inset of the menu, for a menu that has to fit a rail that cannot spare the room.
+
 Get the data from the dropdown menu button by wrapping it in a form and listening for the submit event. Use the `FormData` constructor to get the data from the form.
 
 As you use the dropdown menu button, think about whether you'd rather put the dropdown menu items in a prop or in a slot. Please let the development team know for future reference.
@@ -86,6 +88,8 @@ As you use the dropdown menu button, think about whether you'd rather put the dr
 
 Droppable is used by the dropdown menu button to display the dropdown menu items. However, it could be used independently or with another component as the anchor.
 
+The panel brings its own menu surface and elevation, so don't add a background or shadow behind it. Match `rounded` to the surfaces around it, and to the `rounded` value of the menu items inside it.
+
 <div
   style={{
     margin: "25px 30px 0",
@@ -137,6 +141,8 @@ Droppable is used by the dropdown menu button to display the dropdown menu items
 >
   <Story of={DropdownMenuItem.DropdownMenuItem} />
 </div>
+
+Use the `selected` attribute to show that an item's option is currently chosen. It shows a light brand tint behind the item, and keyboard focus is drawn as a separate ring. Set the glyph on every icon item through the `icon` slot, and use the `trailing` slot for a submenu arrow or an external link mark. Selection is only a visual tint, so also convey it in code where it matters.
 
 <div
   style={{

@@ -9,6 +9,7 @@ const meta: Meta<ZetaDropdownMenuItem & { icon: ZetaIconName }> = {
   args: {
     rounded: true,
     disabled: false,
+    selected: false,
     icon: "star",
     slot: "Menu Item"
   },
@@ -29,7 +30,7 @@ const meta: Meta<ZetaDropdownMenuItem & { icon: ZetaIconName }> = {
   },
   parameters: {
     design: {
-      url: "https://www.figma.com/file/JesXQFLaPJLc1BdBM4sisI/%F0%9F%A6%93-ZDS---Components?type=design&node-id=22391-10146&mode=design&t=DUHsS5bjWB5UW1iG-4"
+      url: "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=2402-6508&m=dev"
     },
     status: { type: "ready" }
   }
@@ -39,7 +40,7 @@ export default meta;
 
 export const DropdownMenuItem: StoryObj<ZetaDropdownMenuItem & { icon: ZetaIconName }> = {
   render: args =>
-    html`<zeta-dropdown-menu-item .rounded=${args.rounded} .disabled=${args.disabled} size=${args.size}>
+    html`<zeta-dropdown-menu-item .rounded=${args.rounded} .disabled=${args.disabled} .selected=${args.selected} size=${args.size}>
       <zeta-icon .rounded=${args.rounded} slot="icon">${args.icon}</zeta-icon>
       ${args.slot}
     </zeta-dropdown-menu-item>`
