@@ -4,7 +4,7 @@ import "../../components/dialog/dialog.js";
 import { contrastTest } from "../accessibility-utils/accessibility-test-runner.js";
 import "../../index.css";
 import sinon from "sinon";
-import { MouseActions, getCssVarColorValue } from "../utils.js";
+import { MouseActions, getCssVarColorValue, getCssVarPxValue } from "../utils.js";
 
 const flavors = ["default", "info", "success", "warning", "error"];
 const confirmButtonFlavors = ["primary", "positive", "negative"];
@@ -160,6 +160,44 @@ describe("zeta-dialog", () => {
       expect(otherButton?.textContent).to.include("Button");
     });
 
+    it("shows the footer by default", () => {
+      expect(subject.showFooter).to.be.true;
+      expect(subject.shadowRoot?.querySelector("footer")).to.exist;
+    });
+
+    it("removes the footer when showFooter is false", async () => {
+      subject.showFooter = false;
+      await elementUpdated(subject);
+      expect(subject.shadowRoot?.querySelector("footer")).to.not.exist;
+    });
+
+    it("removes the footer when the showfooter attribute is false", async () => {
+      subject = await createComponent(`<zeta-dialog title="Dialog title" showfooter="false" initialOpen>Message</zeta-dialog>`);
+      expect(subject.showFooter).to.be.false;
+      expect(subject.shadowRoot?.querySelector("footer")).to.not.exist;
+    });
+
+    it("lays out preset buttons by default", () => {
+      expect(subject.shadowRoot?.querySelector("footer")?.getAttribute("data-element-count")).to.equal("3");
+    });
+
+    it("uses the custom footer layout when left-action or right-action is slotted", async () => {
+      subject = await createComponent(`<zeta-dialog title="Dialog title" initialOpen>
+          Message
+          <zeta-button slot="left-action">Left</zeta-button>
+          <zeta-button slot="right-action">Right</zeta-button>
+        </zeta-dialog>`);
+      await elementUpdated(subject);
+      expect(subject.shadowRoot?.querySelector("footer")?.getAttribute("data-element-count")).to.equal("custom");
+      const slotted = (name: string) => subject.shadowRoot!.querySelector<HTMLSlotElement>(`slot[name="${name}"]`)!.assignedElements();
+      expect(slotted("left-action")).to.have.length(1);
+      expect(slotted("right-action")).to.have.length(1);
+      const left = subject.querySelector("[slot='left-action']")!.getBoundingClientRect();
+      const right = subject.querySelector("[slot='right-action']")!.getBoundingClientRect();
+      expect(left.width).to.be.greaterThan(0);
+      expect(right.left).to.be.greaterThan(left.right);
+    });
+
     it("truncates the label when text is longer than button width", async () => {
       const headerH1 = subject.shadowRoot?.querySelector("header h1");
       expect(headerH1).to.exist;
@@ -181,7 +219,39 @@ describe("zeta-dialog", () => {
     it("renders the correct height", async () => {
       const dialog = subject.shadowRoot?.querySelector("dialog");
       expect(dialog).to.exist;
-      await expect(getComputedStyle(dialog!).height).to.equal("256px");
+      await expect(getComputedStyle(dialog!).height).to.equal("246px");
+    });
+
+    it("hugs the header, body and footer inside its border and padding", () => {
+      const dialog = subject.shadowRoot!.querySelector("dialog")!;
+      const sectionHeight = (selector: string) => subject.shadowRoot!.querySelector(selector)!.getBoundingClientRect().height;
+      const padding = getCssVarPxValue(dialog, "--space-md");
+      const border = getCssVarPxValue(dialog, "--stroke-thin");
+      const expected = 2 * border + 2 * padding + sectionHeight("header") + sectionHeight("div[part='body']") + sectionHeight("footer");
+      expect(dialog.getBoundingClientRect().height).to.be.closeTo(expected, 0.5);
+    });
+
+    it("renders a header that is the title line height plus its padding", () => {
+      const header = subject.shadowRoot!.querySelector("header")!;
+      const padding = getCssVarPxValue(header, "--space-md");
+      const lineHeight = getCssVarPxValue(header, "--title-large-line-height");
+      expect(header.getBoundingClientRect().height).to.be.closeTo(lineHeight + 2 * padding, 0.5);
+    });
+
+    it("removes the footer height when showFooter is false", async () => {
+      const dialog = subject.shadowRoot!.querySelector("dialog")!;
+      const footerHeight = subject.shadowRoot!.querySelector("footer")!.getBoundingClientRect().height;
+      const heightWithFooter = dialog.getBoundingClientRect().height;
+      subject.showFooter = false;
+      await elementUpdated(subject);
+      expect(dialog.getBoundingClientRect().height).to.be.closeTo(heightWithFooter - footerHeight, 0.5);
+    });
+
+    it("does not exceed the page width", async () => {
+      subject.style.setProperty("--dialog-width", "5000px");
+      await elementUpdated(subject);
+      const dialog = subject.shadowRoot!.querySelector("dialog")!;
+      expect(dialog.getBoundingClientRect().width).to.be.at.most(window.innerWidth);
     });
 
     it("stays the same width when the title is very long", async () => {
@@ -221,47 +291,75 @@ describe("zeta-dialog", () => {
       Aenean in ligula convallis, ullamcorper tortor id, vehicula mi. 
       Duis sit amet lacus blandit, lacinia ligula a, tristique tortor.`;
       await elementUpdated(subject);
-      await expect(getComputedStyle(dialog!).height).to.not.equal("256px");
+      await expect(getComputedStyle(dialog!).height).to.not.equal("246px");
     });
   });
 
   describe("Styling", () => {
-    it("has the --surface-default background colour", async () => {
+    it("has the --surface-dialog background colour", async () => {
       const dialog = subject.shadowRoot?.querySelector("dialog");
       expect(dialog).to.exist;
-      await expect(getComputedStyle(dialog!).backgroundColor).to.equal("rgb(255, 255, 255)");
+      await expect(getComputedStyle(dialog!).backgroundColor).to.equal(getCssVarColorValue(dialog!, "--surface-dialog"));
     });
 
-    it("has the --main-default font colour", async () => {
+    it("has the --foreground-primary font colour", async () => {
       const dialog = subject.shadowRoot?.querySelector("dialog");
       expect(dialog).to.exist;
-      await expect(getComputedStyle(dialog!).color).to.equal(getCssVarColorValue(dialog!, "--main-default"));
+      await expect(getComputedStyle(dialog!).color).to.equal(getCssVarColorValue(dialog!, "--foreground-primary"));
     });
 
-    it("has the border-default border colour", async () => {
+    it("has the --border-default border colour and --stroke-thin border width", async () => {
       const dialog = subject.shadowRoot?.querySelector("dialog");
       expect(dialog).to.exist;
-      const borderColor = getComputedStyle(dialog!).borderColor;
-      await expect(borderColor).to.equal("rgb(206, 210, 219)");
+      await expect(getComputedStyle(dialog!).borderColor).to.equal(getCssVarColorValue(dialog!, "--border-default"));
+      await expect(getComputedStyle(dialog!).borderTopWidth).to.equal(`${getCssVarPxValue(dialog!, "--stroke-thin")}px`);
     });
 
-    it("has the correct icon colour for each flavor", async () => {
+    it("has the --radius-element-md radius when rounded", async () => {
+      const dialog = subject.shadowRoot?.querySelector("dialog");
+      expect(dialog).to.exist;
+      await expect(getComputedStyle(dialog!).borderTopLeftRadius).to.equal(`${getCssVarPxValue(dialog!, "--radius-element-md")}px`);
+    });
+
+    it("has no radius when sharp", async () => {
+      subject.rounded = false;
+      await elementUpdated(subject);
+      const dialog = subject.shadowRoot?.querySelector("dialog");
+      expect(dialog).to.exist;
+      await expect(getComputedStyle(dialog!).borderTopLeftRadius).to.equal("0px");
+    });
+
+    it("has --space-md padding on the dialog, header and footer", async () => {
+      const padding = `${getCssVarPxValue(subject, "--space-md")}px`;
+      for (const selector of ["dialog", "header", "footer"]) {
+        const el = subject.shadowRoot!.querySelector(selector)!;
+        await expect(getComputedStyle(el).padding).to.equal(padding);
+      }
+    });
+
+    it("has --space-md padding on the body, with --space-section at the bottom", async () => {
+      const body = subject.shadowRoot!.querySelector("div[part='body']")!;
+      const style = getComputedStyle(body);
+      const padding = `${getCssVarPxValue(subject, "--space-md")}px`;
+      await expect(style.paddingTop).to.equal(padding);
+      await expect(style.paddingLeft).to.equal(padding);
+      await expect(style.paddingRight).to.equal(padding);
+      await expect(style.paddingBottom).to.equal(`${getCssVarPxValue(subject, "--space-section")}px`);
+    });
+
+    it("has the --title-large font for the title", async () => {
+      const title = subject.shadowRoot!.querySelector("header h1")!;
+      await expect(getComputedStyle(title).fontSize).to.equal(`${getCssVarPxValue(title, "--title-large-font-size")}px`);
+      await expect(getComputedStyle(title).lineHeight).to.equal(`${getCssVarPxValue(title, "--title-large-line-height")}px`);
+    });
+
+    it("has the --foreground-primary icon colour for every flavor", async () => {
       for (const flavor of flavors) {
         subject = await createFlavoredDialog(subject, flavor as DialogFlavor);
         await elementUpdated(subject);
         const icon = subject.shadowRoot?.querySelector("zeta-icon");
         expect(icon).to.exist;
-        if (flavor === "success") {
-          await expect(getComputedStyle(icon!).color).to.equal(getCssVarColorValue(subject!, "--main-positive"));
-        } else if (flavor === "error") {
-          await expect(getComputedStyle(icon!).color).to.equal(getCssVarColorValue(subject!, "--main-negative"));
-        } else if (flavor === "warning") {
-          await expect(getComputedStyle(icon!).color).to.equal(getCssVarColorValue(subject!, "--main-warning"));
-        } else if (flavor === "info") {
-          await expect(getComputedStyle(icon!).color).to.equal(getCssVarColorValue(subject!, "--main-info"));
-        } else if (flavor === "default") {
-          await expect(getComputedStyle(icon!).color).to.equal(getCssVarColorValue(subject!, "--main-default"));
-        }
+        await expect(getComputedStyle(icon!).color).to.equal(getCssVarColorValue(subject!, "--foreground-primary"));
       }
     });
 
