@@ -3,7 +3,8 @@ import type { ZetaDropdownMenuItem } from "../../components/dropdown/menu-item/d
 import type { ZetaIcon } from "../../components/icon/icon.js";
 import "../../components/dropdown/menu-item/dropdown-menu-item.js";
 import "../../index.css";
-import { getCssVarValue, getCssVarColorValue, getSlottedIconName } from "../utils.js";
+import { sendKeys } from "@web/test-runner-commands";
+import { getCssVarPxValue, getCssVarColorValue, getSlottedIconName, disableShadowDOMTransitions } from "../utils.js";
 // import sinon from "sinon";
 import "../../components/dropdown/menu-item/dropdown-menu-item.js";
 
@@ -66,80 +67,138 @@ describe("zeta-dropdown-menu-item", () => {
   // describe("Dimensions", () => {});
 
   describe("Styling", () => {
+    const getRow = () => subject.shadowRoot?.querySelector(".droppable-item") as HTMLElement;
+
     it("sets the correct colors when not disabled", async () => {
       subject.disabled = false;
       await elementUpdated(subject);
 
-      const droppableItemElement = subject.shadowRoot?.querySelector(".droppable-item") as HTMLElement;
+      const droppableItemElement = getRow();
+      disableShadowDOMTransitions(subject);
       const style = window.getComputedStyle(droppableItemElement);
 
-      await expect(style.color).to.equal(getCssVarColorValue(droppableItemElement, "--main-default"));
-      await expect(style.backgroundColor).to.equal(getCssVarColorValue(droppableItemElement, "--surface-default"));
+      await expect(style.color).to.equal(getCssVarColorValue(droppableItemElement, "--interactive-neutral-foreground-default"));
+      await expect(style.backgroundColor).to.equal(getCssVarColorValue(droppableItemElement, "--interactive-ghost-background-default"));
     });
 
     it("sets the correct colors when disabled", async () => {
       subject.disabled = true;
       await elementUpdated(subject);
 
-      const droppableItemElement = subject.shadowRoot?.querySelector(".droppable-item") as HTMLElement;
+      const droppableItemElement = getRow();
       const style = window.getComputedStyle(droppableItemElement);
 
-      await expect(style.color).to.equal(getCssVarColorValue(droppableItemElement, "--main-disabled"));
-      await expect(style.backgroundColor).to.equal(getCssVarColorValue(droppableItemElement, "--surface-disabled"));
+      await expect(style.color).to.equal(getCssVarColorValue(droppableItemElement, "--interactive-neutral-foreground-disabled"));
+      await expect(style.backgroundColor).to.equal(getCssVarColorValue(droppableItemElement, "--interactive-ghost-background-disabled"));
     });
 
-    it.skip("sets the correct icon color when not disabled", async () => {
-      // fails due to change to icon slot
+    it("sets the selected background and label color when selected", async () => {
+      subject.selected = true;
+      await elementUpdated(subject);
+
+      const droppableItemElement = getRow();
+      const style = window.getComputedStyle(droppableItemElement);
+
+      await expect(style.color).to.equal(getCssVarColorValue(droppableItemElement, "--foreground-primary"));
+      await expect(style.backgroundColor).to.equal(getCssVarColorValue(droppableItemElement, "--interactive-ghost-background-selected"));
+    });
+
+    it("reflects the selected attribute", async () => {
+      subject.selected = true;
+      await elementUpdated(subject);
+
+      expect(subject.hasAttribute("selected")).to.be.true;
+    });
+
+    it("sets the icon color to the label color when not disabled", async () => {
       subject.disabled = false;
       await elementUpdated(subject);
 
-      const iconElement = subject.shadowRoot?.querySelector("zeta-icon") as Element;
-      const style = window.getComputedStyle(iconElement);
+      const iconElement = subject.querySelector("zeta-icon") as ZetaIcon;
 
-      await expect(style.color).to.equal(getCssVarColorValue(iconElement, "--main-subtle"));
+      await expect(getCssVarColorValue(iconElement, "--icon-color")).to.equal(getCssVarColorValue(iconElement, "--interactive-neutral-foreground-default"));
     });
 
-    it.skip("sets the correct icon color when disabled", async () => {
-      // fails due to change to icon slot
+    it("sets the icon color to the disabled color when disabled", async () => {
       subject.disabled = true;
       await elementUpdated(subject);
 
-      const iconElement = subject.shadowRoot?.querySelector("zeta-icon") as ZetaIcon;
-      const style = window.getComputedStyle(iconElement);
+      const iconElement = subject.querySelector("zeta-icon") as ZetaIcon;
 
-      await expect(style.color).to.equal(getCssVarColorValue(iconElement, "--main-disabled"));
+      await expect(getCssVarColorValue(iconElement, "--icon-color")).to.equal(getCssVarColorValue(iconElement, "--interactive-neutral-foreground-disabled"));
+    });
+
+    it("has a fixed height of control-md", async () => {
+      await expect(getRow().getBoundingClientRect().height).to.equal(getCssVarPxValue(subject, "--control-md"));
+    });
+
+    it("sets the correct padding and gap", async () => {
+      const style = window.getComputedStyle(getRow());
+
+      await expect(parseFloat(style.paddingLeft)).to.equal(getCssVarPxValue(subject, "--space-md"));
+      await expect(parseFloat(style.paddingTop)).to.equal(getCssVarPxValue(subject, "--space-2xs"));
+      await expect(parseFloat(style.columnGap)).to.equal(getCssVarPxValue(subject, "--space-sm"));
     });
 
     it("sets the correct border radius when rounded is true", async () => {
       subject.rounded = true;
       await elementUpdated(subject);
 
-      const style = window.getComputedStyle(subject.shadowRoot?.querySelector(".droppable-item") as Element);
+      const style = window.getComputedStyle(getRow());
 
-      await expect(style.borderRadius).to.equal(getCssVarValue(subject, "--radius-minimal"));
+      await expect(parseFloat(style.borderRadius)).to.equal(getCssVarPxValue(subject, "--radius-sm"));
     });
 
     it("sets the correct border radius when rounded is false", async () => {
       subject.rounded = false;
       await elementUpdated(subject);
 
-      const style = window.getComputedStyle(subject.shadowRoot?.querySelector(".droppable-item") as HTMLElement);
+      const style = window.getComputedStyle(getRow());
 
-      await expect(style.borderRadius).to.equal(getCssVarValue(subject, "--radius-none"));
+      await expect(parseFloat(style.borderRadius)).to.equal(getCssVarPxValue(subject, "--radius-none"));
     });
   });
 
-  // describe("Interaction", () => {
-  //   it("triggers a click event on keyboard down", () => {
-  //     const clickSpy = sinon.spy();
-  //     subject.addEventListener("keydown", clickSpy);
+  describe("Interaction", () => {
+    it("draws the focus ring inside the row using the focus border token", async () => {
+      await sendKeys({ press: "Tab" });
+      await elementUpdated(subject);
 
-  //     const event = new KeyboardEvent("keydown", { key: "Enter" });
-  //     subject.dispatchEvent(event);
+      const row = subject.shadowRoot?.querySelector(".droppable-item") as HTMLElement;
+      const style = window.getComputedStyle(row);
 
-  //     expect(clickSpy.calledOnce).to.be.true;
-  //   });
-  // });
+      await expect(parseFloat(style.outlineWidth)).to.equal(getCssVarPxValue(subject, "--stroke-thin"));
+      await expect(style.outlineColor).to.equal(getCssVarColorValue(row, "--border-focus"));
+      await expect(parseFloat(style.outlineOffset)).to.equal(-getCssVarPxValue(subject, "--stroke-thin"));
+    });
+
+    it("keeps the selected background when focused", async () => {
+      subject.selected = true;
+      await elementUpdated(subject);
+      await sendKeys({ press: "Tab" });
+
+      const row = subject.shadowRoot?.querySelector(".droppable-item") as HTMLElement;
+
+      await expect(window.getComputedStyle(row).backgroundColor).to.equal(getCssVarColorValue(row, "--interactive-ghost-background-selected"));
+    });
+
+    it("has no trailing content by default", () => {
+      const slot = subject.shadowRoot?.querySelector("slot[name='trailing']") as HTMLSlotElement;
+
+      expect(slot).to.exist;
+      expect(slot.assignedElements()).to.have.lengthOf(0);
+    });
+
+    it("renders content slotted into the trailing slot", async () => {
+      const icon = await fixture(html`<zeta-icon slot="trailing">chevron_right</zeta-icon>`);
+      subject.appendChild(icon);
+      await elementUpdated(subject);
+
+      const slot = subject.shadowRoot?.querySelector("slot[name='trailing']") as HTMLSlotElement;
+
+      expect(slot.assignedElements()).to.include(icon);
+    });
+  });
 
   // describe("Golden", () => {});
 

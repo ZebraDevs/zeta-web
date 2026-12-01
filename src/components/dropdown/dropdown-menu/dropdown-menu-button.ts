@@ -27,6 +27,7 @@ export type ZetaDropdownType = Extract<ZetaInputType, "text-dropdown" | "checkbo
  * @property {string} defaultText - The default text to display when no item is selected. Defaults to an empty string if nothing is set.
  * @property {boolean} buttonTextMatchesSelected - Whether the button text should update to match the selected item. Default is true. Only applicable for the text-dropdown type.
  * @property {boolean} open - Controls the state of the dropdown menu. Default is false.
+ * @property {boolean} compact - Tightens the inset of the dropdown menu, for a menu that has to fit a rail that cannot spare the room. Default is false.
  * @property {Array<ZetaDropdownItem>} items - Array of items to populate the dropdown. Includes label, icon (optional), checked (optional), disabled (optional), and onClick (optional) properties.
  * @property {ButtonFlavor} flavor - The flavor of the dropdown button. Default is "primary".
  * @property {ZetaDropdownType} type - The type of dropdown. Options are "text-dropdown", "checkbox-dropdown", and "radio-dropdown". Default is "text-dropdown".
@@ -37,7 +38,7 @@ export type ZetaDropdownType = Extract<ZetaInputType, "text-dropdown" | "checkbo
  * @event {CustomEvent<ZetaDropdownEventDetail>} close - Fired when the dropdown is closed.
  * @event {InputEvent} input - Fired when the dropdown is closed.
  *
- * @figma https://www.figma.com/file/JesXQFLaPJLc1BdBM4sisI/%F0%9F%A6%93-ZDS---Components?node-id=22391-10146
+ * @figma https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=2364-5903
  * @storybook https://design.zebra.com/web/storybook/?path=/docs/components-dropdown--docs
  */
 @customElement("zeta-dropdown-menu-button")
@@ -57,6 +58,9 @@ export class ZetaDropdownMenuButton extends FormField(Contourable(Flavored(Size(
 
   /** Controls the state of the dropdown menu. */
   @property({ type: Boolean }) open: boolean = false;
+
+  /** Tightens the inset of the dropdown menu, for a menu that has to fit a rail that cannot spare the room. */
+  @property({ type: Boolean, reflect: true }) compact: boolean = false;
 
   // TODO(UX-1024): Investigate moving items into the slot
   /** Array of items to populate the dropdown */
@@ -85,6 +89,9 @@ export class ZetaDropdownMenuButton extends FormField(Contourable(Flavored(Size(
 
   /** The text state which displays the currently selected item */
   @state() private displayText: string = "";
+
+  /** The label of the item currently chosen in a text dropdown, used to show it as selected in the menu */
+  @state() private selectedText: string = "";
 
   private checkedValues: string[] = [];
 
@@ -129,6 +136,7 @@ export class ZetaDropdownMenuButton extends FormField(Contourable(Flavored(Size(
   private handleItemClick(text: string) {
     if (this.type === "radio-dropdown" || this.type === "text-dropdown") {
       this.input.value = text;
+      if (this.type === "text-dropdown") this.selectedText = text;
       if (this.buttonTextMatchesSelected && this.type === "text-dropdown") {
         this.displayText = text;
       } else {
@@ -170,6 +178,7 @@ export class ZetaDropdownMenuButton extends FormField(Contourable(Flavored(Size(
       return this.items.map(item => {
         return html`<zeta-radio-button
           @click=${() => {
+            if (item.disabled) return;
             this.handleItemClick(item.label);
             if (item.onClick) {
               item.onClick();
@@ -177,6 +186,7 @@ export class ZetaDropdownMenuButton extends FormField(Contourable(Flavored(Size(
           }}
           class="droppable-item"
           name=${this.name}
+          ?disabled=${item.disabled}
           ?checked=${item.checked}
           value=${item.label}
           >${item.label}</zeta-radio-button
@@ -195,6 +205,7 @@ export class ZetaDropdownMenuButton extends FormField(Contourable(Flavored(Size(
             class="droppable-item"
             name=${this.name}
             ?rounded=${this.rounded}
+            ?disabled=${item.disabled}
             ?checked=${item.checked}
             value=${item.label}
             >${item.label}</zeta-checkbox
@@ -205,12 +216,15 @@ export class ZetaDropdownMenuButton extends FormField(Contourable(Flavored(Size(
       return this.items.map(item => {
         return html`<zeta-dropdown-menu-item
           @click=${() => {
+            if (item.disabled) return;
             this.handleItemClick(item.label);
             if (item.onClick) {
               item.onClick();
             }
           }}
           ?rounded=${this.rounded}
+          ?selected=${item.label === this.selectedText}
+          ?disabled=${item.disabled}
           ><zeta-icon slot="icon" ?rounded=${this.rounded}>${item.icon}</zeta-icon> ${item.label}
         </zeta-dropdown-menu-item>`;
       });
@@ -242,7 +256,13 @@ export class ZetaDropdownMenuButton extends FormField(Contourable(Flavored(Size(
           >chevron_left</zeta-icon
         ></zeta-button
       >
-      <zeta-droppable .anchor=${this.anchor} .direction=${this.direction} .matchParentWidth=${this.matchParentWidth} ?open=${this.open} ?rounded=${this.rounded}
+      <zeta-droppable
+        .anchor=${this.anchor}
+        .direction=${this.direction}
+        .matchParentWidth=${this.matchParentWidth}
+        ?open=${this.open}
+        ?rounded=${this.rounded}
+        ?compact=${this.compact}
         >${this.renderItems()}</zeta-droppable
       >
       ${super.render()}

@@ -70,6 +70,38 @@ describe("zeta-dropdown-menu-button", () => {
     //   expect(iconElement).to.not.be.undefined;
     //   await expect(getIconName(iconElement)).to.equal(iconName);
     // });
+
+    it("passes compact through to the droppable", async () => {
+      subject.compact = true;
+      await subject.updateComplete;
+
+      expect(subject.droppable.compact).to.be.true;
+    });
+
+    it("marks the chosen item as selected in a text dropdown", async () => {
+      subject.items = [{ label: "Item 1" }, { label: "Item 2" }];
+      (subject.shadowRoot?.querySelector("zeta-button") as ZetaButton).click();
+      await subject.updateComplete;
+
+      (subject.shadowRoot?.querySelectorAll("zeta-dropdown-menu-item")[1] as HTMLElement).click();
+      await subject.updateComplete;
+
+      (subject.shadowRoot?.querySelector("zeta-button") as ZetaButton).click();
+      await subject.updateComplete;
+
+      const items = subject.shadowRoot?.querySelectorAll("zeta-dropdown-menu-item") as NodeListOf<ZetaDropdownMenuItem>;
+      expect(items[0].selected).to.be.false;
+      expect(items[1].selected).to.be.true;
+    });
+
+    it("disables items marked as disabled", async () => {
+      subject.items = [{ label: "Item 1", disabled: true }, { label: "Item 2" }];
+      await subject.updateComplete;
+
+      const items = subject.shadowRoot?.querySelectorAll("zeta-dropdown-menu-item") as NodeListOf<ZetaDropdownMenuItem>;
+      expect(items[0].disabled).to.be.true;
+      expect(items[1].disabled).to.be.false;
+    });
   });
 
   describe("Dimensions", () => {

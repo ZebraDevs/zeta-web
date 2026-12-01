@@ -6,22 +6,26 @@ export default css`
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Checkbox and radio rows draw the real control, whose own target already spaces the label. */
   .droppable-item {
-    height: var(--spacing-6xl);
-    padding: 0 var(--spacing-medium);
+    height: var(--control-md);
+    padding-block: 0;
+    padding-inline: var(--space-none) var(--space-md);
+    border-radius: var(--radius-none);
+    background-color: var(--interactive-ghost-background-default);
   }
 
   @media (hover: hover), (hover: none) and (pointer: fine) {
     .droppable-item:hover {
-      background-color: var(--surface-hover);
+      background-color: var(--interactive-ghost-background-hover);
     }
   }
 
   .droppable-item:active {
-    background-color: var(--surface-selected);
+    background-color: var(--interactive-ghost-background-pressed);
   }
 
   :host([rounded]) .droppable-item {
-    border-radius: var(--radius-minimal);
+    border-radius: var(--radius-sm);
   }
 `;

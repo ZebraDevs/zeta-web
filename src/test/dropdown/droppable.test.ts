@@ -3,6 +3,7 @@ import type { ZetaDroppable } from "../../components/dropdown/droppable.js";
 import "../../components/dropdown/droppable.js";
 import "../../components/button/button.js";
 import "../../index.css";
+import { getCssVarColorValue, getCssVarPxValue } from "../utils.js";
 
 describe("zeta-droppable", () => {
   let subject: ZetaDroppable;
@@ -59,6 +60,14 @@ describe("zeta-droppable", () => {
       await expect(style.display).to.equal("none");
     });
 
+    it("sets the compact attribute correctly", async () => {
+      subject.compact = true;
+      await elementUpdated(subject);
+
+      await expect(subject.compact).to.equal(true);
+      await expect(subject.hasAttribute("compact")).to.equal(true);
+    });
+
     it("sets the rounded attribute correctly", async () => {
       const rounded = true;
       subject.rounded = rounded;
@@ -108,7 +117,7 @@ describe("zeta-droppable", () => {
 
       const style = getComputedStyle(subject);
 
-      await expect(style.borderRadius).to.equal("4px");
+      await expect(parseFloat(style.borderRadius)).to.equal(getCssVarPxValue(subject, "--radius-element-md"));
     });
 
     it("sets the correct border radius when rounded is false", async () => {
@@ -117,10 +126,41 @@ describe("zeta-droppable", () => {
 
       const style = getComputedStyle(subject);
 
-      await expect(style.borderRadius).to.equal("0px");
+      await expect(parseFloat(style.borderRadius)).to.equal(getCssVarPxValue(subject, "--radius-none"));
+    });
+
+    it("uses the menu surface as its background", async () => {
+      await expect(getComputedStyle(subject).backgroundColor).to.equal(getCssVarColorValue(subject, "--surface-menu"));
+    });
+
+    it("has a two layer elevation shadow using the soft shadow color", () => {
+      const boxShadow = getComputedStyle(subject).boxShadow;
+
+      expect(boxShadow).to.include(getCssVarColorValue(subject, "--shadow-soft"));
+      expect(boxShadow.split("rgb").length - 1).to.equal(2);
+    });
+
+    it("pads the panel with the card space", async () => {
+      const style = getComputedStyle(subject);
+
+      await expect(parseFloat(style.paddingTop)).to.equal(getCssVarPxValue(subject, "--space-card"));
+      await expect(parseFloat(style.paddingLeft)).to.equal(getCssVarPxValue(subject, "--space-card"));
+    });
+
+    it("tightens the padding when compact is true", async () => {
+      subject.compact = true;
+      await elementUpdated(subject);
+
+      const style = getComputedStyle(subject);
+
+      await expect(parseFloat(style.paddingTop)).to.equal(getCssVarPxValue(subject, "--space-xs"));
+      await expect(parseFloat(style.paddingRight)).to.equal(getCssVarPxValue(subject, "--space-xs"));
+    });
+
+    it("uses the 2xs space as the gap between rows", async () => {
+      await expect(parseFloat(getComputedStyle(subject).rowGap)).to.equal(getCssVarPxValue(subject, "--space-2xs"));
     });
   });
-
   // describe("Interaction", () => {});
 
   // describe("Golden", () => {});
