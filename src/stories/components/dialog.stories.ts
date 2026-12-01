@@ -12,6 +12,7 @@ const meta: Meta<
     flavor: "info" | "success" | "warning" | "error" | "default";
     confirmButtonFlavor: "primary" | "positive" | "negative";
     showLeadingIcon: boolean;
+    showFooter: boolean;
     leadingIcon: string;
     "--icon-color": String;
     onOpen: () => void;
@@ -35,7 +36,8 @@ const meta: Meta<
     onClose: fn(),
     onCancel: fn(),
     closeOnBarrierClicked: true,
-    showLeadingIcon: true
+    showLeadingIcon: true,
+    showFooter: true
   },
   argTypes: {
     initialOpen: {
@@ -60,7 +62,7 @@ const meta: Meta<
   },
   parameters: {
     design: {
-      url: "https://www.figma.com/file/JesXQFLaPJLc1BdBM4sisI/%F0%9F%A6%93-ZDS---Components?type=design&node-id=23144-119557&mode=design&t=DUHsS5bjWB5UW1iG-4"
+      url: "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=2526-316&m=dev"
     },
     status: {
       type: "ready"
@@ -87,6 +89,7 @@ export const Dialog: StoryObj = {
           .flavor=${args.flavor}
           .confirmButtonFlavor=${args.confirmButtonFlavor}
           .showLeadingIcon=${args.showLeadingIcon}
+          .showFooter=${args.showFooter}
           .leadingIcon=${args.leadingIcon}
           @open=${args.onOpen}
           @close=${args.onClose}
@@ -136,6 +139,7 @@ export const DialogOpen: StoryObj = {
           .flavor=${args.flavor}
           .confirmButtonFlavor=${args.confirmButtonFlavor}
           .showLeadingIcon=${args.showLeadingIcon}
+          .showFooter=${args.showFooter}
           .leadingIcon=${args.leadingIcon}
           @open=${args.onOpen}
           @close=${args.onClose}

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { customElement, property, queryAssignedElements } from "lit/decorators.js";
-import { LitElement, html } from "lit";
+import { LitElement, html, nothing } from "lit";
 import styles from "./dialog.styles.js";
 import { ZetaButton } from "../button/button.js";
 import type { ZetaIconName } from "@zebra-fed/zeta-icons";
@@ -27,22 +27,28 @@ export type DialogFlavor = "default" | "info" | "success" | "warning" | "error";
  *
  * When the confirm button is clicked, the dialog will close. To change this behavior, you can set the button's `type` attribute to `submit`.
  *
+ * The footer shows up to three action buttons (`confirm`, `cancel` and `other`), or two free-form slots (`left-action` and `right-action`)
+ * for content that does not fit the button presets. Set `showFooter` to false to remove the footer for a message with nothing to decide.
+ *
  * @slot - Body of dialog; typically text.
  * @slot {zeta-button} confirm - Button used in footer. Must be of type zeta-button.
  * @slot {zeta-button} cancel - Button used in footer. Must be of type zeta-button.
  * @slot {zeta-button} other - Button used in footer. Must be of type zeta-button.
+ * @slot left-action - Custom content at the start of the footer. When `left-action` or `right-action` is used, the `confirm`, `cancel` and `other` slots are not shown.
+ * @slot right-action - Custom content at the end of the footer. When `left-action` or `right-action` is used, the `confirm`, `cancel` and `other` slots are not shown.
  *
  * @part dialog - Styles the whole dialog component
  * @part body - Styles the dialog body
  * @part footer - Styles the dialog footer
  * @part header - Styles the dialog header
+ * @part header-icon - Styles the leading icon in the header
  *
- * @cssproperty --dialog-width - Width of the dialog. Defaults to 480px.
+ * @cssproperty --dialog-width - Width of the dialog, capped to the page width. Defaults to 480px.
  * @cssproperty --dialog-max-height - Max height of the dialog. Defaults to 80vh.
- * @cssproperty --dialog-title-font-size - Font size of the dialog title. Defaults to 1.25rem.
- * @cssproperty --dialog-title-line-height - Line height of the dialog title. Defaults to 1.5rem.
+ * @cssproperty --dialog-title-font-size - Font size of the dialog title. Defaults to the `--title-large-font-size` token.
+ * @cssproperty --dialog-title-line-height - Line height of the dialog title. Defaults to the `--title-large-line-height` token.
  *
- * @figma https://www.figma.com/design/JesXQFLaPJLc1BdBM4sisI/%F0%9F%A6%93-ZDS---Components?node-id=229-14&node-type=canvas&m=dev
+ * @figma https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=2526-316&m=dev
  * @storybook https://design.zebra.com/web/storybook/?path=/docs/components-dialog--docs
  */
 @customElement("zeta-dialog")
@@ -108,16 +114,28 @@ export class ZetaDialog extends Contourable(Popup(LitElement)) {
   /** Icon to display in the header. Initial value is undefined. */
   @property({ type: String }) leadingIcon?: ZetaIconName = undefined;
 
+  /** Whether to show the footer and its actions. When false, the footer is removed and the dialog hugs the header and body.
+   *
+   * Set `showfooter="false"` to hide the footer from markup.
+   *
+   * @defaultValue true
+   */
+  @property({
+    type: Boolean,
+    converter: { fromAttribute: (value: string | null) => value !== "false" }
+  })
+  showFooter: boolean = true;
+
   /**
    * What type of dialog box to show.
-   * This will change the icon and icon colour shown in the header.
+   * This will change the icon shown in the header. The icon colour is the same for every flavor.
    *
    * Possible values are:
-   * - `default`: Shows black block icon.
-   * - `info`: Shows purple info icon.
-   * - `success`: Shows green verified icon.
-   * - `warning`: Shows yellow warning icon.
-   * - `error`: Shows red error icon.
+   * - `default`: Shows block icon.
+   * - `info`: Shows info icon.
+   * - `success`: Shows verified icon.
+   * - `warning`: Shows warning icon.
+   * - `error`: Shows error icon.
    *
    * @type {DialogFlavor}
    * @defaultValue 'default'
@@ -177,6 +195,38 @@ export class ZetaDialog extends Contourable(Popup(LitElement)) {
     return count;
   };
 
+  /** Whether the footer uses the custom `left-action` / `right-action` slots instead of the button presets. */
+  private get hasCustomActions() {
+    return this.querySelector(":scope > [slot='left-action'], :scope > [slot='right-action']") !== null;
+  }
+
+  private renderFooter(count: number) {
+    return html`
+      <footer data-element-count=${this.hasCustomActions ? "custom" : count} part="footer">
+        <slot @click=${() => this.hide("other")} @slotchange=${this.handleActionButtonChange} name="other"></slot>
+        <div class="actions">
+          <slot @click=${() => this.hide("cancel")} @slotchange=${this.handleActionButtonChange} name="cancel"></slot>
+          <slot
+            @click=${(e: Event) => {
+              const btn = e.target as HTMLButtonElement;
+              if (btn.type !== "submit") {
+                this.hide("confirm");
+              }
+            }}
+            @slotchange=${this.handleActionButtonChange}
+            name="confirm"
+          ></slot>
+        </div>
+        <div class="custom-actions">
+          <slot @slotchange=${() => this.requestUpdate()} name="left-action"></slot>
+        </div>
+        <div class="custom-actions">
+          <slot @slotchange=${() => this.requestUpdate()} name="right-action"></slot>
+        </div>
+      </footer>
+    `;
+  }
+
   protected render() {
     const count = this.handleActionButtonChange();
 
@@ -188,22 +238,7 @@ export class ZetaDialog extends Contourable(Popup(LitElement)) {
           <zeta-icon @click=${() => this.hide("close")} name="close"></zeta-icon>
         </header>
         <div part="body"><slot></slot></div>
-        <footer data-element-count=${count} part="footer">
-          <slot @click=${() => this.hide("other")} @slotchange=${this.handleActionButtonChange} name="other"></slot>
-          <div class="actions">
-            <slot @click=${() => this.hide("cancel")} @slotchange=${this.handleActionButtonChange} name="cancel"></slot>
-            <slot
-              @click=${(e: Event) => {
-                const btn = e.target as HTMLButtonElement;
-                if (btn.type !== "submit") {
-                  this.hide("confirm");
-                }
-              }}
-              @slotchange=${this.handleActionButtonChange}
-              name="confirm"
-            ></slot>
-          </div>
-        </footer>
+        ${this.showFooter ? this.renderFooter(count) : nothing}
       </dialog>
     `;
   }
