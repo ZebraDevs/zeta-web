@@ -3,19 +3,38 @@ import { html, LitElement } from "lit";
 import styles from "./tooltip.styles.js";
 import { Contourable } from "../../mixins/mixins.js";
 
-/** Tooltips display informative text when users hover over, focus on, or tap an element.
+/** A short floating message that names what an adjacent control does.
  *
- * @slot - Pass in text or an icon. If using an icon, `<zeta-icon>` is recommended.
+ * The tooltip holds one run of text. It is always rendered as shown: revealing and dismissing it (hover, focus, delays, positioning
+ * against its trigger) is the responsibility of whatever places it. It fades in while sliding toward its trigger, unless the user prefers reduced motion.
  *
- * @figma https://www.figma.com/file/JesXQFLaPJLc1BdBM4sisI/%F0%9F%A6%93-ZDS---Components?node-id=21816-222
+ * Keep the label to a few words, and give the trigger its own accessible name as well, since a tooltip is unreachable to anyone who never hovers or focuses.
+ *
+ * @slot - The label. Pass in a short action phrase as plain text. Icons are still supported, but the design only specifies text.
+ *
+ * @figma https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=5508-57&m=dev
  * @storybook https://design.zebra.com/web/storybook/?path=/docs/components-tooltip--docs
  */
 @customElement("zeta-tooltip")
 export class ZetaTooltip extends Contourable(LitElement) {
-  /** Position of the tooltip. */
+  /**
+   * The edge the arrow sits on, which is the edge facing the trigger.
+   *
+   * - `bottom` (default): the bubble sits above its trigger.
+   * - `top`: the bubble sits below its trigger.
+   * - `left`: the bubble sits to the right of its trigger.
+   * - `right`: the bubble sits to the left of its trigger.
+   *
+   * @defaultValue "bottom"
+   */
   @property({ type: String, reflect: true }) point: "left" | "right" | "top" | "bottom" = "bottom";
 
-  static styles = [styles, super.styles ?? []];
+  static styles = [super.styles ?? [], styles];
+
+  constructor() {
+    super();
+    this.attachInternals().role = "tooltip";
+  }
 
   protected render() {
     return html`

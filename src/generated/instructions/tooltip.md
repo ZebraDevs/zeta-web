@@ -78,7 +78,7 @@ A short floating message that names what an adjacent control does. Point decides
 | Radius    | Per Shape       | radius/sm on rounded and radius/none on sharp, bound on all four corners. Both are tokens, so the value follows the theme and only the choice between them is made per instance.                                                                                                                                              |
 | Pointer   | Fixed, absolute | Absolutely positioned, centred on its edge and drawn outside the bubble, which is why the component does not clip its contents. 8 by 4 on top and bottom, 4 by 8 on left and right. The rounded tips measure 3.586 on the pointing axis rather than 4, because the curve stops short of the point the sharp triangle reaches. |
 | Fill      | Theming         | surface/inverse on the bubble and on the pointer, so the two read as one shape. The label is foreground/inverse.                                                                                                                                                                                                              |
-| Type      | Theming         | label/small, which is IBM Plex Sans Medium at 12 over a 16px line. Bound to the label/small typography variables as well as the text style, so it follows the responsive modes.                                                                                                                                               |
+| Type      | Theming         | label/small. Bound to the label/small typography variables as well as the text style, so it follows the responsive modes.                                                                                                                                                                                                     |
 | Elevation | Fixed           | Shadow/medium on every variant, a two-layer drop shadow whose colour, blur and offsets are all bound to tokens.                                                                                                                                                                                                               |
 
 ### Layer structure
@@ -87,21 +87,29 @@ A short floating message that names what an adjacent control does. Point decides
   - Tooltip/Label (TEXT)
   - Tooltip/Pointer (VECTOR)
 
+### Dimensions (measured in Figma)
+
+| Layer                 | Width | Height | Sizing (H / V) | Auto layout                 |
+| --------------------- | ----- | ------ | -------------- | --------------------------- |
+| Tooltip               | 46    | 24     | HUG / HUG      | HORIZONTAL, CENTER / CENTER |
+| Label (text: "Label") | 30    | 16     | HUG / HUG      | —                           |
+| Pointer               | 8     | 3.59   | FIXED / FIXED  | —                           |
+
 ### Resolved tokens (default variant: Point=bottom, Shape=rounded)
 
-| Layer           | Field          | Raw     | Token                      |
-| --------------- | -------------- | ------- | -------------------------- |
-| Tooltip         | fill[0]        | #1d1e23 | surface.inverse            |
-| Tooltip         | cornerRadius   | 4       | radius.sm                  |
-| Tooltip         | padding.left   | 8       | space.sm                   |
-| Tooltip         | padding.right  | 8       | space.sm                   |
-| Tooltip         | padding.top    | 4       | space.2xs                  |
-| Tooltip         | padding.bottom | 4       | space.2xs                  |
-| Tooltip/Label   | fill[0]        | #ffffff | foreground.inverse         |
-| Tooltip/Label   | fontSize       | 12      | label.small.font size      |
-| Tooltip/Label   | lineHeight     | 16      | label.small.line height    |
-| Tooltip/Label   | letterSpacing  | 0       | label.small.letter spacing |
-| Tooltip/Pointer | fill[0]        | #1d1e23 | surface.inverse            |
+| Layer   | Field          | Raw     | Token                      |
+| ------- | -------------- | ------- | -------------------------- |
+| Tooltip | fill[0]        | #1d1e23 | surface.inverse            |
+| Tooltip | cornerRadius   | 4       | radius.sm                  |
+| Tooltip | padding.left   | 8       | space.sm                   |
+| Tooltip | padding.right  | 8       | space.sm                   |
+| Tooltip | padding.top    | 4       | space.2xs                  |
+| Tooltip | padding.bottom | 4       | space.2xs                  |
+| Label   | fill[0]        | #ffffff | foreground.inverse         |
+| Label   | fontSize       | 12      | label.small.font size      |
+| Label   | lineHeight     | 16      | label.small.line height    |
+| Label   | letterSpacing  | 0       | label.small.letter spacing |
+| Pointer | fill[0]        | #1d1e23 | surface.inverse            |
 
 ### Token changes by property
 
