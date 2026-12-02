@@ -9,11 +9,17 @@ const meta: Meta<ZetaSegmentedControl> = {
   title: "Components/Segmented Control",
   component: "zeta-segmented-control",
   args: {
-    rounded: true
+    shape: "rounded",
+    rounded: true,
+    flavor: "default"
+  },
+  argTypes: {
+    shape: { options: ["rounded", "sharp", "full"], control: { type: "select" } },
+    flavor: { options: ["default", "inverse"], control: { type: "radio" } }
   },
   parameters: {
     design: {
-      url: "https://www.figma.com/design/JesXQFLaPJLc1BdBM4sisI/%F0%9F%A6%93-ZDS---Components?node-id=1046-20148"
+      url: "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=5757-774&m=dev"
     },
     status: {
       type: "ready"
@@ -26,7 +32,7 @@ export default meta;
 export const SegmentedControl: StoryObj<ZetaSegmentedControl> = {
   argTypes: { slot: { table: { disable: true } } },
   render: args => html`
-    <zeta-segmented-control .rounded=${args.rounded}>
+    <zeta-segmented-control aria-label="Example options" .rounded=${args.rounded} .shape=${args.shape} .flavor=${args.flavor}>
       <zeta-segmented-item>Item 1</zeta-segmented-item>
       <zeta-segmented-item>Item 2</zeta-segmented-item>
       <zeta-segmented-item active>Item 3</zeta-segmented-item>
@@ -38,10 +44,21 @@ export const SegmentedControl: StoryObj<ZetaSegmentedControl> = {
 export const SegmentedControlWithIcons: StoryObj<ZetaSegmentedControl> = {
   argTypes: { slot: { table: { disable: true } } },
   render: args => html`
-    <zeta-segmented-control .rounded=${args.rounded}>
-      <zeta-segmented-item active><zeta-icon>star</zeta-icon></zeta-segmented-item>
-      <zeta-segmented-item><zeta-icon>star</zeta-icon></zeta-segmented-item>
-      <zeta-segmented-item><zeta-icon>star</zeta-icon></zeta-segmented-item>
+    <zeta-segmented-control aria-label="Example options" .rounded=${args.rounded} .shape=${args.shape} .flavor=${args.flavor}>
+      <zeta-segmented-item active aria-label="Item 1"><zeta-icon>star</zeta-icon></zeta-segmented-item>
+      <zeta-segmented-item aria-label="Item 2"><zeta-icon>star</zeta-icon></zeta-segmented-item>
+      <zeta-segmented-item aria-label="Item 3"><zeta-icon>star</zeta-icon></zeta-segmented-item>
+    </zeta-segmented-control>
+  `
+};
+
+export const SegmentedControlWithIconsAndText: StoryObj<ZetaSegmentedControl> = {
+  argTypes: { slot: { table: { disable: true } } },
+  render: args => html`
+    <zeta-segmented-control aria-label="Example options" .rounded=${args.rounded} .shape=${args.shape} .flavor=${args.flavor}>
+      <zeta-segmented-item active><zeta-icon>star</zeta-icon>Item 1</zeta-segmented-item>
+      <zeta-segmented-item><zeta-icon>star</zeta-icon>Item 2</zeta-segmented-item>
+      <zeta-segmented-item><zeta-icon>star</zeta-icon>Item 3</zeta-segmented-item>
     </zeta-segmented-control>
   `
 };

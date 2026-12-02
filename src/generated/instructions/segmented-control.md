@@ -12,10 +12,13 @@ A row of mutually exclusive options sharing one track, where exactly one is acti
 
 ### Property Breakdown
 
-| Property | Type  | Default | Description                                                                                                                                                                      |
-| -------- | ----- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rounded  | true  | true    | Match the contour of the surface the control sits on. It reaches the track and every segment placed inside it, so the whole control stays consistent without touching the items. |
-| Rounded  | false | -       | The square-cornered pairing, for surfaces built from sharp controls.                                                                                                             |
+| Property | Type    | Default | Description                                                                                                                                                                                             |
+| -------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shape    | rounded | true    | Match the contour of the surface the control sits on. It reaches the track and every segment placed inside it, so the whole control stays consistent without touching the items.                        |
+| Shape    | sharp   | -       | The square-cornered pairing, for surfaces built from sharp controls.                                                                                                                                    |
+| Shape    | full    | -       | The pill-shaped pairing, for surfaces built from full-shaped controls.                                                                                                                                  |
+| Flavour  | default | true    | Used for lighter emphasis on selected controls. Fill of the selected control subcomponent is a lighter surface on a darker grey surface parent.                                                         |
+| Flavour  | inverse | -       | Used for stronger emphasis on selected controls. Fill of the selected control subcomponent is a darker surface on a lighter grey surface parent. The parent has a default-colored stroke on the border. |
 
 ### States & Triggers
 
@@ -84,39 +87,96 @@ A row of mutually exclusive options sharing one track, where exactly one is acti
   - Segmented Control/_Segmented item[2] (INSTANCE)
   - Segmented Control/More items Slot (SLOT)
 
-### Resolved tokens (default variant: Shape=rounded)
+### Dimensions (measured in Figma)
 
-| Layer                                | Field          | Raw     | Token                                  |
-| ------------------------------------ | -------------- | ------- | -------------------------------------- |
-| Segmented Control                    | fill[0]        | #e0e3e9 | interactive.neutral.background.pressed |
-| Segmented Control                    | cornerRadius   | 4       | radius.sm                              |
-| Segmented Control                    | itemSpacing    | 4       | space.2xs                              |
-| Segmented Control                    | padding.left   | 4       | space.2xs                              |
-| Segmented Control                    | padding.right  | 4       | space.2xs                              |
-| Segmented Control                    | padding.top    | 4       | space.2xs                              |
-| Segmented Control                    | padding.bottom | 4       | space.2xs                              |
-| Segmented Control/_Segmented item[1] | fill[0]        | #ffffff | interactive.neutral.background.focused |
-| Segmented Control/_Segmented item[1] | cornerRadius   | 4       | radius.sm                              |
-| Segmented Control/_Segmented item[1] | itemSpacing    | 4       | space.2xs                              |
-| Segmented Control/_Segmented item[1] | padding.left   | 12      | space.md                               |
-| Segmented Control/_Segmented item[1] | padding.right  | 16      | space.lg                               |
-| Segmented Control/_Segmented item[1] | padding.top    | 4       | space.2xs                              |
-| Segmented Control/_Segmented item[1] | padding.bottom | 4       | space.2xs                              |
-| Segmented Control/_Segmented item[2] | cornerRadius   | 4       | radius.sm                              |
-| Segmented Control/_Segmented item[2] | itemSpacing    | 4       | space.2xs                              |
-| Segmented Control/_Segmented item[2] | padding.left   | 12      | space.md                               |
-| Segmented Control/_Segmented item[2] | padding.right  | 16      | space.lg                               |
-| Segmented Control/_Segmented item[2] | padding.top    | 4       | space.2xs                              |
-| Segmented Control/_Segmented item[2] | padding.bottom | 4       | space.2xs                              |
-| Segmented Control/More items Slot    | itemSpacing    | 4       | space.2xs                              |
+| Layer                                                 | Width | Height | Sizing (H / V) | Auto layout                 |
+| ----------------------------------------------------- | ----- | ------ | -------------- | --------------------------- |
+| Segmented Control                                     | 289   | 44     | HUG / HUG      | HORIZONTAL, — / CENTER      |
+| _Segmented item[1]                                    | 91    | 36     | HUG / HUG      | HORIZONTAL, CENTER / CENTER |
+| _Segmented item[1]/Icon                               | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —             |
+| _Segmented item[1]/Icon/Star                          | 16    | 16     | FILL / FILL    | —                           |
+| _Segmented item[1]/Icon/Star/Icon                     | 16    | 16     | —              | —                           |
+| _Segmented item[1]/Item (text: "Item 1")              | 43    | 20     | HUG / HUG      | —                           |
+| _Segmented item[2]                                    | 91    | 36     | HUG / HUG      | HORIZONTAL, CENTER / CENTER |
+| _Segmented item[2]/Icon                               | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —             |
+| _Segmented item[2]/Icon/Star                          | 16    | 16     | FILL / FILL    | —                           |
+| _Segmented item[2]/Icon/Star/Icon                     | 16    | 16     | —              | —                           |
+| _Segmented item[2]/Item (text: "Item 2")              | 43    | 20     | HUG / HUG      | —                           |
+| More items Slot                                       | 91    | 36     | HUG / HUG      | HORIZONTAL, — / CENTER      |
+| More items Slot/_Segmented item                       | 91    | 36     | HUG / HUG      | HORIZONTAL, CENTER / CENTER |
+| More items Slot/_Segmented item/Icon                  | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —             |
+| More items Slot/_Segmented item/Icon/Star             | 16    | 16     | FILL / FILL    | —                           |
+| More items Slot/_Segmented item/Icon/Star/Icon        | 16    | 16     | —              | —                           |
+| More items Slot/_Segmented item/Item (text: "Item 3") | 43    | 20     | HUG / HUG      | —                           |
+
+### Resolved tokens (default variant: Shape=rounded, Flavour=default)
+
+| Layer                                          | Field          | Raw     | Token                                  |
+| ---------------------------------------------- | -------------- | ------- | -------------------------------------- |
+| Segmented Control                              | fill[0]        | #e0e3e9 | interactive.neutral.background.pressed |
+| Segmented Control                              | cornerRadius   | 4       | radius.sm                              |
+| Segmented Control                              | itemSpacing    | 4       | space.2xs                              |
+| Segmented Control                              | padding.left   | 4       | space.2xs                              |
+| Segmented Control                              | padding.right  | 4       | space.2xs                              |
+| Segmented Control                              | padding.top    | 4       | space.2xs                              |
+| Segmented Control                              | padding.bottom | 4       | space.2xs                              |
+| _Segmented item[1]                             | fill[0]        | #ffffff | interactive.neutral.background.focused |
+| _Segmented item[1]                             | cornerRadius   | 4       | radius.sm                              |
+| _Segmented item[1]                             | itemSpacing    | 4       | space.2xs                              |
+| _Segmented item[1]                             | padding.left   | 12      | space.md                               |
+| _Segmented item[1]                             | padding.right  | 16      | space.lg                               |
+| _Segmented item[1]                             | padding.top    | 4       | space.2xs                              |
+| _Segmented item[1]                             | padding.bottom | 4       | space.2xs                              |
+| _Segmented item[1]/Icon                        | width          | 16      | control.icon-sm                        |
+| _Segmented item[1]/Icon/Star/Icon              | fill[0]        | #0c0d0e | foreground.primary                     |
+| _Segmented item[1]/Item                        | fill[0]        | #0c0d0e | foreground.primary                     |
+| _Segmented item[1]/Item                        | fontSize       | 14      | label.medium.font size                 |
+| _Segmented item[1]/Item                        | lineHeight     | 20      | label.medium.line height               |
+| _Segmented item[1]/Item                        | letterSpacing  | 0       | label.medium.letter spacing            |
+| _Segmented item[2]                             | cornerRadius   | 4       | radius.sm                              |
+| _Segmented item[2]                             | itemSpacing    | 4       | space.2xs                              |
+| _Segmented item[2]                             | padding.left   | 12      | space.md                               |
+| _Segmented item[2]                             | padding.right  | 16      | space.lg                               |
+| _Segmented item[2]                             | padding.top    | 4       | space.2xs                              |
+| _Segmented item[2]                             | padding.bottom | 4       | space.2xs                              |
+| _Segmented item[2]/Icon                        | width          | 16      | control.icon-sm                        |
+| _Segmented item[2]/Icon/Star/Icon              | fill[0]        | #545963 | foreground.secondary                   |
+| _Segmented item[2]/Item                        | fill[0]        | #545963 | foreground.secondary                   |
+| _Segmented item[2]/Item                        | fontSize       | 14      | label.medium.font size                 |
+| _Segmented item[2]/Item                        | lineHeight     | 20      | label.medium.line height               |
+| _Segmented item[2]/Item                        | letterSpacing  | 0       | label.medium.letter spacing            |
+| More items Slot                                | itemSpacing    | 4       | space.2xs                              |
+| More items Slot/_Segmented item                | cornerRadius   | 4       | radius.sm                              |
+| More items Slot/_Segmented item                | itemSpacing    | 4       | space.2xs                              |
+| More items Slot/_Segmented item                | padding.left   | 12      | space.md                               |
+| More items Slot/_Segmented item                | padding.right  | 16      | space.lg                               |
+| More items Slot/_Segmented item                | padding.top    | 4       | space.2xs                              |
+| More items Slot/_Segmented item                | padding.bottom | 4       | space.2xs                              |
+| More items Slot/_Segmented item/Icon           | width          | 16      | control.icon-sm                        |
+| More items Slot/_Segmented item/Icon/Star/Icon | fill[0]        | #545963 | foreground.secondary                   |
+| More items Slot/_Segmented item/Item           | fill[0]        | #545963 | foreground.secondary                   |
+| More items Slot/_Segmented item/Item           | fontSize       | 14      | label.medium.font size                 |
+| More items Slot/_Segmented item/Item           | lineHeight     | 20      | label.medium.line height               |
+| More items Slot/_Segmented item/Item           | letterSpacing  | 0       | label.medium.letter spacing            |
 
 ### Token changes by property
 
-| Property | Value | Layer                                | Field        | Token       |
-| -------- | ----- | ------------------------------------ | ------------ | ----------- |
-| Shape    | sharp | Segmented Control                    | cornerRadius | radius.none |
-| Shape    | sharp | Segmented Control/_Segmented item[1] | cornerRadius | radius.none |
-| Shape    | sharp | Segmented Control/_Segmented item[2] | cornerRadius | radius.none |
+| Property | Value   | Layer                                               | Field        | Raw     | Token                                  |
+| -------- | ------- | --------------------------------------------------- | ------------ | ------- | -------------------------------------- |
+| Shape    | sharp   | Segmented Control                                   | cornerRadius | 0       | radius.none                            |
+| Shape    | sharp   | Segmented Control/_Segmented item[1]                | cornerRadius | 0       | radius.none                            |
+| Shape    | sharp   | Segmented Control/_Segmented item[2]                | cornerRadius | 0       | radius.none                            |
+| Shape    | sharp   | Segmented Control/More items Slot/_Segmented item   | cornerRadius | 0       | radius.none                            |
+| Shape    | full    | Segmented Control                                   | cornerRadius | 9999    | radius.pill                            |
+| Shape    | full    | Segmented Control/_Segmented item[1]                | cornerRadius | 9999    | radius.pill                            |
+| Shape    | full    | Segmented Control/_Segmented item[2]                | cornerRadius | 9999    | radius.pill                            |
+| Shape    | full    | Segmented Control/More items Slot/_Segmented item   | cornerRadius | 0       | radius.none                            |
+| Flavour  | inverse | Segmented Control                                   | fill[0]      | #ffffff | interactive.neutral.background.default |
+| Flavour  | inverse | Segmented Control                                   | stroke[0]    | #ced2db | border.default                         |
+| Flavour  | inverse | Segmented Control                                   | strokeWeight | 1       | —                                      |
+| Flavour  | inverse | Segmented Control/_Segmented item[1]                | fill[0]      | #1d1e23 | interactive.inverse.background.focused |
+| Flavour  | inverse | Segmented Control/_Segmented item[1]/Icon/Star/Icon | fill[0]      | #ffffff | foreground.inverse                     |
+| Flavour  | inverse | Segmented Control/_Segmented item[1]/Item           | fill[0]      | #ffffff | foreground.inverse                     |
 
 ## _Segmented item
 
@@ -131,14 +191,17 @@ One option inside a Segmented Control, carrying a label, an icon, or both. It is
 | Property | Type      | Default | Description                                                                                                                                                      |
 | -------- | --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Label    | text      | Item    | The option's name. Keep it to one or two words, because segments hug their labels and a single long option makes the whole row uneven.                           |
-| Rounded  | true      | true    | Follow the parent control rather than deciding here. Each Segmented Control variant already sets a matching value on the segments it places.                     |
-| Rounded  | false     | -       | The square-cornered pairing, used where the parent is sharp.                                                                                                     |
+| Shape    | rounded   | true    | Follow the parent control rather than deciding here. Each Segmented Control variant already sets a matching value on the segments it places.                     |
+| Shape    | sharp     | -       | The square-cornered pairing, used where the parent is sharp.                                                                                                     |
+| Shape    | full      | -       | The pill-shaped pairing, used where the parent is full-shaped as well.                                                                                           |
 | State    | default   | true    | An unchosen segment. Its label sits a step quieter than the others, which is what lets the chosen one stand out.                                                 |
 | State    | active    | -       | The chosen segment. Exactly one in a control should carry it, and nothing in the set enforces that.                                                              |
 | State    | hover     | -       | Pointer over an unchosen segment. It changes the label colour and adds no background, so the hover feedback is weaker here than on most controls in this system. |
 | Flavour  | default   | true    | Icon and label together, despite the name suggesting the plainest case. Use it when the icons add recognition the words alone do not.                            |
 | Flavour  | text only | -       | Labels alone, and the clearest choice whenever the options are not easily iconified.                                                                             |
 | Flavour  | icon only | -       | Icons alone, for a control tight on space. Nothing names the options on screen, so the icons have to be unambiguous and the names supplied another way.          |
+| Style    | default   | true    | The subcomponents for Segment control used within the default style parent component. Active pills have a light fill.                                            |
+| Style    | inverse   | -       | The subcomponents for Segment control used within the inverse style parent component. Active pills have a inverse dark fill.                                     |
 
 ### States & Triggers
 
@@ -196,9 +259,9 @@ One option inside a Segmented Control, carrying a label, an icon, or both. It is
 | Size     | Hug width, fixed height | 36 tall in all eighteen variants. Width follows the content, 80 at the default flavour, 64 at text only and 48 at icon only with the shipped label.                                                     |
 | Padding  | Per Flavour             | space/xs top and bottom throughout. Horizontally space/md on the default flavour and space/lg on both text only and icon only, so dropping a part widens the padding rather than narrowing the segment. |
 | Gap      | Per Flavour             | space/xs on the default flavour. Text only and icon only declare space/sm, which separates nothing because each has a single child.                                                                     |
-| Radius   | Per Rounded             | radius/sm when true and radius/none when false.                                                                                                                                                         |
+| Radius   | Per Shape               | radius/sm when true and radius/none when false.                                                                                                                                                         |
 | Fill     | Per State               | Only active carries one, interactive/neutral/background/focused. default and hover have no fill at all.                                                                                                 |
-| Label    | Theming                 | label/medium, IBM Plex Sans Medium 14 over a 20px line. foreground/secondary at default, foreground/primary on both hover and active.                                                                   |
+| Label    | Theming                 | label/medium. foreground/secondary at default, foreground/primary on both hover and active.                                                                                                             |
 | Icon     | Fixed                   | Icon at Size=small, 16 square, swapped to Star in every variant that shows one.                                                                                                                         |
 
 ### Layer structure
@@ -207,38 +270,53 @@ One option inside a Segmented Control, carrying a label, an icon, or both. It is
   - _Segmented item/Icon (INSTANCE, icon: star)
   - _Segmented item/Item (TEXT)
 
-### Resolved tokens (default variant: Rounded=true, State=default, Flavour=default)
+### Dimensions (measured in Figma)
 
-| Layer                | Field          | Raw     | Token                       |
-| -------------------- | -------------- | ------- | --------------------------- |
-| _Segmented item      | cornerRadius   | 4       | radius.sm                   |
-| _Segmented item      | itemSpacing    | 4       | space.2xs                   |
-| _Segmented item      | padding.left   | 12      | space.md                    |
-| _Segmented item      | padding.right  | 16      | space.lg                    |
-| _Segmented item      | padding.top    | 4       | space.2xs                   |
-| _Segmented item      | padding.bottom | 4       | space.2xs                   |
-| _Segmented item/Icon | fill[0]        | #545963 | foreground.secondary        |
-| _Segmented item/Item | fill[0]        | #545963 | foreground.secondary        |
-| _Segmented item/Item | fontSize       | 14      | label.medium.font size      |
-| _Segmented item/Item | lineHeight     | 20      | label.medium.line height    |
-| _Segmented item/Item | letterSpacing  | 0       | label.medium.letter spacing |
+Measured on the standalone component. Inside a parent component these layers can size differently (for example, fill the parent instead of a fixed width); the parent's own table is the one that applies in use.
+
+| Layer               | Width | Height | Sizing (H / V) | Auto layout                 |
+| ------------------- | ----- | ------ | -------------- | --------------------------- |
+| _Segmented item     | 80    | 36     | HUG / HUG      | HORIZONTAL, CENTER / CENTER |
+| Icon                | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —             |
+| Icon/Star           | 16    | 16     | FILL / FILL    | —                           |
+| Icon/Star/Icon      | 16    | 16     | —              | —                           |
+| Item (text: "Item") | 32    | 20     | HUG / HUG      | —                           |
+
+### Resolved tokens (default variant: Shape=rounded, State=default, Flavour=default, Style=default)
+
+| Layer           | Field          | Raw     | Token                       |
+| --------------- | -------------- | ------- | --------------------------- |
+| _Segmented item | cornerRadius   | 4       | radius.sm                   |
+| _Segmented item | itemSpacing    | 4       | space.2xs                   |
+| _Segmented item | padding.left   | 12      | space.md                    |
+| _Segmented item | padding.right  | 16      | space.lg                    |
+| _Segmented item | padding.top    | 4       | space.2xs                   |
+| _Segmented item | padding.bottom | 4       | space.2xs                   |
+| Icon            | width          | 16      | control.icon-sm             |
+| Icon/Star/Icon  | fill[0]        | #545963 | foreground.secondary        |
+| Item            | fill[0]        | #545963 | foreground.secondary        |
+| Item            | fontSize       | 14      | label.medium.font size      |
+| Item            | lineHeight     | 20      | label.medium.line height    |
+| Item            | letterSpacing  | 0       | label.medium.letter spacing |
 
 ### Token changes by property
 
-| Property | Value     | Layer                | Field         | Token                                  |
-| -------- | --------- | -------------------- | ------------- | -------------------------------------- |
-| Rounded  | false     | _Segmented item      | cornerRadius  | radius.none                            |
-| State    | active    | _Segmented item      | fill[0]       | interactive.neutral.background.focused |
-| State    | active    | _Segmented item/Icon | fill[0]       | foreground.primary                     |
-| State    | active    | _Segmented item/Item | fill[0]       | foreground.primary                     |
-| State    | hover     | _Segmented item/Icon | fill[0]       | foreground.primary                     |
-| State    | hover     | _Segmented item/Item | fill[0]       | foreground.primary                     |
-| Flavour  | text only | _Segmented item      | itemSpacing   | space.sm                               |
-| Flavour  | text only | _Segmented item      | padding.left  | space.lg                               |
-| Flavour  | text only | _Segmented item/Icon | fill[0]       | —                                      |
-| Flavour  | icon only | _Segmented item      | itemSpacing   | space.sm                               |
-| Flavour  | icon only | _Segmented item      | padding.left  | space.lg                               |
-| Flavour  | icon only | _Segmented item/Item | fill[0]       | —                                      |
-| Flavour  | icon only | _Segmented item/Item | fontSize      | —                                      |
-| Flavour  | icon only | _Segmented item/Item | lineHeight    | —                                      |
-| Flavour  | icon only | _Segmented item/Item | letterSpacing | —                                      |
+| Property | Value     | Layer                          | Field         | Raw     | Token                                  |
+| -------- | --------- | ------------------------------ | ------------- | ------- | -------------------------------------- |
+| Shape    | full      | _Segmented item                | cornerRadius  | 9999    | radius.pill                            |
+| Shape    | sharp     | _Segmented item                | cornerRadius  | 0       | radius.none                            |
+| State    | active    | _Segmented item                | fill[0]       | #ffffff | interactive.neutral.background.focused |
+| State    | active    | _Segmented item/Icon/Star/Icon | fill[0]       | #0c0d0e | foreground.primary                     |
+| State    | active    | _Segmented item/Item           | fill[0]       | #0c0d0e | foreground.primary                     |
+| State    | hover     | _Segmented item/Icon/Star/Icon | fill[0]       | #0c0d0e | foreground.primary                     |
+| State    | hover     | _Segmented item/Item           | fill[0]       | #0c0d0e | foreground.primary                     |
+| Flavour  | text only | _Segmented item                | itemSpacing   | 8       | space.sm                               |
+| Flavour  | text only | _Segmented item                | padding.left  | 16      | space.lg                               |
+| Flavour  | text only | _Segmented item/Icon           | width         | —       | —                                      |
+| Flavour  | text only | _Segmented item/Icon/Star/Icon | fill[0]       | —       | —                                      |
+| Flavour  | icon only | _Segmented item                | itemSpacing   | 8       | space.sm                               |
+| Flavour  | icon only | _Segmented item                | padding.left  | 16      | space.lg                               |
+| Flavour  | icon only | _Segmented item/Item           | fill[0]       | —       | —                                      |
+| Flavour  | icon only | _Segmented item/Item           | fontSize      | —       | —                                      |
+| Flavour  | icon only | _Segmented item/Item           | lineHeight    | —       | —                                      |
+| Flavour  | icon only | _Segmented item/Item           | letterSpacing | —       | —                                      |
