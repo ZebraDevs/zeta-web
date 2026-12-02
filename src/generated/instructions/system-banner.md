@@ -83,8 +83,8 @@ A full-width message pinned to the top of a mobile screen, carrying a status col
 | Property        | Type                    | Description                                                                                                                                                                                                                                                         |
 | --------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Size            | Fixed width, hug height | 412px wide, with the height following the content. The banner spans the screen rather than sitting inside a column.                                                                                                                                                 |
-| Padding         | Fixed                   | 8px (space/sm) on all four sides of the message row, with a further 8px (space/sm) above and below the text column.                                                                                                                                                 |
-| Gap             | Fixed                   | 4px (space/2xs) between the glyph, the text column and the dismiss control. 8px (space/sm) between the text block and the action row.                                                                                                                               |
+| Padding         | Fixed                   | space/sm on all four sides of the message row, with a further space/sm above and below the text column.                                                                                                                                                             |
+| Gap             | Fixed                   | space/2xs between the glyph, the text column and the dismiss control. space/sm between the text block and the action row.                                                                                                                                           |
 | Radius          | None                    | Square on every corner. The banner meets both screen edges, so a radius would leave a gap at the sides.                                                                                                                                                             |
 | Colour          | Theming                 | The background is feedback/<status>/background/strong, one token per Status. Default resolves to the success token rather than a neutral one. Every variant is locked to the Dark palette mode, whatever mode its container uses.                                   |
 | Typography      | Fixed                   | Title is label/large, description is body/small and the action label is label/medium. Title and description sit on foreground/on-strong; the action label takes the outline-contrast Button's foreground/primary. The Dark lock keeps that label white beside them. |
@@ -105,68 +105,161 @@ A full-width message pinned to the top of a mobile screen, carrying a status col
       - System Banner (Mobile)/Container/Content/Action Slot (SLOT)
     - System Banner (Mobile)/Container/Dismiss (INSTANCE)
 
+### Dimensions (measured in Figma)
+
+| Layer                                                                                              | Width | Height | Sizing (H / V) | Auto layout                        |
+| -------------------------------------------------------------------------------------------------- | ----- | ------ | -------------- | ---------------------------------- |
+| System Banner (Mobile)                                                                             | 412   | 208    | FIXED / HUG    | VERTICAL, — / —                    |
+| Status Bar                                                                                         | 412   | 48     | FILL / FIXED   | HORIZONTAL, SPACE_BETWEEN / CENTER |
+| Status Bar/Time                                                                                    | 44.99 | 17     | HUG / HUG      | HORIZONTAL, CENTER / CENTER        |
+| Status Bar/Time/clock                                                                              | 29    | 17     | HUG / HUG      | HORIZONTAL, — / CENTER             |
+| Status Bar/Time/clock/Hours (text: "9")                                                            | 9     | 17     | HUG / HUG      | —                                  |
+| Status Bar/Time/clock/: (text: ":")                                                                | 4     | 17     | HUG / HUG      | —                                  |
+| Status Bar/Time/clock/Minutes (text: "41")                                                         | 16    | 17     | HUG / HUG      | —                                  |
+| Status Bar/Time/location arrow                                                                     | 11.99 | 11.99  | FIXED / FIXED  | —                                  |
+| Status Bar/Icons                                                                                   | 75    | 12     | HUG / HUG      | HORIZONTAL, MAX / CENTER           |
+| Status Bar/Icons/Cellular Signal                                                                   | 18    | 10     | FIXED / FIXED  | —                                  |
+| Status Bar/Icons/Cellular Signal/Bar 1                                                             | 3     | 4      | —              | —                                  |
+| Status Bar/Icons/Cellular Signal/Bar 2                                                             | 3     | 6      | —              | —                                  |
+| Status Bar/Icons/Cellular Signal/Bar 3                                                             | 3     | 8      | —              | —                                  |
+| Status Bar/Icons/Cellular Signal/Bar 4                                                             | 3     | 10     | —              | —                                  |
+| Status Bar/Icons/Wifi                                                                              | 16    | 11.62  | FIXED / FIXED  | —                                  |
+| Status Bar/Icons/Wifi/Bar 1                                                                        | 5.01  | 3.51   | —              | —                                  |
+| Status Bar/Icons/Wifi/Bar 2                                                                        | 10.01 | 4      | —              | —                                  |
+| Status Bar/Icons/Wifi/Bar 3                                                                        | 16    | 5      | —              | —                                  |
+| Status Bar/Icons/Battery                                                                           | 24    | 12     | FIXED / FIXED  | —                                  |
+| Status Bar/Icons/Battery/border                                                                    | 21    | 12     | —              | —                                  |
+| Status Bar/Icons/Battery/indicator                                                                 | 17    | 8      | —              | —                                  |
+| Status Bar/Icons/Battery/cap                                                                       | 2     | 4      | —              | —                                  |
+| Container                                                                                          | 412   | 160    | FILL / HUG     | HORIZONTAL, — / —                  |
+| Container/Status Icon                                                                              | 40    | 40     | FIXED / FIXED  | VERTICAL, CENTER / CENTER          |
+| Container/Status Icon/Verified                                                                     | 20    | 20     | FIXED / FIXED  | —                                  |
+| Container/Status Icon/Verified/Icon                                                                | 20    | 20     | —              | —                                  |
+| Container/Content                                                                                  | 308   | 144    | FILL / HUG     | VERTICAL, CENTER / —               |
+| Container/Content/Text                                                                             | 308   | 76     | FILL / HUG     | VERTICAL, — / —                    |
+| Container/Content/Text/Title (text: "Banner Title")                                                | 308   | 24     | FILL / HUG     | —                                  |
+| Container/Content/Text/Description Container                                                       | 308   | 52     | FILL / HUG     | VERTICAL, CENTER / CENTER          |
+| Container/Content/Text/Description Container/Description (text: "Description of the badge goes …") | 308   | 36     | FILL / HUG     | —                                  |
+| Container/Content/Action Slot                                                                      | 308   | 44     | FILL / HUG     | HORIZONTAL, — / CENTER             |
+| Container/Content/Action Slot/Button                                                               | 83    | 36     | HUG / FIXED    | HORIZONTAL, CENTER / CENTER        |
+| Container/Content/Action Slot/Button/Label                                                         | 59    | 20     | HUG / HUG      | HORIZONTAL, CENTER / CENTER        |
+| Container/Content/Action Slot/Button/Label/Label (text: "Primary")                                 | 51    | 20     | HUG / HUG      | —                                  |
+| Container/Dismiss                                                                                  | 40    | 40     | FIXED / FIXED  | HORIZONTAL, CENTER / CENTER        |
+| Container/Dismiss/Icon                                                                             | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —                    |
+| Container/Dismiss/Icon/Close                                                                       | 20    | 20     | FILL / FILL    | —                                  |
+| Container/Dismiss/Icon/Close/Icon                                                                  | 20    | 20     | —              | —                                  |
+
 ### Resolved tokens (default variant: Status=Default)
 
-| Layer                                                                           | Field          | Raw       | Token                                |
-| ------------------------------------------------------------------------------- | -------------- | --------- | ------------------------------------ |
-| System Banner (Mobile)                                                          | fill[0]        | #00864f   | feedback.success.background.strong   |
-| System Banner (Mobile)/Status Bar                                               | itemSpacing    | 67        | —                                    |
-| System Banner (Mobile)/Status Bar                                               | padding.left   | 16        | space.lg                             |
-| System Banner (Mobile)/Status Bar                                               | padding.right  | 16        | space.lg                             |
-| System Banner (Mobile)/Status Bar                                               | padding.top    | 16        | space.gutter                         |
-| System Banner (Mobile)/Status Bar                                               | padding.bottom | 16        | space.gutter                         |
-| System Banner (Mobile)/Container                                                | itemSpacing    | 4         | space.2xs                            |
-| System Banner (Mobile)/Container                                                | padding.left   | 8         | space.sm                             |
-| System Banner (Mobile)/Container                                                | padding.right  | 8         | space.sm                             |
-| System Banner (Mobile)/Container                                                | padding.top    | 8         | space.sm                             |
-| System Banner (Mobile)/Container                                                | padding.bottom | 8         | space.sm                             |
-| System Banner (Mobile)/Container/Status Icon                                    | height         | 40        | control.target-min                   |
-| System Banner (Mobile)/Container/Status Icon                                    | fill[0]        | #ffffff   | foreground.primary                   |
-| System Banner (Mobile)/Container/Content                                        | itemSpacing    | 8         | space.sm                             |
-| System Banner (Mobile)/Container/Content                                        | padding.top    | 8         | space.sm                             |
-| System Banner (Mobile)/Container/Content                                        | padding.bottom | 8         | space.sm                             |
-| System Banner (Mobile)/Container/Content/Text/Title                             | fill[0]        | #ffffff   | foreground.primary                   |
-| System Banner (Mobile)/Container/Content/Text/Title                             | fontSize       | 16        | label.large.font size                |
-| System Banner (Mobile)/Container/Content/Text/Title                             | lineHeight     | 24        | label.large.line height              |
-| System Banner (Mobile)/Container/Content/Text/Title                             | letterSpacing  | 0         | label.large.letter spacing           |
-| System Banner (Mobile)/Container/Content/Text/Description Container             | itemSpacing    | 10        | —                                    |
-| System Banner (Mobile)/Container/Content/Text/Description Container             | padding.top    | 8         | space.sm                             |
-| System Banner (Mobile)/Container/Content/Text/Description Container             | padding.bottom | 8         | space.sm                             |
-| System Banner (Mobile)/Container/Content/Text/Description Container/Description | fill[0]        | #ffffff   | foreground.primary                   |
-| System Banner (Mobile)/Container/Content/Text/Description Container/Description | fontSize       | 14        | body.small.font size                 |
-| System Banner (Mobile)/Container/Content/Text/Description Container/Description | lineHeight     | 18        | body.small.line height               |
-| System Banner (Mobile)/Container/Content/Text/Description Container/Description | letterSpacing  | 0         | body.small.letter spacing            |
-| System Banner (Mobile)/Container/Content/Action Slot                            | itemSpacing    | 8         | space.sm                             |
-| System Banner (Mobile)/Container/Content/Action Slot                            | padding.top    | 4         | space.2xs                            |
-| System Banner (Mobile)/Container/Content/Action Slot                            | padding.bottom | 4         | space.2xs                            |
-| System Banner (Mobile)/Container/Dismiss                                        | width          | 40        | control.md                           |
-| System Banner (Mobile)/Container/Dismiss                                        | height         | 40        | control.md                           |
-| System Banner (Mobile)/Container/Dismiss                                        | fill[0]        | #d6dce200 | interactive.ghost.background.default |
-| System Banner (Mobile)/Container/Dismiss                                        | stroke[0]      | #545963   | interactive.neutral.border.default   |
-| System Banner (Mobile)/Container/Dismiss                                        | cornerRadius   | 4         | radius.element-sm                    |
-| System Banner (Mobile)/Container/Dismiss                                        | strokeWeight   | 0         | stroke.base                          |
-| System Banner (Mobile)/Container/Dismiss                                        | padding.left   | 4         | space.2xs                            |
-| System Banner (Mobile)/Container/Dismiss                                        | padding.right  | 4         | space.2xs                            |
-| System Banner (Mobile)/Container/Dismiss                                        | padding.top    | 4         | space.2xs                            |
-| System Banner (Mobile)/Container/Dismiss                                        | padding.bottom | 4         | space.2xs                            |
+| Layer                                                    | Field          | Raw         | Token                                |
+| -------------------------------------------------------- | -------------- | ----------- | ------------------------------------ |
+| System Banner (Mobile)                                   | fill[0]        | #00864f     | feedback.success.background.strong   |
+| Status Bar                                               | padding.left   | 16          | space.lg                             |
+| Status Bar                                               | padding.right  | 16          | space.lg                             |
+| Status Bar                                               | padding.top    | 16          | space.gutter                         |
+| Status Bar                                               | padding.bottom | 16          | space.gutter                         |
+| Status Bar/Time                                          | itemSpacing    | 4           | —                                    |
+| Status Bar/Time/clock                                    | fill[0]        | #ffffff     | —                                    |
+| Status Bar/Time/clock/Hours                              | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Time/clock/Hours                              | fontSize       | 14          | —                                    |
+| Status Bar/Time/clock/Hours                              | lineHeight     | 16.70703125 | —                                    |
+| Status Bar/Time/clock/Hours                              | letterSpacing  | 0           | —                                    |
+| Status Bar/Time/clock/:                                  | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Time/clock/:                                  | fontSize       | 14          | —                                    |
+| Status Bar/Time/clock/:                                  | lineHeight     | 16.70703125 | —                                    |
+| Status Bar/Time/clock/:                                  | letterSpacing  | 0           | —                                    |
+| Status Bar/Time/clock/Minutes                            | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Time/clock/Minutes                            | fontSize       | 14          | —                                    |
+| Status Bar/Time/clock/Minutes                            | lineHeight     | 16.70703125 | —                                    |
+| Status Bar/Time/clock/Minutes                            | letterSpacing  | 0           | —                                    |
+| Status Bar/Time/location arrow                           | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Icons                                         | itemSpacing    | 8.5         | —                                    |
+| Status Bar/Icons/Cellular Signal/Bar 1                   | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Icons/Cellular Signal/Bar 2                   | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Icons/Cellular Signal/Bar 3                   | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Icons/Cellular Signal/Bar 4                   | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Icons/Wifi                                    | fill[0]        | #ffffff     | —                                    |
+| Status Bar/Icons/Wifi/Bar 1                              | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Icons/Wifi/Bar 2                              | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Icons/Wifi/Bar 3                              | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Icons/Battery                                 | fill[0]        | #ffffff     | —                                    |
+| Status Bar/Icons/Battery/border                          | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Icons/Battery/indicator                       | fill[0]        | #ffffff     | foreground.primary                   |
+| Status Bar/Icons/Battery/indicator                       | cornerRadius   | 1           | —                                    |
+| Status Bar/Icons/Battery/cap                             | fill[0]        | #ffffff     | foreground.primary                   |
+| Container                                                | itemSpacing    | 4           | space.2xs                            |
+| Container                                                | padding.left   | 8           | space.sm                             |
+| Container                                                | padding.right  | 8           | space.sm                             |
+| Container                                                | padding.top    | 8           | space.sm                             |
+| Container                                                | padding.bottom | 8           | space.sm                             |
+| Container/Status Icon                                    | height         | 40          | control.target-min                   |
+| Container/Status Icon/Verified                           | width          | 20          | control.icon-md                      |
+| Container/Status Icon/Verified                           | height         | 20          | control.icon-md                      |
+| Container/Status Icon/Verified/Icon                      | fill[0]        | #ffffff     | foreground.primary                   |
+| Container/Content                                        | itemSpacing    | 8           | space.sm                             |
+| Container/Content                                        | padding.top    | 8           | space.sm                             |
+| Container/Content                                        | padding.bottom | 8           | space.sm                             |
+| Container/Content/Text/Title                             | fill[0]        | #ffffff     | foreground.primary                   |
+| Container/Content/Text/Title                             | fontSize       | 16          | label.large.font size                |
+| Container/Content/Text/Title                             | lineHeight     | 24          | label.large.line height              |
+| Container/Content/Text/Title                             | letterSpacing  | 0           | label.large.letter spacing           |
+| Container/Content/Text/Description Container             | itemSpacing    | 10          | —                                    |
+| Container/Content/Text/Description Container             | padding.top    | 8           | space.sm                             |
+| Container/Content/Text/Description Container             | padding.bottom | 8           | space.sm                             |
+| Container/Content/Text/Description Container/Description | fill[0]        | #ffffff     | foreground.primary                   |
+| Container/Content/Text/Description Container/Description | fontSize       | 14          | body.small.font size                 |
+| Container/Content/Text/Description Container/Description | lineHeight     | 18          | body.small.line height               |
+| Container/Content/Text/Description Container/Description | letterSpacing  | 0           | body.small.letter spacing            |
+| Container/Content/Action Slot                            | itemSpacing    | 8           | space.sm                             |
+| Container/Content/Action Slot                            | padding.top    | 4           | space.2xs                            |
+| Container/Content/Action Slot                            | padding.bottom | 4           | space.2xs                            |
+| Container/Content/Action Slot/Button                     | height         | 36          | control.sm                           |
+| Container/Content/Action Slot/Button                     | fill[0]        | #d6dce200   | interactive.ghost.background.default |
+| Container/Content/Action Slot/Button                     | stroke[0]      | #f3f6fa     | interactive.inverse.border.default   |
+| Container/Content/Action Slot/Button                     | cornerRadius   | 4           | radius.element-sm                    |
+| Container/Content/Action Slot/Button                     | strokeWeight   | 1           | stroke.thin                          |
+| Container/Content/Action Slot/Button                     | padding.left   | 12          | space.md                             |
+| Container/Content/Action Slot/Button                     | padding.right  | 12          | space.md                             |
+| Container/Content/Action Slot/Button                     | padding.top    | 4           | space.2xs                            |
+| Container/Content/Action Slot/Button                     | padding.bottom | 4           | space.2xs                            |
+| Container/Content/Action Slot/Button/Label               | padding.left   | 4           | space.2xs                            |
+| Container/Content/Action Slot/Button/Label               | padding.right  | 4           | space.2xs                            |
+| Container/Content/Action Slot/Button/Label/Label         | fill[0]        | #ffffff     | foreground.primary                   |
+| Container/Content/Action Slot/Button/Label/Label         | fontSize       | 14          | label.medium.font size               |
+| Container/Content/Action Slot/Button/Label/Label         | lineHeight     | 20          | label.medium.line height             |
+| Container/Content/Action Slot/Button/Label/Label         | letterSpacing  | 0           | label.medium.letter spacing          |
+| Container/Dismiss                                        | width          | 40          | control.md                           |
+| Container/Dismiss                                        | height         | 40          | control.md                           |
+| Container/Dismiss                                        | fill[0]        | #d6dce200   | interactive.ghost.background.default |
+| Container/Dismiss                                        | stroke[0]      | #545963     | interactive.neutral.border.default   |
+| Container/Dismiss                                        | cornerRadius   | 4           | radius.element-sm                    |
+| Container/Dismiss                                        | strokeWeight   | 0           | stroke.base                          |
+| Container/Dismiss                                        | padding.left   | 4           | space.2xs                            |
+| Container/Dismiss                                        | padding.right  | 4           | space.2xs                            |
+| Container/Dismiss                                        | padding.top    | 4           | space.2xs                            |
+| Container/Dismiss                                        | padding.bottom | 4           | space.2xs                            |
+| Container/Dismiss/Icon                                   | width          | 20          | control.icon-md                      |
+| Container/Dismiss/Icon/Close/Icon                        | fill[0]        | #ffffff     | foreground.primary                   |
 
 ### Token changes by property
 
-| Property | Value    | Layer                                    | Field          | Token                              |
-| -------- | -------- | ---------------------------------------- | -------------- | ---------------------------------- |
-| Status   | negative | System Banner (Mobile)                   | fill[0]        | feedback.error.background.strong   |
-| Status   | negative | System Banner (Mobile)/Container/Dismiss | width          | —                                  |
-| Status   | negative | System Banner (Mobile)/Container/Dismiss | height         | —                                  |
-| Status   | negative | System Banner (Mobile)/Container/Dismiss | fill[0]        | —                                  |
-| Status   | negative | System Banner (Mobile)/Container/Dismiss | stroke[0]      | —                                  |
-| Status   | negative | System Banner (Mobile)/Container/Dismiss | cornerRadius   | —                                  |
-| Status   | negative | System Banner (Mobile)/Container/Dismiss | strokeWeight   | —                                  |
-| Status   | negative | System Banner (Mobile)/Container/Dismiss | padding.left   | —                                  |
-| Status   | negative | System Banner (Mobile)/Container/Dismiss | padding.right  | —                                  |
-| Status   | negative | System Banner (Mobile)/Container/Dismiss | padding.top    | —                                  |
-| Status   | negative | System Banner (Mobile)/Container/Dismiss | padding.bottom | —                                  |
-| Status   | warning  | System Banner (Mobile)                   | fill[0]        | feedback.warning.background.strong |
-| Status   | Info     | System Banner (Mobile)                   | fill[0]        | feedback.info.background.strong    |
+| Property | Value    | Layer                                                    | Field          | Token                              |
+| -------- | -------- | -------------------------------------------------------- | -------------- | ---------------------------------- |
+| Status   | negative | System Banner (Mobile)                                   | fill[0]        | feedback.error.background.strong   |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss                 | width          | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss                 | height         | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss                 | fill[0]        | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss                 | stroke[0]      | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss                 | cornerRadius   | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss                 | strokeWeight   | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss                 | padding.left   | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss                 | padding.right  | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss                 | padding.top    | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss                 | padding.bottom | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss/Icon            | width          | —                                  |
+| Status   | negative | System Banner (Mobile)/Container/Dismiss/Icon/Close/Icon | fill[0]        | —                                  |
+| Status   | warning  | System Banner (Mobile)                                   | fill[0]        | feedback.warning.background.strong |
+| Status   | Info     | System Banner (Mobile)                                   | fill[0]        | feedback.info.background.strong    |
 
 ## System Banner (Desktop)
 
@@ -250,13 +343,13 @@ A full-width message pinned to the top of a desktop view, carrying a status colo
 | Property        | Type                    | Description                                                                                                                                                                                                                                                          |
 | --------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Size            | Fixed width, hug height | 983px wide. 68px tall on single line and 142px on multiline, with the height following the description.                                                                                                                                                              |
-| Padding         | Fixed                   | 16px on all four sides of the message row, with a further 4px (space/2xs) above and below the text on multiline.                                                                                                                                                     |
-| Gap             | Fixed                   | 8px between the glyph, the content and the dismiss control. 16px (space/lg) inside the content between the text and the action row.                                                                                                                                  |
+| Padding         | Fixed                   | 16px on all four sides of the message row, with a further space/2xs above and below the text on multiline.                                                                                                                                                           |
+| Gap             | Fixed                   | 8px between the glyph, the content and the dismiss control. space/lg inside the content between the text and the action row.                                                                                                                                         |
 | Radius          | None                    | Square on every corner. The banner spans the full width of the view, so a radius would leave a gap at the sides.                                                                                                                                                     |
 | Colour          | Theming                 | The background is feedback/<status>/background/strong, one token per Status. Default resolves to the success token rather than a neutral one. Every variant is locked to the Dark palette mode, whatever mode its container uses.                                    |
 | Typography      | Fixed                   | Title is label/medium, description is body/small and the action label is label/medium. Title and description sit on foreground/on-strong; the action label takes the outline-contrast Button's foreground/primary. The Dark lock keeps that label white beside them. |
 | Status glyph    | Fixed                   | A medium unframed Icon inside a 36×36px container, held to the top of the message row.                                                                                                                                                                               |
-| Dismiss control | Fixed                   | A 36×36px Icon Button with 4px (space/2xs) around a 20px glyph, at the trailing edge of the row.                                                                                                                                                                     |
+| Dismiss control | Fixed                   | A 36×36px Icon Button with space/2xs around a 20px glyph, at the trailing edge of the row.                                                                                                                                                                           |
 
 ### Layer structure
 
@@ -271,68 +364,116 @@ A full-width message pinned to the top of a desktop view, carrying a status colo
       - System Banner (Desktop)/Container/Content/Action Slot (SLOT)
     - System Banner (Desktop)/Container/Dismiss (INSTANCE)
 
+### Dimensions (measured in Figma)
+
+| Layer                                                             | Width | Height | Sizing (H / V) | Auto layout                 |
+| ----------------------------------------------------------------- | ----- | ------ | -------------- | --------------------------- |
+| System Banner (Desktop)                                           | 983   | 68     | FIXED / HUG    | VERTICAL, — / —             |
+| Container                                                         | 983   | 68     | FILL / HUG     | HORIZONTAL, — / —           |
+| Container/Icon Container                                          | 36    | 36     | FIXED / FIXED  | VERTICAL, CENTER / CENTER   |
+| Container/Icon Container/Status Icon                              | 20    | 20     | HUG / FIXED    | VERTICAL, — / —             |
+| Container/Icon Container/Status Icon/Check Circle                 | 20    | 20     | FIXED / FILL   | —                           |
+| Container/Icon Container/Status Icon/Check Circle/Icon            | 20    | 20     | —              | —                           |
+| Container/Content                                                 | 863   | 36     | FILL / HUG     | HORIZONTAL, — / CENTER      |
+| Container/Content/Text                                            | 771   | 36     | FILL / HUG     | HORIZONTAL, — / CENTER      |
+| Container/Content/Text/Title (text: "Banner Title")               | 771   | 20     | FILL / HUG     | —                           |
+| Container/Content/Action Slot                                     | 76    | 36     | HUG / HUG      | HORIZONTAL, — / CENTER      |
+| Container/Content/Action Slot/Button                              | 76    | 36     | HUG / FIXED    | HORIZONTAL, CENTER / CENTER |
+| Container/Content/Action Slot/Button/Label                        | 52    | 20     | HUG / HUG      | HORIZONTAL, CENTER / CENTER |
+| Container/Content/Action Slot/Button/Label/Label (text: "Button") | 44    | 20     | HUG / HUG      | —                           |
+| Container/Dismiss                                                 | 36    | 36     | FIXED / FIXED  | HORIZONTAL, CENTER / CENTER |
+| Container/Dismiss/Icon                                            | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —             |
+| Container/Dismiss/Icon/Close                                      | 16    | 16     | FILL / FILL    | —                           |
+| Container/Dismiss/Icon/Close/Icon                                 | 16    | 16     | —              | —                           |
+
 ### Resolved tokens (default variant: Status=Default, Content Type=single line)
 
-| Layer                                                        | Field          | Raw       | Token                                |
-| ------------------------------------------------------------ | -------------- | --------- | ------------------------------------ |
-| System Banner (Desktop)                                      | fill[0]        | #00864f   | feedback.success.background.strong   |
-| System Banner (Desktop)                                      | itemSpacing    | 8         | —                                    |
-| System Banner (Desktop)/Container                            | itemSpacing    | 8         | space.sm                             |
-| System Banner (Desktop)/Container                            | padding.left   | 16        | space.lg                             |
-| System Banner (Desktop)/Container                            | padding.right  | 16        | space.lg                             |
-| System Banner (Desktop)/Container                            | padding.top    | 16        | space.lg                             |
-| System Banner (Desktop)/Container                            | padding.bottom | 16        | space.lg                             |
-| System Banner (Desktop)/Container/Icon Container             | width          | 36        | control.sm                           |
-| System Banner (Desktop)/Container/Icon Container             | height         | 36        | control.sm                           |
-| System Banner (Desktop)/Container/Icon Container             | itemSpacing    | 10        | —                                    |
-| System Banner (Desktop)/Container/Icon Container/Status Icon | fill[0]        | #ffffff   | foreground.primary                   |
-| System Banner (Desktop)/Container/Content                    | itemSpacing    | 16        | space.lg                             |
-| System Banner (Desktop)/Container/Content/Text               | itemSpacing    | 12        | space.card                           |
-| System Banner (Desktop)/Container/Content/Text               | padding.top    | 8         | space.sm                             |
-| System Banner (Desktop)/Container/Content/Text               | padding.bottom | 8         | space.sm                             |
-| System Banner (Desktop)/Container/Content/Text/Title         | fill[0]        | #ffffff   | foreground.primary                   |
-| System Banner (Desktop)/Container/Content/Text/Title         | fontSize       | 14        | label.medium.font size               |
-| System Banner (Desktop)/Container/Content/Text/Title         | lineHeight     | 20        | label.medium.line height             |
-| System Banner (Desktop)/Container/Content/Text/Title         | letterSpacing  | 0         | label.medium.letter spacing          |
-| System Banner (Desktop)/Container/Content/Action Slot        | itemSpacing    | 8         | space.sm                             |
-| System Banner (Desktop)/Container/Dismiss                    | width          | 36        | control.sm                           |
-| System Banner (Desktop)/Container/Dismiss                    | height         | 36        | control.sm                           |
-| System Banner (Desktop)/Container/Dismiss                    | fill[0]        | #d6dce200 | interactive.ghost.background.default |
-| System Banner (Desktop)/Container/Dismiss                    | stroke[0]      | #545963   | interactive.neutral.border.default   |
-| System Banner (Desktop)/Container/Dismiss                    | cornerRadius   | 4         | radius.element-sm                    |
-| System Banner (Desktop)/Container/Dismiss                    | strokeWeight   | 0         | stroke.base                          |
-| System Banner (Desktop)/Container/Dismiss                    | padding.left   | 4         | space.2xs                            |
-| System Banner (Desktop)/Container/Dismiss                    | padding.right  | 4         | space.2xs                            |
-| System Banner (Desktop)/Container/Dismiss                    | padding.top    | 4         | space.2xs                            |
-| System Banner (Desktop)/Container/Dismiss                    | padding.bottom | 4         | space.2xs                            |
+| Layer                                                  | Field          | Raw       | Token                                |
+| ------------------------------------------------------ | -------------- | --------- | ------------------------------------ |
+| System Banner (Desktop)                                | fill[0]        | #00864f   | feedback.success.background.strong   |
+| System Banner (Desktop)                                | itemSpacing    | 8         | —                                    |
+| Container                                              | itemSpacing    | 8         | space.sm                             |
+| Container                                              | padding.left   | 16        | space.lg                             |
+| Container                                              | padding.right  | 16        | space.lg                             |
+| Container                                              | padding.top    | 16        | space.lg                             |
+| Container                                              | padding.bottom | 16        | space.lg                             |
+| Container/Icon Container                               | width          | 36        | control.sm                           |
+| Container/Icon Container                               | height         | 36        | control.sm                           |
+| Container/Icon Container                               | itemSpacing    | 10        | —                                    |
+| Container/Icon Container/Status Icon                   | width          | 20        | control.icon-md                      |
+| Container/Icon Container/Status Icon/Check Circle/Icon | fill[0]        | #ffffff   | foreground.primary                   |
+| Container/Content                                      | itemSpacing    | 16        | space.lg                             |
+| Container/Content/Text                                 | itemSpacing    | 12        | space.card                           |
+| Container/Content/Text                                 | padding.top    | 8         | space.sm                             |
+| Container/Content/Text                                 | padding.bottom | 8         | space.sm                             |
+| Container/Content/Text/Title                           | fill[0]        | #ffffff   | foreground.primary                   |
+| Container/Content/Text/Title                           | fontSize       | 14        | label.medium.font size               |
+| Container/Content/Text/Title                           | lineHeight     | 20        | label.medium.line height             |
+| Container/Content/Text/Title                           | letterSpacing  | 0         | label.medium.letter spacing          |
+| Container/Content/Action Slot                          | itemSpacing    | 8         | space.sm                             |
+| Container/Content/Action Slot/Button                   | height         | 36        | control.sm                           |
+| Container/Content/Action Slot/Button                   | fill[0]        | #d6dce200 | interactive.ghost.background.default |
+| Container/Content/Action Slot/Button                   | stroke[0]      | #f3f6fa   | interactive.inverse.border.default   |
+| Container/Content/Action Slot/Button                   | cornerRadius   | 4         | radius.element-sm                    |
+| Container/Content/Action Slot/Button                   | strokeWeight   | 1         | stroke.thin                          |
+| Container/Content/Action Slot/Button                   | padding.left   | 12        | space.md                             |
+| Container/Content/Action Slot/Button                   | padding.right  | 12        | space.md                             |
+| Container/Content/Action Slot/Button                   | padding.top    | 4         | space.2xs                            |
+| Container/Content/Action Slot/Button                   | padding.bottom | 4         | space.2xs                            |
+| Container/Content/Action Slot/Button/Label             | padding.left   | 4         | space.2xs                            |
+| Container/Content/Action Slot/Button/Label             | padding.right  | 4         | space.2xs                            |
+| Container/Content/Action Slot/Button/Label/Label       | fill[0]        | #ffffff   | foreground.primary                   |
+| Container/Content/Action Slot/Button/Label/Label       | fontSize       | 14        | label.medium.font size               |
+| Container/Content/Action Slot/Button/Label/Label       | lineHeight     | 20        | label.medium.line height             |
+| Container/Content/Action Slot/Button/Label/Label       | letterSpacing  | 0         | label.medium.letter spacing          |
+| Container/Dismiss                                      | width          | 36        | control.sm                           |
+| Container/Dismiss                                      | height         | 36        | control.sm                           |
+| Container/Dismiss                                      | fill[0]        | #d6dce200 | interactive.ghost.background.default |
+| Container/Dismiss                                      | stroke[0]      | #545963   | interactive.neutral.border.default   |
+| Container/Dismiss                                      | cornerRadius   | 4         | radius.element-sm                    |
+| Container/Dismiss                                      | strokeWeight   | 0         | stroke.base                          |
+| Container/Dismiss                                      | padding.left   | 4         | space.2xs                            |
+| Container/Dismiss                                      | padding.right  | 4         | space.2xs                            |
+| Container/Dismiss                                      | padding.top    | 4         | space.2xs                            |
+| Container/Dismiss                                      | padding.bottom | 4         | space.2xs                            |
+| Container/Dismiss/Icon                                 | width          | 16        | control.icon-sm                      |
+| Container/Dismiss/Icon/Close/Icon                      | fill[0]        | #ffffff   | foreground.primary                   |
 
 ### Token changes by property
 
-| Property     | Value     | Layer                                                      | Field          | Token                              |
-| ------------ | --------- | ---------------------------------------------------------- | -------------- | ---------------------------------- |
-| Status       | negative  | System Banner (Desktop)                                    | fill[0]        | feedback.error.background.strong   |
-| Status       | negative  | System Banner (Desktop)/Container/Dismiss                  | width          | —                                  |
-| Status       | negative  | System Banner (Desktop)/Container/Dismiss                  | height         | —                                  |
-| Status       | negative  | System Banner (Desktop)/Container/Dismiss                  | fill[0]        | —                                  |
-| Status       | negative  | System Banner (Desktop)/Container/Dismiss                  | stroke[0]      | —                                  |
-| Status       | negative  | System Banner (Desktop)/Container/Dismiss                  | cornerRadius   | —                                  |
-| Status       | negative  | System Banner (Desktop)/Container/Dismiss                  | strokeWeight   | —                                  |
-| Status       | negative  | System Banner (Desktop)/Container/Dismiss                  | padding.left   | —                                  |
-| Status       | negative  | System Banner (Desktop)/Container/Dismiss                  | padding.right  | —                                  |
-| Status       | negative  | System Banner (Desktop)/Container/Dismiss                  | padding.top    | —                                  |
-| Status       | negative  | System Banner (Desktop)/Container/Dismiss                  | padding.bottom | —                                  |
-| Status       | warning   | System Banner (Desktop)                                    | fill[0]        | feedback.warning.background.strong |
-| Status       | warning   | System Banner (Desktop)                                    | itemSpacing    | space.sm                           |
-| Status       | Info      | System Banner (Desktop)                                    | fill[0]        | feedback.info.background.strong    |
-| Content Type | multiline | System Banner (Desktop)/Container/Content                  | padding.top    | space.2xs                          |
-| Content Type | multiline | System Banner (Desktop)/Container/Content                  | padding.bottom | space.2xs                          |
-| Content Type | multiline | System Banner (Desktop)/Container/Content/Text             | itemSpacing    | space.2xs                          |
-| Content Type | multiline | System Banner (Desktop)/Container/Content/Text             | padding.top    | space.2xs                          |
-| Content Type | multiline | System Banner (Desktop)/Container/Content/Text             | padding.bottom | space.2xs                          |
-| Content Type | multiline | System Banner (Desktop)/Container/Content/Text/Description | fill[0]        | foreground.primary                 |
-| Content Type | multiline | System Banner (Desktop)/Container/Content/Text/Description | fontSize       | body.small.font size               |
-| Content Type | multiline | System Banner (Desktop)/Container/Content/Text/Description | lineHeight     | body.small.line height             |
-| Content Type | multiline | System Banner (Desktop)/Container/Content/Text/Description | letterSpacing  | body.small.letter spacing          |
+| Property     | Value     | Layer                                                                          | Field          | Token                              |
+| ------------ | --------- | ------------------------------------------------------------------------------ | -------------- | ---------------------------------- |
+| Status       | negative  | System Banner (Desktop)                                                        | fill[0]        | feedback.error.background.strong   |
+| Status       | negative  | System Banner (Desktop)/Container/Icon Container/Status Icon/Check Circle/Icon | fill[0]        | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss                                      | width          | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss                                      | height         | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss                                      | fill[0]        | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss                                      | stroke[0]      | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss                                      | cornerRadius   | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss                                      | strokeWeight   | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss                                      | padding.left   | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss                                      | padding.right  | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss                                      | padding.top    | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss                                      | padding.bottom | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss/Icon                                 | width          | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Dismiss/Icon/Close/Icon                      | fill[0]        | —                                  |
+| Status       | negative  | System Banner (Desktop)/Container/Icon Container/Status Icon/Error/Icon        | fill[0]        | foreground.primary                 |
+| Status       | warning   | System Banner (Desktop)                                                        | fill[0]        | feedback.warning.background.strong |
+| Status       | warning   | System Banner (Desktop)                                                        | itemSpacing    | space.sm                           |
+| Status       | warning   | System Banner (Desktop)/Container/Icon Container/Status Icon/Check Circle/Icon | fill[0]        | —                                  |
+| Status       | warning   | System Banner (Desktop)/Container/Icon Container/Status Icon/Warning/Icon      | fill[0]        | foreground.primary                 |
+| Status       | Info      | System Banner (Desktop)                                                        | fill[0]        | feedback.info.background.strong    |
+| Status       | Info      | System Banner (Desktop)/Container/Icon Container/Status Icon/Check Circle/Icon | fill[0]        | —                                  |
+| Status       | Info      | System Banner (Desktop)/Container/Icon Container/Status Icon/Info/Icon         | fill[0]        | foreground.primary                 |
+| Content Type | multiline | System Banner (Desktop)/Container/Content                                      | padding.top    | space.2xs                          |
+| Content Type | multiline | System Banner (Desktop)/Container/Content                                      | padding.bottom | space.2xs                          |
+| Content Type | multiline | System Banner (Desktop)/Container/Content/Text                                 | itemSpacing    | space.2xs                          |
+| Content Type | multiline | System Banner (Desktop)/Container/Content/Text                                 | padding.top    | space.2xs                          |
+| Content Type | multiline | System Banner (Desktop)/Container/Content/Text                                 | padding.bottom | space.2xs                          |
+| Content Type | multiline | System Banner (Desktop)/Container/Content/Text/Description                     | fill[0]        | foreground.primary                 |
+| Content Type | multiline | System Banner (Desktop)/Container/Content/Text/Description                     | fontSize       | body.small.font size               |
+| Content Type | multiline | System Banner (Desktop)/Container/Content/Text/Description                     | lineHeight     | body.small.line height             |
+| Content Type | multiline | System Banner (Desktop)/Container/Content/Text/Description                     | letterSpacing  | body.small.letter spacing          |
 
 ## Status Bar
 
@@ -387,44 +528,69 @@ Source: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-Sys
       - Status Bar/Time/clock/Minutes (TEXT)
     - Status Bar/Time/location arrow (VECTOR)
 
+### Dimensions (measured in Figma)
+
+| Layer                           | Width | Height | Sizing (H / V) | Auto layout                        |
+| ------------------------------- | ----- | ------ | -------------- | ---------------------------------- |
+| Status Bar                      | 412   | 48     | FIXED / FIXED  | HORIZONTAL, SPACE_BETWEEN / CENTER |
+| Time                            | 44.99 | 17     | HUG / HUG      | HORIZONTAL, CENTER / CENTER        |
+| Time/clock                      | 29    | 17     | HUG / HUG      | HORIZONTAL, — / CENTER             |
+| Time/clock/Hours (text: "9")    | 9     | 17     | HUG / HUG      | —                                  |
+| Time/clock/: (text: ":")        | 4     | 17     | HUG / HUG      | —                                  |
+| Time/clock/Minutes (text: "41") | 16    | 17     | HUG / HUG      | —                                  |
+| Time/location arrow             | 11.99 | 11.99  | FIXED / FIXED  | —                                  |
+| Icons                           | 75    | 12     | HUG / HUG      | HORIZONTAL, MAX / CENTER           |
+| Icons/Cellular Signal           | 18    | 10     | FIXED / FIXED  | —                                  |
+| Icons/Cellular Signal/Bar 1     | 3     | 4      | —              | —                                  |
+| Icons/Cellular Signal/Bar 2     | 3     | 6      | —              | —                                  |
+| Icons/Cellular Signal/Bar 3     | 3     | 8      | —              | —                                  |
+| Icons/Cellular Signal/Bar 4     | 3     | 10     | —              | —                                  |
+| Icons/Wifi                      | 16    | 11.62  | FIXED / FIXED  | —                                  |
+| Icons/Wifi/Bar 1                | 5.01  | 3.51   | —              | —                                  |
+| Icons/Wifi/Bar 2                | 10.01 | 4      | —              | —                                  |
+| Icons/Wifi/Bar 3                | 16    | 5      | —              | —                                  |
+| Icons/Battery                   | 24    | 12     | FIXED / FIXED  | —                                  |
+| Icons/Battery/border            | 21    | 12     | —              | —                                  |
+| Icons/Battery/indicator         | 17    | 8      | —              | —                                  |
+| Icons/Battery/cap               | 2     | 4      | —              | —                                  |
+
 ### Resolved tokens (default variant: Platform=ios)
 
-| Layer                                  | Field          | Raw         | Token              |
-| -------------------------------------- | -------------- | ----------- | ------------------ |
-| Status Bar                             | itemSpacing    | 67          | —                  |
-| Status Bar                             | padding.left   | 16          | space.lg           |
-| Status Bar                             | padding.right  | 16          | space.lg           |
-| Status Bar                             | padding.top    | 16          | space.gutter       |
-| Status Bar                             | padding.bottom | 16          | space.gutter       |
-| Status Bar/Time                        | itemSpacing    | 4           | —                  |
-| Status Bar/Time/clock                  | fill[0]        | #ffffff     | —                  |
-| Status Bar/Time/clock/Hours            | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Time/clock/Hours            | fontSize       | 14          | —                  |
-| Status Bar/Time/clock/Hours            | lineHeight     | 16.70703125 | —                  |
-| Status Bar/Time/clock/Hours            | letterSpacing  | 0           | —                  |
-| Status Bar/Time/clock/:                | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Time/clock/:                | fontSize       | 14          | —                  |
-| Status Bar/Time/clock/:                | lineHeight     | 16.70703125 | —                  |
-| Status Bar/Time/clock/:                | letterSpacing  | 0           | —                  |
-| Status Bar/Time/clock/Minutes          | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Time/clock/Minutes          | fontSize       | 14          | —                  |
-| Status Bar/Time/clock/Minutes          | lineHeight     | 16.70703125 | —                  |
-| Status Bar/Time/clock/Minutes          | letterSpacing  | 0           | —                  |
-| Status Bar/Time/location arrow         | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Icons                       | itemSpacing    | 8.5         | —                  |
-| Status Bar/Icons/Cellular Signal/Bar 1 | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Icons/Cellular Signal/Bar 2 | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Icons/Cellular Signal/Bar 3 | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Icons/Cellular Signal/Bar 4 | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Icons/Wifi                  | fill[0]        | #ffffff     | —                  |
-| Status Bar/Icons/Wifi/Bar 1            | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Icons/Wifi/Bar 2            | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Icons/Wifi/Bar 3            | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Icons/Battery               | fill[0]        | #ffffff     | —                  |
-| Status Bar/Icons/Battery/border        | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Icons/Battery/indicator     | fill[0]        | #0c0d0e     | foreground.primary |
-| Status Bar/Icons/Battery/indicator     | cornerRadius   | 1           | —                  |
-| Status Bar/Icons/Battery/cap           | fill[0]        | #0c0d0e     | foreground.primary |
+| Layer                       | Field          | Raw         | Token              |
+| --------------------------- | -------------- | ----------- | ------------------ |
+| Status Bar                  | padding.left   | 16          | space.lg           |
+| Status Bar                  | padding.right  | 16          | space.lg           |
+| Status Bar                  | padding.top    | 16          | space.gutter       |
+| Status Bar                  | padding.bottom | 16          | space.gutter       |
+| Time                        | itemSpacing    | 4           | —                  |
+| Time/clock                  | fill[0]        | #ffffff     | —                  |
+| Time/clock/Hours            | fill[0]        | #0c0d0e     | foreground.primary |
+| Time/clock/Hours            | fontSize       | 14          | —                  |
+| Time/clock/Hours            | lineHeight     | 16.70703125 | —                  |
+| Time/clock/Hours            | letterSpacing  | 0           | —                  |
+| Time/clock/:                | fill[0]        | #0c0d0e     | foreground.primary |
+| Time/clock/:                | fontSize       | 14          | —                  |
+| Time/clock/:                | lineHeight     | 16.70703125 | —                  |
+| Time/clock/:                | letterSpacing  | 0           | —                  |
+| Time/clock/Minutes          | fill[0]        | #0c0d0e     | foreground.primary |
+| Time/clock/Minutes          | fontSize       | 14          | —                  |
+| Time/clock/Minutes          | lineHeight     | 16.70703125 | —                  |
+| Time/clock/Minutes          | letterSpacing  | 0           | —                  |
+| Time/location arrow         | fill[0]        | #0c0d0e     | foreground.primary |
+| Icons                       | itemSpacing    | 8.5         | —                  |
+| Icons/Cellular Signal/Bar 1 | fill[0]        | #0c0d0e     | foreground.primary |
+| Icons/Cellular Signal/Bar 2 | fill[0]        | #0c0d0e     | foreground.primary |
+| Icons/Cellular Signal/Bar 3 | fill[0]        | #0c0d0e     | foreground.primary |
+| Icons/Cellular Signal/Bar 4 | fill[0]        | #0c0d0e     | foreground.primary |
+| Icons/Wifi                  | fill[0]        | #ffffff     | —                  |
+| Icons/Wifi/Bar 1            | fill[0]        | #0c0d0e     | foreground.primary |
+| Icons/Wifi/Bar 2            | fill[0]        | #0c0d0e     | foreground.primary |
+| Icons/Wifi/Bar 3            | fill[0]        | #0c0d0e     | foreground.primary |
+| Icons/Battery               | fill[0]        | #ffffff     | —                  |
+| Icons/Battery/border        | fill[0]        | #0c0d0e     | foreground.primary |
+| Icons/Battery/indicator     | fill[0]        | #0c0d0e     | foreground.primary |
+| Icons/Battery/indicator     | cornerRadius   | 1           | —                  |
+| Icons/Battery/cap           | fill[0]        | #0c0d0e     | foreground.primary |
 
 ### Token changes by property
 

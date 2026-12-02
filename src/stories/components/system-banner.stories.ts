@@ -11,7 +11,7 @@ const meta: Meta<ZetaSystemBanner | { leadingIcon: ZetaIconName; trailingIcon: Z
   parameters: {
     layout: "fullscreen",
     design: {
-      url: "https://www.figma.com/file/JesXQFLaPJLc1BdBM4sisI/%F0%9F%A6%93-ZDS---Components?type=design&node-id=229-12"
+      url: "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=5350-6261&m=dev"
     },
     status: {
       type: "ready"
@@ -20,15 +20,20 @@ const meta: Meta<ZetaSystemBanner | { leadingIcon: ZetaIconName; trailingIcon: Z
   component: "zeta-system-banner",
   args: {
     text: "Banner title",
+    description: "Supporting text that gives the reader the detail they need.",
     align: "center",
     status: "default",
     rounded: true,
     leadingIcon: "star",
-    trailingIcon: "star"
+    trailingIcon: "star",
+    hideLeadingIcon: false,
+    hideDescription: false,
+    hideActions: true,
+    dismissible: false
   },
   argTypes: {
     status: {
-      options: ["default", "positive", "warning", "negative"],
+      options: ["default", "positive", "info", "warning", "negative"],
       control: {
         type: "select"
       }
@@ -38,7 +43,12 @@ const meta: Meta<ZetaSystemBanner | { leadingIcon: ZetaIconName; trailingIcon: Z
       control: { type: "radio" }
     },
     leadingIcon: { options: [null, ...ZetaIconNameList], control: { type: "select" } },
-    trailingIcon: { options: [null, ...ZetaIconNameList], control: { type: "select" } }
+    trailingIcon: { options: [null, ...ZetaIconNameList], control: { type: "select" } },
+    description: { control: { type: "text" } },
+    hideLeadingIcon: { control: { type: "boolean" } },
+    hideDescription: { control: { type: "boolean" } },
+    hideActions: { control: { type: "boolean" } },
+    dismissible: { control: { type: "boolean" } }
   }
 };
 export default meta;
@@ -48,7 +58,17 @@ export const Banner: StoryObj = {
     slot: { table: { disable: true } }
   },
   render: args =>
-    html`<zeta-system-banner .align=${args.align} status=${ifDefined(args.status)} text=${ifDefined(args.text)} .rounded=${args.rounded}>
+    html`<zeta-system-banner
+      .align=${args.align}
+      status=${ifDefined(args.status)}
+      text=${ifDefined(args.text)}
+      description=${ifDefined(args.description)}
+      .rounded=${args.rounded}
+      .hideLeadingIcon=${args.hideLeadingIcon}
+      .hideDescription=${args.hideDescription}
+      .hideActions=${args.hideActions}
+      .dismissible=${args.dismissible}
+    >
       ${args.leadingIcon && args.leadingIcon.length > 1 ? html`<zeta-icon slot="leadingIcon">${args.leadingIcon}</zeta-icon>` : nothing}
       ${args.trailingIcon && args.trailingIcon.length > 1 ? html`<zeta-icon slot="trailingIcon">${args.trailingIcon}</zeta-icon>` : nothing}
     </zeta-system-banner>`
