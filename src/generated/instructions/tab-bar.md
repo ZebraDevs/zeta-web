@@ -13,30 +13,42 @@ Source: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-Sys
   - Tab Item/Tab Item (TEXT)
   - Tab Item/Notification Indicator (INSTANCE)
 
+### Dimensions (measured in Figma)
+
+| Layer                       | Width | Height | Sizing (H / V) | Auto layout                 |
+| --------------------------- | ----- | ------ | -------------- | --------------------------- |
+| Tab Item                    | 152   | 48     | FILL / HUG     | HORIZONTAL, CENTER / CENTER |
+| Icon                        | 20    | 20     | HUG / HUG      | VERTICAL, — / —             |
+| Icon/Star                   | 20    | 20     | FIXED / FIXED  | —                           |
+| Icon/Star/Icon              | 20    | 20     | —              | —                           |
+| Tab Item (text: "Tab Item") | 58    | 20     | HUG / HUG      | —                           |
+
 ### Resolved tokens (default variant: State=default, Disabled=false, Selected=false)
 
-| Layer             | Field          | Raw       | Token                                |
-| ----------------- | -------------- | --------- | ------------------------------------ |
-| Tab Item          | fill[0]        | #0c0d0e00 | interactive.ghost.background.default |
-| Tab Item          | stroke[0]      | #0c0d0e00 | border.transparent                   |
-| Tab Item          | cornerRadius   | 0         | radius.none                          |
-| Tab Item          | strokeWeight   | 1         | —                                    |
-| Tab Item          | itemSpacing    | 8         | space.sm                             |
-| Tab Item          | padding.left   | 16        | space.gutter                         |
-| Tab Item          | padding.right  | 16        | space.gutter                         |
-| Tab Item          | padding.top    | 12        | space.md                             |
-| Tab Item          | padding.bottom | 12        | space.md                             |
-| Tab Item/Icon     | fill[0]        | #545963   | foreground.secondary                 |
-| Tab Item/Tab Item | fill[0]        | #545963   | foreground.secondary                 |
-| Tab Item/Tab Item | fontSize       | 14        | —                                    |
-| Tab Item/Tab Item | lineHeight     | 20        | —                                    |
-| Tab Item/Tab Item | letterSpacing  | 0         | —                                    |
+| Layer          | Field          | Raw       | Token                                |
+| -------------- | -------------- | --------- | ------------------------------------ |
+| Tab Item       | fill[0]        | #0c0d0e00 | interactive.ghost.background.default |
+| Tab Item       | stroke[0]      | #0c0d0e00 | border.transparent                   |
+| Tab Item       | cornerRadius   | 0         | radius.none                          |
+| Tab Item       | strokeWeight   | 1         | —                                    |
+| Tab Item       | itemSpacing    | 8         | space.sm                             |
+| Tab Item       | padding.left   | 16        | space.gutter                         |
+| Tab Item       | padding.right  | 16        | space.gutter                         |
+| Tab Item       | padding.top    | 12        | space.md                             |
+| Tab Item       | padding.bottom | 12        | space.md                             |
+| Icon/Star      | height         | 20        | control.icon-md                      |
+| Icon/Star/Icon | fill[0]        | #545963   | foreground.secondary                 |
+| Tab Item       | fill[0]        | #545963   | foreground.secondary                 |
+| Tab Item       | fontSize       | 14        | —                                    |
+| Tab Item       | lineHeight     | 20        | —                                    |
+| Tab Item       | letterSpacing  | 0         | —                                    |
 
 ### Token changes by property
 
 | Property | Value | Layer             | Field         | Token                              |
 | -------- | ----- | ----------------- | ------------- | ---------------------------------- |
 | State    | hover | Tab Item          | fill[0]       | interactive.ghost.background.hover |
+| State    | hover | Tab Item/Icon     | width         | control.icon-md                    |
 | State    | hover | Tab Item/Tab Item | fontSize      | label.medium.font size             |
 | State    | hover | Tab Item/Tab Item | lineHeight    | label.medium.line height           |
 | State    | hover | Tab Item/Tab Item | letterSpacing | label.medium.letter spacing        |
@@ -118,15 +130,103 @@ A row of tabs for switching between views at the same level. Flavour decides whe
 | Tab slot            | Per Flavour | Tabs fill the row at full width, 177 each with four. At condensed they hug, 118 each.                                                                                    |
 | Tab item            | Fixed       | 48 tall, space/md top and bottom, space/gutter each side, space/sm between icon and label.                                                                               |
 | Selection underline | Theming     | A 2px bottom border on every tab, border/transparent until selected and interactive/primary/border/default after. The space is always held, so selecting shifts nothing. |
-| Tab label           | Theming     | label/medium at 14px. foreground/secondary at rest, interactive/neutral/foreground/default selected, and the disabled token when off.                                    |
+| Tab label           | Theming     | label/medium. foreground/secondary at rest, interactive/neutral/foreground/default selected, and the disabled token when off.                                            |
 
 ### Layer structure
 
 - Tab Bar (COMPONENT)
   - Tab Bar/ Tab Slot (SLOT)
 
+### Dimensions (measured in Figma)
+
+| Layer                                            | Width | Height | Sizing (H / V) | Auto layout                 |
+| ------------------------------------------------ | ----- | ------ | -------------- | --------------------------- |
+| Tab Bar                                          | 708   | 48     | FIXED / HUG    | HORIZONTAL, — / CENTER      |
+| Tab Slot                                         | 708   | 48     | FILL / HUG     | HORIZONTAL, — / CENTER      |
+| Tab Slot/Tab Item[1]                             | 177   | 48     | FILL / HUG     | HORIZONTAL, CENTER / CENTER |
+| Tab Slot/Tab Item[1]/Icon                        | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —             |
+| Tab Slot/Tab Item[1]/Icon/Star                   | 20    | 20     | FILL / FILL    | —                           |
+| Tab Slot/Tab Item[1]/Icon/Star/Icon              | 20    | 20     | —              | —                           |
+| Tab Slot/Tab Item[1]/Tab Item (text: "Tab Item") | 58    | 20     | HUG / HUG      | —                           |
+| Tab Slot/Tab Item[2]                             | 177   | 48     | FILL / HUG     | HORIZONTAL, CENTER / CENTER |
+| Tab Slot/Tab Item[2]/Icon                        | 20    | 20     | HUG / HUG      | VERTICAL, — / —             |
+| Tab Slot/Tab Item[2]/Icon/Star                   | 20    | 20     | FIXED / FIXED  | —                           |
+| Tab Slot/Tab Item[2]/Icon/Star/Icon              | 20    | 20     | —              | —                           |
+| Tab Slot/Tab Item[2]/Tab Item (text: "Tab Item") | 58    | 20     | HUG / HUG      | —                           |
+| Tab Slot/Tab Item[3]                             | 177   | 48     | FILL / HUG     | HORIZONTAL, CENTER / CENTER |
+| Tab Slot/Tab Item[3]/Icon                        | 20    | 20     | HUG / HUG      | VERTICAL, — / —             |
+| Tab Slot/Tab Item[3]/Icon/Star                   | 20    | 20     | FIXED / FIXED  | —                           |
+| Tab Slot/Tab Item[3]/Icon/Star/Icon              | 20    | 20     | —              | —                           |
+| Tab Slot/Tab Item[3]/Tab Item (text: "Tab Item") | 58    | 20     | HUG / HUG      | —                           |
+| Tab Slot/Tab Item[4]                             | 177   | 48     | FILL / HUG     | HORIZONTAL, CENTER / CENTER |
+| Tab Slot/Tab Item[4]/Icon                        | 20    | 20     | HUG / HUG      | VERTICAL, — / —             |
+| Tab Slot/Tab Item[4]/Icon/Star                   | 20    | 20     | FIXED / FIXED  | —                           |
+| Tab Slot/Tab Item[4]/Icon/Star/Icon              | 20    | 20     | —              | —                           |
+| Tab Slot/Tab Item[4]/Tab Item (text: "Tab Item") | 58    | 20     | HUG / HUG      | —                           |
+
 ### Resolved tokens (default variant: Flavour=full width)
 
-| Layer   | Field   | Raw     | Token           |
-| ------- | ------- | ------- | --------------- |
-| Tab Bar | fill[0] | #ffffff | surface.section |
+| Layer                               | Field          | Raw       | Token                                  |
+| ----------------------------------- | -------------- | --------- | -------------------------------------- |
+| Tab Bar                             | fill[0]        | #ffffff   | surface.section                        |
+| Tab Slot/Tab Item[1]                | fill[0]        | #0c0d0e00 | interactive.ghost.background.focused   |
+| Tab Slot/Tab Item[1]                | stroke[0]      | #1f69ff   | interactive.primary.border.default     |
+| Tab Slot/Tab Item[1]                | cornerRadius   | 0         | radius.none                            |
+| Tab Slot/Tab Item[1]                | strokeWeight   | 1         | —                                      |
+| Tab Slot/Tab Item[1]                | itemSpacing    | 8         | space.sm                               |
+| Tab Slot/Tab Item[1]                | padding.left   | 16        | space.gutter                           |
+| Tab Slot/Tab Item[1]                | padding.right  | 16        | space.gutter                           |
+| Tab Slot/Tab Item[1]                | padding.top    | 12        | space.md                               |
+| Tab Slot/Tab Item[1]                | padding.bottom | 12        | space.md                               |
+| Tab Slot/Tab Item[1]/Icon           | width          | 20        | control.icon-md                        |
+| Tab Slot/Tab Item[1]/Icon/Star      | height         | 20        | control.icon-md                        |
+| Tab Slot/Tab Item[1]/Icon/Star/Icon | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Tab Slot/Tab Item[1]/Tab Item       | fill[0]        | #0c0d0e   | interactive.neutral.foreground.default |
+| Tab Slot/Tab Item[1]/Tab Item       | fontSize       | 14        | label.medium.font size                 |
+| Tab Slot/Tab Item[1]/Tab Item       | lineHeight     | 20        | label.medium.line height               |
+| Tab Slot/Tab Item[1]/Tab Item       | letterSpacing  | 0         | label.medium.letter spacing            |
+| Tab Slot/Tab Item[2]                | fill[0]        | #0c0d0e00 | interactive.ghost.background.default   |
+| Tab Slot/Tab Item[2]                | stroke[0]      | #0c0d0e00 | border.transparent                     |
+| Tab Slot/Tab Item[2]                | cornerRadius   | 0         | radius.none                            |
+| Tab Slot/Tab Item[2]                | strokeWeight   | 1         | —                                      |
+| Tab Slot/Tab Item[2]                | itemSpacing    | 8         | space.sm                               |
+| Tab Slot/Tab Item[2]                | padding.left   | 16        | space.gutter                           |
+| Tab Slot/Tab Item[2]                | padding.right  | 16        | space.gutter                           |
+| Tab Slot/Tab Item[2]                | padding.top    | 12        | space.md                               |
+| Tab Slot/Tab Item[2]                | padding.bottom | 12        | space.md                               |
+| Tab Slot/Tab Item[2]/Icon/Star      | height         | 20        | control.icon-md                        |
+| Tab Slot/Tab Item[2]/Icon/Star/Icon | fill[0]        | #545963   | foreground.secondary                   |
+| Tab Slot/Tab Item[2]/Tab Item       | fill[0]        | #545963   | foreground.secondary                   |
+| Tab Slot/Tab Item[2]/Tab Item       | fontSize       | 14        | —                                      |
+| Tab Slot/Tab Item[2]/Tab Item       | lineHeight     | 20        | —                                      |
+| Tab Slot/Tab Item[2]/Tab Item       | letterSpacing  | 0         | —                                      |
+| Tab Slot/Tab Item[3]                | fill[0]        | #0c0d0e00 | interactive.ghost.background.default   |
+| Tab Slot/Tab Item[3]                | stroke[0]      | #0c0d0e00 | border.transparent                     |
+| Tab Slot/Tab Item[3]                | cornerRadius   | 0         | radius.none                            |
+| Tab Slot/Tab Item[3]                | strokeWeight   | 1         | —                                      |
+| Tab Slot/Tab Item[3]                | itemSpacing    | 8         | space.sm                               |
+| Tab Slot/Tab Item[3]                | padding.left   | 16        | space.gutter                           |
+| Tab Slot/Tab Item[3]                | padding.right  | 16        | space.gutter                           |
+| Tab Slot/Tab Item[3]                | padding.top    | 12        | space.md                               |
+| Tab Slot/Tab Item[3]                | padding.bottom | 12        | space.md                               |
+| Tab Slot/Tab Item[3]/Icon/Star      | height         | 20        | control.icon-md                        |
+| Tab Slot/Tab Item[3]/Icon/Star/Icon | fill[0]        | #545963   | foreground.secondary                   |
+| Tab Slot/Tab Item[3]/Tab Item       | fill[0]        | #545963   | foreground.secondary                   |
+| Tab Slot/Tab Item[3]/Tab Item       | fontSize       | 14        | —                                      |
+| Tab Slot/Tab Item[3]/Tab Item       | lineHeight     | 20        | —                                      |
+| Tab Slot/Tab Item[3]/Tab Item       | letterSpacing  | 0         | —                                      |
+| Tab Slot/Tab Item[4]                | fill[0]        | #0c0d0e00 | interactive.ghost.background.default   |
+| Tab Slot/Tab Item[4]                | stroke[0]      | #0c0d0e00 | border.transparent                     |
+| Tab Slot/Tab Item[4]                | cornerRadius   | 0         | radius.none                            |
+| Tab Slot/Tab Item[4]                | strokeWeight   | 1         | —                                      |
+| Tab Slot/Tab Item[4]                | itemSpacing    | 8         | space.sm                               |
+| Tab Slot/Tab Item[4]                | padding.left   | 16        | space.gutter                           |
+| Tab Slot/Tab Item[4]                | padding.right  | 16        | space.gutter                           |
+| Tab Slot/Tab Item[4]                | padding.top    | 12        | space.md                               |
+| Tab Slot/Tab Item[4]                | padding.bottom | 12        | space.md                               |
+| Tab Slot/Tab Item[4]/Icon/Star      | height         | 20        | control.icon-md                        |
+| Tab Slot/Tab Item[4]/Icon/Star/Icon | fill[0]        | #545963   | foreground.secondary                   |
+| Tab Slot/Tab Item[4]/Tab Item       | fill[0]        | #545963   | foreground.secondary                   |
+| Tab Slot/Tab Item[4]/Tab Item       | fontSize       | 14        | —                                      |
+| Tab Slot/Tab Item[4]/Tab Item       | lineHeight     | 20        | —                                      |
+| Tab Slot/Tab Item[4]/Tab Item       | letterSpacing  | 0         | —                                      |
