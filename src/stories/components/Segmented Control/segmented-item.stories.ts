@@ -8,8 +8,17 @@ const meta: Meta<ZetaSegmentedItem> = {
   component: "zeta-segmented-item",
   title: "Components/Segmented Control",
   args: {
+    shape: "rounded",
     rounded: true,
     active: true
+  },
+  argTypes: {
+    shape: { options: ["rounded", "sharp", "full"], control: { type: "select" } }
+  },
+  parameters: {
+    design: {
+      url: "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=5723-1813&m=dev"
+    }
   }
 };
 
@@ -20,7 +29,7 @@ export const SegmentedItemText: StoryObj<ZetaSegmentedItem> = {
     slot: "Item 1"
   },
   render: props => {
-    return html`<zeta-segmented-item .active=${props.active} .rounded=${props.rounded}>${props.slot}</zeta-segmented-item>`;
+    return html`<zeta-segmented-item .active=${props.active} .rounded=${props.rounded} .shape=${props.shape}>${props.slot}</zeta-segmented-item>`;
   }
 };
 
@@ -38,6 +47,8 @@ export const SegmentedItemIcon: StoryObj<ZetaSegmentedItem> = {
     }
   },
   render: props => {
-    return html`<zeta-segmented-item .active=${props.active} .rounded=${props.rounded}><zeta-icon>${props.slot}</zeta-icon></zeta-segmented-item>`;
+    return html`<zeta-segmented-item .active=${props.active} .rounded=${props.rounded} .shape=${props.shape} aria-label="Item"
+      ><zeta-icon>${props.slot}</zeta-icon></zeta-segmented-item
+    >`;
   }
 };

@@ -24,6 +24,7 @@ export type TileButtonFlavor = Extract<Flavor, "outline-subtle">;
 export type SearchFlavor = "gradient" | "ghost" | "default";
 export type DialogFlavor = "default" | "info" | "success" | "warning" | "error";
 export type StepperItemFlavor = "partial" | "success" | "active" | "default";
+export type SegmentedControlFlavor = "default" | "inverse";
 
 export declare class FlavoredInterface {
   flavor: Flavor;
