@@ -16,24 +16,40 @@ Content can be added to appbars by slotting content in either the default, leadi
 
 # Centered
 
-The `centered` property can be used to center content in the appbar.
+Use `type="centered"` to center the title in the appbar. A centered appbar takes a single trailing control.
 
 <Canvas of={Appbar.Centered} />
 
 # Contextual
 
-This is an example of a contextual appbar, which is used to display contextual actions.
+Use `type="contextual"` for a selection toolbar. The selection count is announced to assistive technology when it changes.
 
 <Canvas of={Appbar.Contextual} />
 
+# Contextual alt
+
+Use `type="contextual-alt"` for a selection toolbar where the selection count is a button, so it can be pressed. The close icon and the count sit inside that one button, so slot the button itself rather than a separate leading icon.
+
+<Canvas of={Appbar.ContextualAlt} />
+
 # Search
 
-Search appbars can be created by slotting a `zeta-search` component into the default slot.
+Use `type="search"` when search takes over the whole bar. Slot a `zeta-search` component into the default slot.
 
 <Canvas of={Appbar.Search} />
 
 # Extended
 
-Use the `extended` property to put the title content below the main appbar.
+Use `type="extended"` to put the title content below the main appbar.
 
 <Canvas of={Appbar.Extended} />
+
+# Shape
+
+Use `shape="rounded"` where the appbar sits inside a padded surface. It rounds the appbar's own corners; the controls inside keep their shape.
+
+<Canvas of={Appbar.Rounded} />
+
+# Deprecated properties
+
+The `centered` and `extended` properties are deprecated in favour of `type="centered"` and `type="extended"`. They still work when `type` is not set.

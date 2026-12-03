@@ -1,30 +1,62 @@
 import { css } from "lit";
 
 export default css`
-  :host([centered]) .title {
-    justify-content: center;
+  header {
+    display: flex;
+    height: fit-content;
+    flex-direction: column;
+    gap: var(--space-sm);
+    background-color: var(--surface-section);
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  header.extended {
+    gap: var(--space-lg);
+  }
+
+  :host([shape="rounded"]) header {
+    border-radius: var(--radius-element-sm);
+  }
+
+  .body {
+    gap: var(--space-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--control-sm);
+  }
+
+  header.contextual .body {
+    gap: 0;
+  }
+
+  header.search .body {
+    justify-content: flex-start;
   }
 
   .title {
     flex: 1;
     display: flex;
+    font: var(--label-large);
+    color: var(--foreground-primary);
   }
 
-  header {
-    display: flex;
-    height: fit-content;
-    flex-direction: column;
-    gap: var(--spacing-large);
-    background-color: var(--surface-default);
-    padding: var(--spacing-xl) var(--spacing-large);
-    font: var(--body-large);
+  header.extended .title {
+    padding: 0 var(--space-sm);
   }
 
-  .body {
-    gap: var(--spacing-large);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  header.centered .title {
+    justify-content: center;
+    font: var(--label-medium);
+  }
+
+  header.contextual .title,
+  header.contextual-alt .title {
+    font: var(--label-medium);
+  }
+
+  header.search .title {
+    font: var(--body-small);
   }
 
   ::slotted(zeta-search) {
