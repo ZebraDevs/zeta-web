@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.7](https://github.com/ZebraDevs/zeta-web/compare/zeta-web-v1.5.6...zeta-web-v1.5.7) (2026-12-03)
+
+
+### 👷 Continuous Integration
+
+* bump the actions group with 2 updates ([#344](https://github.com/ZebraDevs/zeta-web/issues/344)) ([ea71703](https://github.com/ZebraDevs/zeta-web/commit/ea7170384b274e143dca7ca16070d54c5596df1f))
+
 ## [1.5.6](https://github.com/ZebraDevs/zeta-web/compare/zeta-web-v1.5.5...zeta-web-v1.5.6) (2026-12-01)
 
 
