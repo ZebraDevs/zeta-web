@@ -4,6 +4,7 @@ import "../../../components/top-appbar/top-appbar";
 import { html } from "lit";
 import "../../../components/icon/icon";
 import "../../../components/avatar/avatar";
+import "../../../components/button/button";
 import { styleMap } from "lit/directives/style-map.js";
 import "../../../components/search/search";
 
@@ -14,7 +15,7 @@ const meta: Meta<ZetaTopAppbar> = {
   title: "Components/Top Appbar",
   parameters: {
     design: {
-      url: "https://www.figma.com/design/JesXQFLaPJLc1BdBM4sisI/%F0%9F%A6%93-ZDS---Components?node-id=24183-7801&t=8Ym0ztJUuB4iD83l-4"
+      url: "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=3116-1217&m=dev"
     },
     status: {
       type: "ready"
@@ -26,6 +27,8 @@ export default meta;
 
 export const Default: StoryObj<AppbarStory> = {
   argTypes: {
+    type: { table: { disable: true } },
+    shape: { table: { disable: true } },
     centered: { table: { disable: true } },
     extended: { table: { disable: true } },
     slot: { table: { disable: true } },
@@ -57,6 +60,8 @@ export const Default: StoryObj<AppbarStory> = {
 
 export const Centered: StoryObj<AppbarStory> = {
   argTypes: {
+    type: { table: { disable: true } },
+    shape: { table: { disable: true } },
     centered: { table: { disable: true } },
     extended: { table: { disable: true } },
     slot: { table: { disable: true } },
@@ -64,7 +69,7 @@ export const Centered: StoryObj<AppbarStory> = {
     trailing: { table: { disable: true } }
   },
   render: () =>
-    html`<zeta-top-appbar centered>
+    html`<zeta-top-appbar type="centered">
       <zeta-icon slot="leading">hamburger_menu</zeta-icon>
       Title
       <zeta-icon slot="trailing">user_circle</zeta-icon>
@@ -73,6 +78,8 @@ export const Centered: StoryObj<AppbarStory> = {
 
 export const Contextual: StoryObj<AppbarStory> = {
   argTypes: {
+    type: { table: { disable: true } },
+    shape: { table: { disable: true } },
     centered: { table: { disable: true } },
     extended: { table: { disable: true } },
     slot: { table: { disable: true } },
@@ -80,7 +87,7 @@ export const Contextual: StoryObj<AppbarStory> = {
     trailing: { table: { disable: true } }
   },
   render: () =>
-    html`<zeta-top-appbar>
+    html`<zeta-top-appbar type="contextual">
       <zeta-icon slot="leading">close</zeta-icon>
       2 Items
       <div
@@ -99,8 +106,10 @@ export const Contextual: StoryObj<AppbarStory> = {
     </zeta-top-appbar>`
 };
 
-export const Search: StoryObj<AppbarStory> = {
+export const ContextualAlt: StoryObj<AppbarStory> = {
   argTypes: {
+    type: { table: { disable: true } },
+    shape: { table: { disable: true } },
     centered: { table: { disable: true } },
     extended: { table: { disable: true } },
     slot: { table: { disable: true } },
@@ -108,7 +117,36 @@ export const Search: StoryObj<AppbarStory> = {
     trailing: { table: { disable: true } }
   },
   render: () =>
-    html`<zeta-top-appbar>
+    html`<zeta-top-appbar type="contextual-alt">
+      <zeta-button flavor="subtle" leadingIcon="close">2 Items</zeta-button>
+      <div
+        slot="trailing"
+        style=${styleMap({
+          display: "flex",
+          gap: "16px",
+          alignItems: "center"
+        })}
+      >
+        <zeta-icon>edit</zeta-icon>
+        <zeta-icon>share</zeta-icon>
+        <zeta-icon>delete</zeta-icon>
+        <zeta-icon>more_vertical</zeta-icon>
+      </div>
+    </zeta-top-appbar>`
+};
+
+export const Search: StoryObj<AppbarStory> = {
+  argTypes: {
+    type: { table: { disable: true } },
+    shape: { table: { disable: true } },
+    centered: { table: { disable: true } },
+    extended: { table: { disable: true } },
+    slot: { table: { disable: true } },
+    leading: { table: { disable: true } },
+    trailing: { table: { disable: true } }
+  },
+  render: () =>
+    html`<zeta-top-appbar type="search">
       <zeta-icon slot="leading">arrow_back</zeta-icon>
       <zeta-search hasIcon placeholder="Search"></zeta-search>
     </zeta-top-appbar>`
@@ -116,6 +154,8 @@ export const Search: StoryObj<AppbarStory> = {
 
 export const Extended: StoryObj<AppbarStory> = {
   argTypes: {
+    type: { table: { disable: true } },
+    shape: { table: { disable: true } },
     centered: { table: { disable: true } },
     extended: { table: { disable: true } },
     slot: { table: { disable: true } },
@@ -123,7 +163,7 @@ export const Extended: StoryObj<AppbarStory> = {
     trailing: { table: { disable: true } }
   },
   render: () =>
-    html`<zeta-top-appbar extended>
+    html`<zeta-top-appbar type="extended">
       <zeta-icon slot="leading">hamburger_menu</zeta-icon>
       <div
         style=${styleMap({
@@ -144,6 +184,34 @@ export const Extended: StoryObj<AppbarStory> = {
       >
         <zeta-icon>world</zeta-icon>
         <zeta-icon>love</zeta-icon>
+        <zeta-icon>more_vertical</zeta-icon>
+      </div>
+    </zeta-top-appbar>`
+};
+
+export const Rounded: StoryObj<AppbarStory> = {
+  argTypes: {
+    type: { table: { disable: true } },
+    shape: { table: { disable: true } },
+    centered: { table: { disable: true } },
+    extended: { table: { disable: true } },
+    slot: { table: { disable: true } },
+    leading: { table: { disable: true } },
+    trailing: { table: { disable: true } }
+  },
+  render: () =>
+    html`<zeta-top-appbar shape="rounded">
+      <zeta-icon slot="leading">hamburger_menu</zeta-icon>
+      Title
+      <div
+        slot="trailing"
+        style=${styleMap({
+          display: "flex",
+          gap: "16px",
+          alignItems: "center"
+        })}
+      >
+        <zeta-icon>world</zeta-icon>
         <zeta-icon>more_vertical</zeta-icon>
       </div>
     </zeta-top-appbar>`
