@@ -32,6 +32,9 @@
 <trans-unit id="s2816ef93a50d74a8">
   <source>More pages</source>
 </trans-unit>
+<trans-unit id="s12d6dde9b30c3093">
+  <source>Dismiss</source>
+</trans-unit>
 </body>
 </file>
 </xliff>

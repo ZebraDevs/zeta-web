@@ -14,5 +14,6 @@ export const templates = {
   s2816ef93a50d74a8: `More pages`,
   seb4eae68d45315b7: `Minimum`,
   s00decbd8fed4f501: `Maximum`,
-  s0043cbab8a7a7cfc: `Slider`
+  s0043cbab8a7a7cfc: `Slider`,
+  s12d6dde9b30c3093: `Dismiss`
 };
