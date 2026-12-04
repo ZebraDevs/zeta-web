@@ -28,6 +28,14 @@ describe("zeta-system-banner", () => {
       await expect(subject).shadowDom.to.be.accessible();
     });
 
+    it("meets accessibility requirements on the desktop layout", async () => {
+      subject = await createComponent(
+        html`<zeta-system-banner text="Banner title" description="Description" layout="desktop" dismissible></zeta-system-banner>`
+      );
+
+      await expect(subject).shadowDom.to.be.accessible();
+    });
+
     it("names the dismiss button", async () => {
       subject.dismissible = true;
       await subject.updateComplete;
@@ -86,6 +94,61 @@ describe("zeta-system-banner", () => {
       expect(subject.shadowRoot!.querySelector('slot[name="leadingIcon"]')).to.not.exist;
     });
 
+    it("shows a slotted leading icon on the mobile layout", async () => {
+      subject = await createComponent(html`<zeta-system-banner text="Banner title"><zeta-icon slot="leadingIcon">star</zeta-icon></zeta-system-banner>`);
+      await subject.updateComplete;
+
+      const leading = subject.shadowRoot!.querySelector(".leading") as HTMLElement;
+      expect(leading.classList.contains("none")).to.be.false;
+    });
+
+    it("renders no leading icon on the mobile layout when none is slotted", () => {
+      const leading = subject.shadowRoot!.querySelector(".leading") as HTMLElement;
+
+      expect(leading.classList.contains("none")).to.be.true;
+      expect(subject.shadowRoot!.querySelector('slot[name="leadingIcon"] zeta-icon')).to.not.exist;
+    });
+
+    it("falls back to an icon that follows status on the desktop layout", async () => {
+      const cases = [
+        { status: "default", icon: "check_circle" },
+        { status: "positive", icon: "check_circle" },
+        { status: "info", icon: "info" },
+        { status: "warning", icon: "warning" },
+        { status: "negative", icon: "error" }
+      ] as const;
+      subject.layout = "desktop";
+
+      for (const testCase of cases) {
+        subject.status = testCase.status;
+        await subject.updateComplete;
+
+        const icon = subject.shadowRoot!.querySelector('slot[name="leadingIcon"] zeta-icon') as HTMLElement;
+        expect(icon.textContent, testCase.status).to.equal(testCase.icon);
+      }
+    });
+
+    it("hides the desktop fallback icon when hideLeadingIcon is set", async () => {
+      subject.layout = "desktop";
+      subject.hideLeadingIcon = true;
+      await subject.updateComplete;
+
+      expect(subject.shadowRoot!.querySelector(".leading")).to.not.exist;
+    });
+
+    it("marks the text as multiline only when a description is shown", async () => {
+      const text = subject.shadowRoot!.querySelector(".text") as HTMLElement;
+      expect(text.classList.contains("multiline")).to.be.false;
+
+      subject.description = "Supporting text";
+      await subject.updateComplete;
+      expect(text.classList.contains("multiline")).to.be.true;
+
+      subject.hideDescription = true;
+      await subject.updateComplete;
+      expect(text.classList.contains("multiline")).to.be.false;
+    });
+
     it("renders the actions slot", () => {
       expect(subject.shadowRoot!.querySelector('slot[name="actions"]')).to.exist;
     });
@@ -103,6 +166,82 @@ describe("zeta-system-banner", () => {
       const root = subject.shadowRoot!.querySelector(".system-banner") as HTMLDivElement;
 
       expect(parseFloat(getComputedStyle(root).minBlockSize)).to.equal(getCssVarPxValue(subject, "--space-2xl"));
+    });
+
+    it("reflects the layout attribute and defaults to mobile", async () => {
+      expect(subject.layout).to.equal("mobile");
+
+      subject = await createComponent(html`<zeta-system-banner text="Banner title" layout="desktop"></zeta-system-banner>`);
+      expect(subject.layout).to.equal("desktop");
+    });
+
+    it("pads the message row with space-sm on mobile and space-lg on desktop", async () => {
+      const root = subject.shadowRoot!.querySelector(".system-banner") as HTMLDivElement;
+      expect(parseFloat(getComputedStyle(root).paddingLeft)).to.equal(getCssVarPxValue(subject, "--space-sm"));
+
+      subject.layout = "desktop";
+      await subject.updateComplete;
+      expect(parseFloat(getComputedStyle(root).paddingLeft)).to.equal(getCssVarPxValue(subject, "--space-lg"));
+    });
+
+    it("sizes the leading icon box and dismiss button for each layout", async () => {
+      subject = await createComponent(
+        html`<zeta-system-banner text="Banner title" dismissible><zeta-icon slot="leadingIcon">star</zeta-icon></zeta-system-banner>`
+      );
+      const leading = subject.shadowRoot!.querySelector(".leading") as HTMLElement;
+      const dismiss = subject.shadowRoot!.querySelector(".dismiss") as HTMLElement;
+
+      expect(leading.getBoundingClientRect().width).to.equal(getCssVarPxValue(subject, "--control-target-min"));
+      expect(dismiss.getBoundingClientRect().width).to.equal(getCssVarPxValue(subject, "--control-md"));
+
+      subject.layout = "desktop";
+      await subject.updateComplete;
+
+      expect(leading.getBoundingClientRect().width).to.equal(getCssVarPxValue(subject, "--control-sm"));
+      expect(dismiss.getBoundingClientRect().width).to.equal(getCssVarPxValue(subject, "--control-sm"));
+    });
+
+    it("puts the title and actions on one row on desktop without a description", async () => {
+      subject = await createComponent(
+        html`<zeta-system-banner text="Banner title" layout="desktop"><button slot="actions">Action</button></zeta-system-banner>`
+      );
+      const title = subject.shadowRoot!.querySelector(".title") as HTMLElement;
+      const actions = subject.shadowRoot!.querySelector(".actions") as HTMLElement;
+
+      expect(actions.getBoundingClientRect().top).to.be.lessThan(title.getBoundingClientRect().bottom);
+    });
+
+    it("pads only the title on a desktop single-line banner, so the actions do not add height", async () => {
+      subject = await createComponent(
+        html`<zeta-system-banner text="Banner title" layout="desktop"><button slot="actions">Action</button></zeta-system-banner>`
+      );
+      const text = subject.shadowRoot!.querySelector(".text") as HTMLElement;
+      const title = subject.shadowRoot!.querySelector(".title") as HTMLElement;
+
+      expect(parseFloat(getComputedStyle(text).paddingTop)).to.equal(0);
+      expect(parseFloat(getComputedStyle(title).paddingTop)).to.equal(getCssVarPxValue(subject, "--space-sm"));
+      expect(parseFloat(getComputedStyle(title).paddingBottom)).to.equal(getCssVarPxValue(subject, "--space-sm"));
+    });
+
+    it("spaces the actions space-lg below the padded text block on a desktop multiline banner", async () => {
+      subject = await createComponent(
+        html`<zeta-system-banner text="Banner title" description="Description" layout="desktop"><button slot="actions">Action</button></zeta-system-banner>`
+      );
+      const description = subject.shadowRoot!.querySelector(".description") as HTMLElement;
+      const actions = subject.shadowRoot!.querySelector(".actions") as HTMLElement;
+
+      expect(parseFloat(getComputedStyle(description).paddingBottom)).to.equal(getCssVarPxValue(subject, "--space-2xs"));
+      expect(actions.getBoundingClientRect().top - description.getBoundingClientRect().bottom).to.equal(getCssVarPxValue(subject, "--space-lg"));
+    });
+
+    it("puts the actions under the description on desktop with a description", async () => {
+      subject = await createComponent(
+        html`<zeta-system-banner text="Banner title" description="Description" layout="desktop"><button slot="actions">Action</button></zeta-system-banner>`
+      );
+      const description = subject.shadowRoot!.querySelector(".description") as HTMLElement;
+      const actions = subject.shadowRoot!.querySelector(".actions") as HTMLElement;
+
+      expect(actions.getBoundingClientRect().top).to.be.at.least(description.getBoundingClientRect().bottom);
     });
 
     it("grows taller when a description is added", async () => {
@@ -135,10 +274,35 @@ describe("zeta-system-banner", () => {
       }
     });
 
+    it("uses label-large for the title on mobile and label-medium on desktop", async () => {
+      const title = subject.shadowRoot!.querySelector(".title") as HTMLElement;
+      const probe = document.createElement("div");
+      document.body.appendChild(probe);
+      const fontFor = (token: string) => {
+        probe.style.font = `var(${token})`;
+        return getComputedStyle(probe).fontSize;
+      };
+
+      expect(getComputedStyle(title).fontSize).to.equal(fontFor("--label-large"));
+
+      subject.layout = "desktop";
+      await subject.updateComplete;
+      expect(getComputedStyle(title).fontSize).to.equal(fontFor("--label-medium"));
+
+      probe.remove();
+    });
+
     it("uses the on-strong foreground for the title", () => {
       const root = subject.shadowRoot!.querySelector(".system-banner") as HTMLDivElement;
 
       expect(getComputedStyle(root).color).to.equal(getCssVarColorValue(subject, "--foreground-on-strong"));
+    });
+
+    it("gives slotted actions the dark color scheme so contrast buttons render light on the strong fill", async () => {
+      subject = await createComponent(html`<zeta-system-banner text="Banner title"><button slot="actions">Action</button></zeta-system-banner>`);
+      const action = subject.querySelector("button") as HTMLButtonElement;
+
+      expect(getComputedStyle(action).colorScheme).to.equal("dark");
     });
 
     it("lets --system-banner-background-color override the status background", async () => {

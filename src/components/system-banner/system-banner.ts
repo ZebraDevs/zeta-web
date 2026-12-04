@@ -10,8 +10,10 @@ import "../../components/icon/icon.js";
  *
  * The banner spans the width of its container and grows taller to fit its title, description and actions. It does not announce itself, so send the message to assistive technology when it appears.
  *
+ * Use `layout` to choose between the mobile and desktop designs. On desktop the banner has a single-line form (title and actions share a row) and a multiline form (a description sits under the title, with the actions beneath); the form follows whether a description is shown.
+ *
  * @slot - Text displayed as the title. Ignored when the `text` property is set.
- * @slot {zeta-icon} leadingIcon - Icon at leading side of text. Hidden by `hideLeadingIcon`.
+ * @slot {zeta-icon} leadingIcon - Icon at leading side of text. Hidden by `hideLeadingIcon`. On the desktop layout it falls back to an icon that follows `status`.
  * @slot {zeta-icon} trailingIcon - Icon at trailing end of component.
  * @slot actions - Controls the message needs, such as a button. Hidden by `hideActions`.
  *
@@ -44,6 +46,17 @@ export class ZetaSystemBanner extends Contourable(LitElement) {
    * @defaultValue "default"
    */
   @property({ type: String, reflect: true }) status: "default" | "positive" | "info" | "warning" | "negative" = "default";
+
+  /**
+   * Design of the banner.
+   *
+   * Possible values are:
+   * - `mobile`: 8px padding, a 40px glyph and dismiss control, and a large title.
+   * - `desktop`: 16px padding, a 36px glyph and dismiss control, a medium title and a status icon that follows `status` when no icon is slotted.
+   *
+   * @defaultValue "mobile"
+   */
+  @property({ type: String, reflect: true }) layout: "mobile" | "desktop" = "mobile";
 
   /** Alignment of banner.*/
   @property({ type: String, reflect: true }) align: "start" | "center" = "start";
@@ -117,18 +130,32 @@ export class ZetaSystemBanner extends Contourable(LitElement) {
     this.requestUpdate();
   };
 
+  /** The icon shown on the desktop layout when none is slotted. It follows `status`. */
+  private get statusIcon() {
+    const icons = { default: "check_circle", positive: "check_circle", info: "info", warning: "warning", negative: "error" };
+    return icons[this.status];
+  }
+
+  /** Whether the description is shown. On the desktop layout this decides between the single-line and multiline forms. */
+  private get showsDescription() {
+    return !this.hideDescription && !!this.description;
+  }
+
   private renderLeadingIcon() {
     if (this.hideLeadingIcon) {
       return nothing;
     }
 
-    return html`<div class="leading icon ${this.leading && this.leading.length > 0 ? "" : "none"}">
-      <slot name="leadingIcon"></slot>
+    const fallback = this.layout === "desktop" ? html`<zeta-icon>${this.statusIcon}</zeta-icon>` : nothing;
+    const hasIcon = fallback !== nothing || (this.leading && this.leading.length > 0);
+
+    return html`<div class="leading icon ${hasIcon ? "" : "none"}">
+      <slot name="leadingIcon" @slotchange=${this.handleSlotChange}>${fallback}</slot>
     </div>`;
   }
 
   private renderDescription() {
-    if (this.hideDescription || !this.description) {
+    if (!this.showsDescription) {
       return nothing;
     }
 
@@ -147,7 +174,7 @@ export class ZetaSystemBanner extends Contourable(LitElement) {
   }
 
   private renderText() {
-    return html`<div class="text" part="text">
+    return html`<div class="text ${this.showsDescription ? "multiline" : ""}" part="text">
       <div class="title">${this.text ?? html`<slot></slot>`}</div>
       ${this.renderDescription()} ${this.renderActions()}
     </div>`;
@@ -167,13 +194,12 @@ export class ZetaSystemBanner extends Contourable(LitElement) {
     const leadingIcon = this.renderLeadingIcon();
     const text = this.renderText();
     const trailingIcon = html`<div class="trailing ${this.trailing && this.trailing.length > 0 ? "" : "none"}">
-      <slot name="trailingIcon"></slot>
+      <slot name="trailingIcon" @slotchange=${this.handleSlotChange}></slot>
     </div>`;
 
     return html`
       <div class="system-banner" part="root">
-        <div>${this.align == "start" ? [leadingIcon, text] : nothing}</div>
-        <div>${this.align != "start" ? [leadingIcon, text] : nothing}</div>
+        <div class="main">${leadingIcon} ${text}</div>
         ${trailingIcon} ${this.renderDismiss()}
       </div>
     `;

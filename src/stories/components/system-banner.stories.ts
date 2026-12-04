@@ -21,6 +21,7 @@ const meta: Meta<ZetaSystemBanner | { leadingIcon: ZetaIconName; trailingIcon: Z
   args: {
     text: "Banner title",
     description: "Supporting text that gives the reader the detail they need.",
+    layout: "mobile",
     align: "center",
     status: "default",
     rounded: true,
@@ -37,6 +38,10 @@ const meta: Meta<ZetaSystemBanner | { leadingIcon: ZetaIconName; trailingIcon: Z
       control: {
         type: "select"
       }
+    },
+    layout: {
+      options: ["mobile", "desktop"],
+      control: { type: "radio" }
     },
     align: {
       options: ["center", "start"],
@@ -59,6 +64,7 @@ export const Banner: StoryObj = {
   },
   render: args =>
     html`<zeta-system-banner
+      layout=${ifDefined(args.layout)}
       .align=${args.align}
       status=${ifDefined(args.status)}
       text=${ifDefined(args.text)}
