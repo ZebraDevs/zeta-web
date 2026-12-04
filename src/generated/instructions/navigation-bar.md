@@ -1,6 +1,6 @@
 # Navigation Bar
 
-Source: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=2835-796&m=dev
+Figma page: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=2835-796&m=dev
 
 ## Navigation Bar
 
@@ -20,7 +20,7 @@ A horizontal bar of top-level destinations, pinned to one edge of a view. It is 
 | Spacer           | true  | -       | Splits the items into two groups pushed to opposite ends and adds a second slot on the right. Use it to separate primary destinations from account or utility entries. Available only while Shrink Items is true. |
 | Show Divider     | false | true    | No rule between the two groups. The gap alone carries the separation, which is enough on a plain surface.                                                                                                         |
 | Show Divider     | true  | -       | Draws a vertical rule between the two groups. Available only when Spacer is true, because without a split there is nothing to divide.                                                                             |
-| Show Action Slot | false | true    | No action alongside the destinations.                                                                                                                                                                             |
+| Show Action Slot | false | true    | —                                                                                                                                                                                                                 |
 | Show Action Slot | true  | -       | Reveals a slot at the end of the bar for a call to action that is not a destination. Placing an action among the items instead makes it read as another place to go.                                              |
 
 ### States & Triggers
@@ -76,12 +76,12 @@ A horizontal bar of top-level destinations, pinned to one edge of a view. It is 
 | Property          | Type              | Description                                                                                                                                                               |
 | ----------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Width             | Fill              | Fills its parent's width at every variant. It is not built to be given a fixed width.                                                                                     |
-| Height            | Hug               | 72px, driven entirely by the items inside. Nothing sets a height on the bar, so taller slot content makes a taller bar.                                                   |
+| Height            | Hug               | Driven entirely by the items inside. Nothing sets a height on the bar, so taller slot content makes a taller bar.                                                         |
 | Padding           | None              | Zero on all four sides. Every inset comes from the items themselves.                                                                                                      |
 | Gap               | None              | Item spacing is zero. Separation comes from each item's own padding and from the alignment mode, never from a gap on the bar.                                             |
 | Arrangement       | Fixed per variant | Shrink Items=true lets each slot hug its content and spaces the groups apart. Shrink Items=false makes the slot fill the width and distribute its items evenly inside it. |
-| Divider           | Fixed             | A vertical Divider inside a Divider Section, inset 8px (space/sm) top and bottom, 1px wide on stroke/thin. Present only while Show Divider is true.                       |
-| Action Slot inset | Fixed             | 16px (space/lg) of padding on its leading edge and an 8px gap, so the action separates from the last destination.                                                         |
+| Divider           | Fixed             | A vertical Divider inside a Divider Section, inset space/sm top and bottom, 1px wide on stroke/thin. Present only while Show Divider is true.                             |
+| Action Slot inset | Fixed             | space/lg of padding on its leading edge and an 8px gap, so the action separates from the last destination.                                                                |
 | Border            | Fixed             | A 1px top border on border/default, drawn outside the bounds. No other edge is drawn, and there is no fill and no shadow.                                                 |
 | Colour            | Theming           | The bar binds only its border, to border/default. Everything else visible in it is coloured by the items, or by the surface showing through.                              |
 
@@ -89,19 +89,242 @@ A horizontal bar of top-level destinations, pinned to one edge of a view. It is 
 
 - Navigation Bar (COMPONENT)
   - Navigation Bar/Slot (SLOT)
-  - Navigation Bar/Action Slot (SLOT)
-  - Navigation Bar/Right Slot (SLOT)
   - Navigation Bar/Divider Section[1] (FRAME)
     - Navigation Bar/Divider Section[1]/Divider (INSTANCE)
-  - Navigation Bar/Divider Section[2] (FRAME)
+  - Navigation Bar/Right Slot (SLOT)
+  - Navigation Bar/Divider Section[2] (FRAME, shown by Show Action Slot)
     - Navigation Bar/Divider Section[2]/Divider (INSTANCE)
+  - Navigation Bar/Action Slot (SLOT, shown by Show Action Slot)
+
+### Dimensions (measured in Figma)
+
+Default variant: Shrink Items=true, Spacer=false, Show Divider=false (Figma node 3077:8392).
+
+| Layer                                                                          | Width | Height | Sizing (H / V) | Auto layout                        | Padding                                            |
+| ------------------------------------------------------------------------------ | ----- | ------ | -------------- | ---------------------------------- | -------------------------------------------------- |
+| Navigation Bar                                                                 | 555   | 72     | FILL / HUG     | HORIZONTAL, SPACE_BETWEEN / CENTER | —                                                  |
+| Slot                                                                           | 268   | 72     | HUG / HUG      | HORIZONTAL, — / CENTER             | —                                                  |
+| Slot/Navigation Item[1]                                                        | 67    | 72     | HUG / HUG      | VERTICAL, CENTER / CENTER          | top/bottom 12 (space.md); left/right 16 (space.lg) |
+| Slot/Navigation Item[1]/Indicator                                              | 20    | 20     | HUG / HUG      | VERTICAL, — / —                    | —                                                  |
+| Slot/Navigation Item[1]/Indicator/Icon                                         | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —                    | —                                                  |
+| Slot/Navigation Item[1]/Indicator/Icon/Star                                    | 20    | 20     | FILL / FILL    | —                                  | —                                                  |
+| Slot/Navigation Item[1]/Indicator/Icon/Star/Icon                               | 20    | 20     | —              | —                                  | —                                                  |
+| Slot/Navigation Item[1]/Indicator/Notification Indicator (shown by Show Badge) | 8     | 8      | HUG / HUG      | VERTICAL, CENTER / CENTER          | —                                                  |
+| Slot/Navigation Item[1]/Label (text: "Label")                                  | 35    | 20     | HUG / HUG      | —                                  | —                                                  |
+| Slot/Navigation Item[2]                                                        | 67    | 72     | HUG / HUG      | VERTICAL, CENTER / CENTER          | top/bottom 12 (space.md); left/right 16 (space.lg) |
+| Slot/Navigation Item[2]/Indicator                                              | 20    | 20     | HUG / HUG      | VERTICAL, — / —                    | —                                                  |
+| Slot/Navigation Item[2]/Indicator/Icon                                         | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —                    | —                                                  |
+| Slot/Navigation Item[2]/Indicator/Icon/Star                                    | 20    | 20     | FILL / FILL    | —                                  | —                                                  |
+| Slot/Navigation Item[2]/Indicator/Icon/Star/Icon                               | 20    | 20     | —              | —                                  | —                                                  |
+| Slot/Navigation Item[2]/Indicator/Notification Indicator (shown by Show Badge) | 8     | 8      | HUG / HUG      | VERTICAL, CENTER / CENTER          | —                                                  |
+| Slot/Navigation Item[2]/Label (text: "Label")                                  | 35    | 20     | HUG / HUG      | —                                  | —                                                  |
+| Slot/Navigation Item[3]                                                        | 67    | 72     | HUG / HUG      | VERTICAL, CENTER / CENTER          | top/bottom 12 (space.md); left/right 16 (space.lg) |
+| Slot/Navigation Item[3]/Indicator                                              | 20    | 20     | HUG / HUG      | VERTICAL, — / —                    | —                                                  |
+| Slot/Navigation Item[3]/Indicator/Icon                                         | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —                    | —                                                  |
+| Slot/Navigation Item[3]/Indicator/Icon/Star                                    | 20    | 20     | FILL / FILL    | —                                  | —                                                  |
+| Slot/Navigation Item[3]/Indicator/Icon/Star/Icon                               | 20    | 20     | —              | —                                  | —                                                  |
+| Slot/Navigation Item[3]/Indicator/Notification Indicator                       | 8     | 8      | HUG / HUG      | VERTICAL, CENTER / CENTER          | —                                                  |
+| Slot/Navigation Item[3]/Label (text: "Label")                                  | 35    | 20     | HUG / HUG      | —                                  | —                                                  |
+| Slot/Navigation Item[4]                                                        | 67    | 72     | HUG / HUG      | VERTICAL, CENTER / CENTER          | top/bottom 12 (space.md); left/right 16 (space.lg) |
+| Slot/Navigation Item[4]/Indicator                                              | 20    | 20     | HUG / HUG      | VERTICAL, — / —                    | —                                                  |
+| Slot/Navigation Item[4]/Indicator/Icon                                         | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —                    | —                                                  |
+| Slot/Navigation Item[4]/Indicator/Icon/Star                                    | 20    | 20     | FILL / FILL    | —                                  | —                                                  |
+| Slot/Navigation Item[4]/Indicator/Icon/Star/Icon                               | 20    | 20     | —              | —                                  | —                                                  |
+| Slot/Navigation Item[4]/Indicator/Notification Indicator (shown by Show Badge) | 8     | 8      | HUG / HUG      | VERTICAL, CENTER / CENTER          | —                                                  |
+| Slot/Navigation Item[4]/Label (text: "Label")                                  | 35    | 20     | HUG / HUG      | —                                  | —                                                  |
+| Action Slot (shown by Show Action Slot)                                        | 92    | 72     | HUG / FIXED    | HORIZONTAL, — / CENTER             | top/bottom 0; left 16 (space.lg); right 0          |
+| Action Slot/Navigation Item (instance of Button)                               | 76    | 36     | HUG / FIXED    | HORIZONTAL, CENTER / CENTER        | top/bottom 4 (space.2xs); left/right 12 (space.md) |
+| Action Slot/Navigation Item/Leading Icon (instance of Icon)                    | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —                    | —                                                  |
+| Action Slot/Navigation Item/Leading Icon/Verified                              | 16    | 16     | FILL / FILL    | —                                  | —                                                  |
+| Action Slot/Navigation Item/Leading Icon/Verified/Icon                         | 16    | 16     | —              | —                                  | —                                                  |
+| Action Slot/Navigation Item/Label                                              | 52    | 20     | HUG / HUG      | HORIZONTAL, CENTER / CENTER        | top/bottom 0; left/right 4 (space.2xs)             |
+| Action Slot/Navigation Item/Label/Label (text: "Button")                       | 44    | 20     | HUG / HUG      | —                                  | —                                                  |
+| Action Slot/Navigation Item/Trailing Icon (instance of Icon)                   | 16    | 16     | FIXED / FIXED  | VERTICAL, — / —                    | —                                                  |
+| Action Slot/Navigation Item/Trailing Icon/Verified                             | 16    | 16     | FILL / FILL    | —                                  | —                                                  |
+| Action Slot/Navigation Item/Trailing Icon/Verified/Icon                        | 16    | 16     | —              | —                                  | —                                                  |
+
+#### Dimensions by variant
+
+Only layers that differ from the default variant are listed, plus layers it does not have. Every other layer matches the default table above.
+
+##### Shrink Items=false, Spacer=false, Show Divider=false (Figma node 3077:8667)
+
+| Change  | Layer          | Width | Height | Sizing (H / V) | Auto layout                        | Padding |
+| ------- | -------------- | ----- | ------ | -------------- | ---------------------------------- | ------- |
+| changed | Navigation Bar | 555   | 72     | FILL / HUG     | HORIZONTAL, — / CENTER             | —       |
+| changed | Slot           | 555   | 72     | FILL / HUG     | HORIZONTAL, SPACE_BETWEEN / CENTER | —       |
+
+##### Shrink Items=true, Spacer=true, Show Divider=false (Figma node 3077:8752)
+
+| Change  | Layer                                                                                | Width | Height | Sizing (H / V) | Auto layout               | Padding                                            |
+| ------- | ------------------------------------------------------------------------------------ | ----- | ------ | -------------- | ------------------------- | -------------------------------------------------- |
+| changed | Slot                                                                                 | 134   | 72     | HUG / HUG      | HORIZONTAL, — / CENTER    | —                                                  |
+| added   | Right Slot                                                                           | 134   | 72     | HUG / HUG      | HORIZONTAL, — / CENTER    | —                                                  |
+| added   | Right Slot/Navigation Item[1]                                                        | 67    | 72     | HUG / HUG      | VERTICAL, CENTER / CENTER | top/bottom 12 (space.md); left/right 16 (space.lg) |
+| added   | Right Slot/Navigation Item[1]/Indicator                                              | 20    | 20     | HUG / HUG      | VERTICAL, — / —           | —                                                  |
+| added   | Right Slot/Navigation Item[1]/Indicator/Icon                                         | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —           | —                                                  |
+| added   | Right Slot/Navigation Item[1]/Indicator/Icon/Star                                    | 20    | 20     | FILL / FILL    | —                         | —                                                  |
+| added   | Right Slot/Navigation Item[1]/Indicator/Icon/Star/Icon                               | 20    | 20     | —              | —                         | —                                                  |
+| added   | Right Slot/Navigation Item[1]/Indicator/Notification Indicator                       | 8     | 8      | HUG / HUG      | VERTICAL, CENTER / CENTER | —                                                  |
+| added   | Right Slot/Navigation Item[1]/Label (text: "Label")                                  | 35    | 20     | HUG / HUG      | —                         | —                                                  |
+| added   | Right Slot/Navigation Item[2]                                                        | 67    | 72     | HUG / HUG      | VERTICAL, CENTER / CENTER | top/bottom 12 (space.md); left/right 16 (space.lg) |
+| added   | Right Slot/Navigation Item[2]/Indicator                                              | 20    | 20     | HUG / HUG      | VERTICAL, — / —           | —                                                  |
+| added   | Right Slot/Navigation Item[2]/Indicator/Icon                                         | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —           | —                                                  |
+| added   | Right Slot/Navigation Item[2]/Indicator/Icon/Star                                    | 20    | 20     | FILL / FILL    | —                         | —                                                  |
+| added   | Right Slot/Navigation Item[2]/Indicator/Icon/Star/Icon                               | 20    | 20     | —              | —                         | —                                                  |
+| added   | Right Slot/Navigation Item[2]/Indicator/Notification Indicator (shown by Show Badge) | 8     | 8      | HUG / HUG      | VERTICAL, CENTER / CENTER | —                                                  |
+| added   | Right Slot/Navigation Item[2]/Label (text: "Label")                                  | 35    | 20     | HUG / HUG      | —                         | —                                                  |
+| removed | Slot/Navigation Item[3]                                                              | —     | —      | —              | —                         | —                                                  |
+| removed | Slot/Navigation Item[4]                                                              | —     | —      | —              | —                         | —                                                  |
+
+##### Shrink Items=true, Spacer=true, Show Divider=true (Figma node 3077:8813)
+
+| Change  | Layer                                                                                | Width | Height | Sizing (H / V) | Auto layout               | Padding                                            |
+| ------- | ------------------------------------------------------------------------------------ | ----- | ------ | -------------- | ------------------------- | -------------------------------------------------- |
+| changed | Slot                                                                                 | 134   | 72     | HUG / HUG      | HORIZONTAL, — / CENTER    | —                                                  |
+| added   | Divider Section[1]                                                                   | 0     | 72     | FIXED / FILL   | VERTICAL, — / —           | top/bottom 8 (space.sm); left/right 0              |
+| added   | Divider Section[1]/Divider                                                           | 1     | 56     | FIXED / FILL   | —                         | —                                                  |
+| added   | Divider Section[1]/Divider/Vertical                                                  | 0     | 56     | —              | —                         | —                                                  |
+| added   | Right Slot                                                                           | 134   | 72     | HUG / HUG      | HORIZONTAL, — / CENTER    | —                                                  |
+| added   | Right Slot/Navigation Item[1]                                                        | 67    | 72     | HUG / HUG      | VERTICAL, CENTER / CENTER | top/bottom 12 (space.md); left/right 16 (space.lg) |
+| added   | Right Slot/Navigation Item[1]/Indicator                                              | 20    | 20     | HUG / HUG      | VERTICAL, — / —           | —                                                  |
+| added   | Right Slot/Navigation Item[1]/Indicator/Icon                                         | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —           | —                                                  |
+| added   | Right Slot/Navigation Item[1]/Indicator/Icon/Star                                    | 20    | 20     | FILL / FILL    | —                         | —                                                  |
+| added   | Right Slot/Navigation Item[1]/Indicator/Icon/Star/Icon                               | 20    | 20     | —              | —                         | —                                                  |
+| added   | Right Slot/Navigation Item[1]/Indicator/Notification Indicator                       | 8     | 8      | HUG / HUG      | VERTICAL, CENTER / CENTER | —                                                  |
+| added   | Right Slot/Navigation Item[1]/Label (text: "Label")                                  | 35    | 20     | HUG / HUG      | —                         | —                                                  |
+| added   | Right Slot/Navigation Item[2]                                                        | 67    | 72     | HUG / HUG      | VERTICAL, CENTER / CENTER | top/bottom 12 (space.md); left/right 16 (space.lg) |
+| added   | Right Slot/Navigation Item[2]/Indicator                                              | 20    | 20     | HUG / HUG      | VERTICAL, — / —           | —                                                  |
+| added   | Right Slot/Navigation Item[2]/Indicator/Icon                                         | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —           | —                                                  |
+| added   | Right Slot/Navigation Item[2]/Indicator/Icon/Star                                    | 20    | 20     | FILL / FILL    | —                         | —                                                  |
+| added   | Right Slot/Navigation Item[2]/Indicator/Icon/Star/Icon                               | 20    | 20     | —              | —                         | —                                                  |
+| added   | Right Slot/Navigation Item[2]/Indicator/Notification Indicator (shown by Show Badge) | 8     | 8      | HUG / HUG      | VERTICAL, CENTER / CENTER | —                                                  |
+| added   | Right Slot/Navigation Item[2]/Label (text: "Label")                                  | 35    | 20     | HUG / HUG      | —                         | —                                                  |
+| added   | Divider Section[2] (shown by Show Action Slot)                                       | 0     | 72     | FIXED / FIXED  | VERTICAL, — / —           | top/bottom 8 (space.sm); left/right 0              |
+| added   | Divider Section[2]/Divider                                                           | 1     | 56     | FIXED / FILL   | —                         | —                                                  |
+| added   | Divider Section[2]/Divider/Vertical                                                  | 0     | 56     | —              | —                         | —                                                  |
+| removed | Slot/Navigation Item[3]                                                              | —     | —      | —              | —                         | —                                                  |
+| removed | Slot/Navigation Item[4]                                                              | —     | —      | —              | —                         | —                                                  |
+
+A layer marked "shown by" is hidden in the variant as Figma stores it and appears when that property is on. Its geometry is read from the hidden state, so treat it as indicative until the layer is shown.
 
 ### Resolved tokens (default variant: Shrink Items=true, Spacer=false, Show Divider=false)
 
-| Layer          | Field        | Raw     | Token          |
-| -------------- | ------------ | ------- | -------------- |
-| Navigation Bar | stroke[0]    | #ced2db | border.default |
-| Navigation Bar | strokeWeight | 1       | —              |
+| Layer                                                    | Field          | Raw       | Token                                      |
+| -------------------------------------------------------- | -------------- | --------- | ------------------------------------------ |
+| Navigation Bar                                           | stroke[0]      | #ced2db   | border.default                             |
+| Navigation Bar                                           | strokeWeight   | 1         | —                                          |
+| Navigation Bar                                           | strokeAlign    | outside   | —                                          |
+| Navigation Bar                                           | strokeSides    | top       | —                                          |
+| Slot                                                     | itemSpacing    | 0         | —                                          |
+| Slot/Navigation Item[1]                                  | fill[0]        | #0c0d0e00 | interactive.ghost.background.default       |
+| Slot/Navigation Item[1]                                  | itemSpacing    | 8         | space.sm                                   |
+| Slot/Navigation Item[1]                                  | padding.left   | 16        | space.lg                                   |
+| Slot/Navigation Item[1]                                  | padding.right  | 16        | space.lg                                   |
+| Slot/Navigation Item[1]                                  | padding.top    | 12        | space.md                                   |
+| Slot/Navigation Item[1]                                  | padding.bottom | 12        | space.md                                   |
+| Slot/Navigation Item[1]/Indicator/Icon                   | width          | 20        | control.icon-md                            |
+| Slot/Navigation Item[1]/Indicator/Icon/Star              | height         | 20        | control.icon-md                            |
+| Slot/Navigation Item[1]/Indicator/Icon/Star/Icon         | fill[0]        | #0e53e5   | interactive.ghost.foreground.default       |
+| Slot/Navigation Item[1]/Label                            | fill[0]        | #1f69ff   | interactive.subtle.foreground.default      |
+| Slot/Navigation Item[1]/Label                            | fontSize       | 14        | —                                          |
+| Slot/Navigation Item[1]/Label                            | lineHeight     | 20        | —                                          |
+| Slot/Navigation Item[1]/Label                            | letterSpacing  | 0         | —                                          |
+| Slot/Navigation Item[2]                                  | fill[0]        | #0c0d0e00 | interactive.ghost.background.default       |
+| Slot/Navigation Item[2]                                  | itemSpacing    | 8         | space.sm                                   |
+| Slot/Navigation Item[2]                                  | padding.left   | 16        | space.lg                                   |
+| Slot/Navigation Item[2]                                  | padding.right  | 16        | space.lg                                   |
+| Slot/Navigation Item[2]                                  | padding.top    | 12        | space.md                                   |
+| Slot/Navigation Item[2]                                  | padding.bottom | 12        | space.md                                   |
+| Slot/Navigation Item[2]/Indicator/Icon                   | width          | 20        | control.icon-md                            |
+| Slot/Navigation Item[2]/Indicator/Icon/Star              | height         | 20        | control.icon-md                            |
+| Slot/Navigation Item[2]/Indicator/Icon/Star/Icon         | fill[0]        | #0c0d0e   | foreground.primary                         |
+| Slot/Navigation Item[2]/Label                            | fill[0]        | #0c0d0e   | foreground.primary                         |
+| Slot/Navigation Item[2]/Label                            | fontSize       | 14        | —                                          |
+| Slot/Navigation Item[2]/Label                            | lineHeight     | 20        | —                                          |
+| Slot/Navigation Item[2]/Label                            | letterSpacing  | 0         | —                                          |
+| Slot/Navigation Item[3]                                  | fill[0]        | #0c0d0e00 | interactive.ghost.background.default       |
+| Slot/Navigation Item[3]                                  | itemSpacing    | 8         | space.sm                                   |
+| Slot/Navigation Item[3]                                  | padding.left   | 16        | space.lg                                   |
+| Slot/Navigation Item[3]                                  | padding.right  | 16        | space.lg                                   |
+| Slot/Navigation Item[3]                                  | padding.top    | 12        | space.md                                   |
+| Slot/Navigation Item[3]                                  | padding.bottom | 12        | space.md                                   |
+| Slot/Navigation Item[3]/Indicator/Icon                   | width          | 20        | control.icon-md                            |
+| Slot/Navigation Item[3]/Indicator/Icon/Star              | height         | 20        | control.icon-md                            |
+| Slot/Navigation Item[3]/Indicator/Icon/Star/Icon         | fill[0]        | #0c0d0e   | foreground.primary                         |
+| Slot/Navigation Item[3]/Indicator/Notification Indicator | width          | 8         | control.icon-xxs                           |
+| Slot/Navigation Item[3]/Indicator/Notification Indicator | height         | 8         | control.icon-xxs                           |
+| Slot/Navigation Item[3]/Indicator/Notification Indicator | fill[0]        | #d70015   | interactive.destructive.background.default |
+| Slot/Navigation Item[3]/Indicator/Notification Indicator | stroke[0]      | #ffffff   | border.inverse                             |
+| Slot/Navigation Item[3]/Indicator/Notification Indicator | cornerRadius   | 9999      | radius.pill                                |
+| Slot/Navigation Item[3]/Indicator/Notification Indicator | strokeWeight   | 0         | stroke.base                                |
+| Slot/Navigation Item[3]/Indicator/Notification Indicator | strokeAlign    | inside    | —                                          |
+| Slot/Navigation Item[3]/Label                            | fill[0]        | #0c0d0e   | foreground.primary                         |
+| Slot/Navigation Item[3]/Label                            | fontSize       | 14        | —                                          |
+| Slot/Navigation Item[3]/Label                            | lineHeight     | 20        | —                                          |
+| Slot/Navigation Item[3]/Label                            | letterSpacing  | 0         | —                                          |
+| Slot/Navigation Item[4]                                  | fill[0]        | #0c0d0e00 | interactive.ghost.background.default       |
+| Slot/Navigation Item[4]                                  | itemSpacing    | 8         | space.sm                                   |
+| Slot/Navigation Item[4]                                  | padding.left   | 16        | space.lg                                   |
+| Slot/Navigation Item[4]                                  | padding.right  | 16        | space.lg                                   |
+| Slot/Navigation Item[4]                                  | padding.top    | 12        | space.md                                   |
+| Slot/Navigation Item[4]                                  | padding.bottom | 12        | space.md                                   |
+| Slot/Navigation Item[4]/Indicator/Icon                   | width          | 20        | control.icon-md                            |
+| Slot/Navigation Item[4]/Indicator/Icon/Star              | height         | 20        | control.icon-md                            |
+| Slot/Navigation Item[4]/Indicator/Icon/Star/Icon         | fill[0]        | #0c0d0e   | foreground.primary                         |
+| Slot/Navigation Item[4]/Label                            | fill[0]        | #0c0d0e   | foreground.primary                         |
+| Slot/Navigation Item[4]/Label                            | fontSize       | 14        | —                                          |
+| Slot/Navigation Item[4]/Label                            | lineHeight     | 20        | —                                          |
+| Slot/Navigation Item[4]/Label                            | letterSpacing  | 0         | —                                          |
+
+### Token changes by property
+
+| Property     | Value                   | Layer                                                                         | Field          | Raw       | Token                                      |
+| ------------ | ----------------------- | ----------------------------------------------------------------------------- | -------------- | --------- | ------------------------------------------ |
+| Shrink Items | false                   | Navigation Bar/Slot                                                           | itemSpacing    | —         | —                                          |
+| Spacer       | true                    | Navigation Bar/Slot/Navigation Item[3]                                        | layer          | removed   | —                                          |
+| Spacer       | true                    | Navigation Bar/Slot/Navigation Item[4]                                        | layer          | removed   | —                                          |
+| Spacer       | true                    | Navigation Bar/Right Slot                                                     | itemSpacing    | 0         | —                                          |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]                                  | fill[0]        | #0c0d0e00 | interactive.ghost.background.default       |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]                                  | itemSpacing    | 8         | space.sm                                   |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]                                  | padding.left   | 16        | space.lg                                   |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]                                  | padding.right  | 16        | space.lg                                   |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]                                  | padding.top    | 12        | space.md                                   |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]                                  | padding.bottom | 12        | space.md                                   |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Indicator/Icon                   | width          | 20        | control.icon-md                            |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Indicator/Icon/Star              | height         | 20        | control.icon-md                            |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Indicator/Icon/Star/Icon         | fill[0]        | #0c0d0e   | foreground.primary                         |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Indicator/Notification Indicator | width          | 8         | control.icon-xxs                           |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Indicator/Notification Indicator | height         | 8         | control.icon-xxs                           |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Indicator/Notification Indicator | fill[0]        | #d70015   | interactive.destructive.background.default |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Indicator/Notification Indicator | stroke[0]      | #ffffff   | border.inverse                             |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Indicator/Notification Indicator | cornerRadius   | 9999      | radius.pill                                |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Indicator/Notification Indicator | strokeWeight   | 0         | stroke.base                                |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Indicator/Notification Indicator | strokeAlign    | inside    | —                                          |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Label                            | fill[0]        | #0c0d0e   | foreground.primary                         |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Label                            | fontSize       | 14        | —                                          |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Label                            | lineHeight     | 20        | —                                          |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[1]/Label                            | letterSpacing  | 0         | —                                          |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]                                  | fill[0]        | #0c0d0e00 | interactive.ghost.background.default       |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]                                  | itemSpacing    | 8         | space.sm                                   |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]                                  | padding.left   | 16        | space.lg                                   |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]                                  | padding.right  | 16        | space.lg                                   |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]                                  | padding.top    | 12        | space.md                                   |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]                                  | padding.bottom | 12        | space.md                                   |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]/Indicator/Icon                   | width          | 20        | control.icon-md                            |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]/Indicator/Icon/Star              | height         | 20        | control.icon-md                            |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]/Indicator/Icon/Star/Icon         | fill[0]        | #0c0d0e   | foreground.primary                         |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]/Label                            | fill[0]        | #0c0d0e   | foreground.primary                         |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]/Label                            | fontSize       | 14        | —                                          |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]/Label                            | lineHeight     | 20        | —                                          |
+| Spacer       | true                    | Navigation Bar/Right Slot/Navigation Item[2]/Label                            | letterSpacing  | 0         | —                                          |
+| Show Divider | true (with Spacer=true) | Navigation Bar/Divider Section[1]                                             | padding.top    | 8         | space.sm                                   |
+| Show Divider | true (with Spacer=true) | Navigation Bar/Divider Section[1]                                             | padding.bottom | 8         | space.sm                                   |
+| Show Divider | true (with Spacer=true) | Navigation Bar/Divider Section[1]/Divider                                     | width          | 1         | stroke.thin                                |
+| Show Divider | true (with Spacer=true) | Navigation Bar/Divider Section[1]/Divider                                     | cornerRadius   | 0         | radius.none                                |
+| Show Divider | true (with Spacer=true) | Navigation Bar/Divider Section[1]/Divider/Vertical                            | stroke[0]      | #ced2db   | border.default                             |
+| Show Divider | true (with Spacer=true) | Navigation Bar/Divider Section[1]/Divider/Vertical                            | strokeWeight   | 1         | stroke.thin                                |
+| Show Divider | true (with Spacer=true) | Navigation Bar/Divider Section[1]/Divider/Vertical                            | strokeAlign    | center    | —                                          |
 
 ## Navigation Item
 
@@ -120,7 +343,7 @@ A single destination inside a Navigation Bar, shown as an icon above a label wit
 | Disabled   | false | true    | The destination can be selected.                                                                                                                                                                              |
 | Disabled   | true  | -       | The destination is unavailable. Nothing on the item explains why, so if the reason matters it has to come from the surrounding context. Offered on inactive items.                                            |
 | Label      | text  | Label   | The destination's name, and the only text on the item. One or two words, because the item hugs its label and a long one makes that destination wider than the rest of the row.                                |
-| Show Badge | false | true    | No badge on the icon.                                                                                                                                                                                         |
+| Show Badge | false | true    | —                                                                                                                                                                                                             |
 | Show Badge | true  | -       | Reveals a Notification Indicator over the icon's top-right corner, signalling that something is waiting. It sits outside the layout, so turning it on never changes the item's size or shifts its neighbours. |
 
 ### States & Triggers
@@ -151,7 +374,7 @@ A single destination inside a Navigation Bar, shown as an icon above a label wit
 
 ### Anatomy
 
-1. **Item** — The outer vertical frame. Hugs its label horizontally and holds a fixed height, so every item in a bar lines up regardless of label length.
+1. **Item** — The outer vertical frame. Hugs its content in both directions. Items in a bar line up because each holds the same icon and a one-line label.
 2. **Icon box** — The 20px box holding the icon, and the anchor the badge is positioned against. It does not clip, which is what lets the badge overhang its corner.
 3. **Label** — The destination's name, sitting under the icon and taking the same colour as it in every state.
 
@@ -179,13 +402,13 @@ A single destination inside a Navigation Bar, shown as an icon above a label wit
 
 | Property   | Type     | Description                                                                                                                                                                                                                  |
 | ---------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Width      | Hug      | Hugs the label, so an item is as wide as its text plus 16px (space/lg) of padding each side. Items in a row are not equal width unless their labels are.                                                                     |
-| Height     | Fixed    | 72px at every variant. This is what sets the Navigation Bar's height, because the bar hugs its content.                                                                                                                      |
-| Padding    | Fixed    | 8px (space/sm) top and bottom, 16px (space/lg) left and right.                                                                                                                                                               |
-| Gap        | Fixed    | 8px (space/sm) between the icon box and the label.                                                                                                                                                                           |
+| Width      | Hug      | Hugs the label, so an item is as wide as its text plus space/lg of padding each side. Items in a row are not equal width unless their labels are.                                                                            |
+| Height     | Hug      | Hugs the icon, the gap, the label and space/md of padding top and bottom. This is what sets the Navigation Bar's height, because the bar hugs its content.                                                                   |
+| Padding    | Fixed    | space/md top and bottom, space/lg left and right.                                                                                                                                                                            |
+| Gap        | Fixed    | space/sm between the icon box and the label.                                                                                                                                                                                 |
 | Icon       | Fixed    | A 20px Icon at Size=medium with Framed off, sitting in a 20px box that does not clip its content.                                                                                                                            |
 | Badge      | Absolute | An 8px Notification Indicator at Size=small, placed at 16,-4 against the 20px icon box so it overhangs the top-right corner. It is outside the layout flow.                                                                  |
-| Label type | Fixed    | Body/body small (14/20), IBM Plex Sans Regular.                                                                                                                                                                              |
+| Label type | Fixed    | Body/body small.                                                                                                                                                                                                             |
 | Colour     | Theming  | foreground/primary at rest, interactive/subtle/foreground/default when Active, interactive/subtle/foreground/disabled when Disabled. Icon and label take the same token in every state, and the item has no fill of its own. |
 
 ### Layer structure
@@ -193,71 +416,48 @@ A single destination inside a Navigation Bar, shown as an icon above a label wit
 - Navigation Item (COMPONENT)
   - Navigation Item/Indicator (FRAME)
     - Navigation Item/Indicator/Icon (INSTANCE, icon: star)
-    - Navigation Item/Indicator/Notification Indicator (INSTANCE)
+    - Navigation Item/Indicator/Notification Indicator (INSTANCE, shown by Show Badge)
   - Navigation Item/Label (TEXT)
+
+### Dimensions (measured in Figma)
+
+Default variant: Active=false, Disabled=false (Figma node 2838:3508).
+
+| Layer                                                  | Width | Height | Sizing (H / V) | Auto layout               | Padding                                            |
+| ------------------------------------------------------ | ----- | ------ | -------------- | ------------------------- | -------------------------------------------------- |
+| Navigation Item                                        | 67    | 72     | HUG / HUG      | VERTICAL, CENTER / CENTER | top/bottom 12 (space.md); left/right 16 (space.lg) |
+| Indicator                                              | 20    | 20     | HUG / HUG      | VERTICAL, — / —           | —                                                  |
+| Indicator/Icon                                         | 20    | 20     | FIXED / FIXED  | VERTICAL, — / —           | —                                                  |
+| Indicator/Icon/Star                                    | 20    | 20     | FILL / FILL    | —                         | —                                                  |
+| Indicator/Icon/Star/Icon                               | 20    | 20     | —              | —                         | —                                                  |
+| Indicator/Notification Indicator (shown by Show Badge) | 8     | 8      | HUG / HUG      | VERTICAL, CENTER / CENTER | —                                                  |
+| Label (text: "Label")                                  | 35    | 20     | HUG / HUG      | —                         | —                                                  |
+
+A layer marked "shown by" is hidden in the variant as Figma stores it and appears when that property is on. Its geometry is read from the hidden state, so treat it as indicative until the layer is shown.
 
 ### Resolved tokens (default variant: Active=false, Disabled=false)
 
-| Layer                          | Field          | Raw       | Token                                |
-| ------------------------------ | -------------- | --------- | ------------------------------------ |
-| Navigation Item                | fill[0]        | #0c0d0e00 | interactive.ghost.background.default |
-| Navigation Item                | itemSpacing    | 8         | space.sm                             |
-| Navigation Item                | padding.left   | 16        | space.lg                             |
-| Navigation Item                | padding.right  | 16        | space.lg                             |
-| Navigation Item                | padding.top    | 8         | space.sm                             |
-| Navigation Item                | padding.bottom | 8         | space.sm                             |
-| Navigation Item/Indicator      | itemSpacing    | 10        | —                                    |
-| Navigation Item/Indicator/Icon | fill[0]        | #0c0d0e   | foreground.primary                   |
-| Navigation Item/Label          | fill[0]        | #0c0d0e   | foreground.primary                   |
-| Navigation Item/Label          | fontSize       | 14        | —                                    |
-| Navigation Item/Label          | lineHeight     | 20        | —                                    |
-| Navigation Item/Label          | letterSpacing  | 0         | —                                    |
+| Layer                    | Field          | Raw       | Token                                |
+| ------------------------ | -------------- | --------- | ------------------------------------ |
+| Navigation Item          | fill[0]        | #0c0d0e00 | interactive.ghost.background.default |
+| Navigation Item          | itemSpacing    | 8         | space.sm                             |
+| Navigation Item          | padding.left   | 16        | space.lg                             |
+| Navigation Item          | padding.right  | 16        | space.lg                             |
+| Navigation Item          | padding.top    | 12        | space.md                             |
+| Navigation Item          | padding.bottom | 12        | space.md                             |
+| Indicator/Icon           | width          | 20        | control.icon-md                      |
+| Indicator/Icon/Star      | height         | 20        | control.icon-md                      |
+| Indicator/Icon/Star/Icon | fill[0]        | #0c0d0e   | foreground.primary                   |
+| Label                    | fill[0]        | #0c0d0e   | foreground.primary                   |
+| Label                    | fontSize       | 14        | —                                    |
+| Label                    | lineHeight     | 20        | —                                    |
+| Label                    | letterSpacing  | 0         | —                                    |
 
 ### Token changes by property
 
-| Property | Value | Layer                          | Field   | Token                                  |
-| -------- | ----- | ------------------------------ | ------- | -------------------------------------- |
-| Active   | true  | Navigation Item/Indicator/Icon | fill[0] | interactive.ghost.foreground.default   |
-| Active   | true  | Navigation Item/Label          | fill[0] | interactive.subtle.foreground.default  |
-| Disabled | true  | Navigation Item/Indicator/Icon | fill[0] | foreground.disabled                    |
-| Disabled | true  | Navigation Item/Label          | fill[0] | interactive.subtle.foreground.disabled |
-
-## Notification Indicator
-
-Source: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=2837-1489&m=dev
-
-### Layer structure
-
-- Notification Indicator (COMPONENT)
-  - Notification Indicator/2 (TEXT)
-
-### Resolved tokens (default variant: Size=medium)
-
-| Layer                    | Field         | Raw     | Token                                      |
-| ------------------------ | ------------- | ------- | ------------------------------------------ |
-| Notification Indicator   | fill[0]       | #d70015 | interactive.destructive.background.default |
-| Notification Indicator   | stroke[0]     | #ffffff | border.inverse                             |
-| Notification Indicator   | cornerRadius  | 9999    | radius.pill                                |
-| Notification Indicator   | strokeWeight  | 1       | stroke.thin                                |
-| Notification Indicator/2 | fill[0]       | #ffffff | foreground.inverse                         |
-| Notification Indicator/2 | fontSize      | 12      | indicator.medium.font size                 |
-| Notification Indicator/2 | lineHeight    | 14      | indicator.medium.line height               |
-| Notification Indicator/2 | letterSpacing | 0       | indicator.medium.letter spacing            |
-
-### Token changes by property
-
-| Property | Value | Layer                    | Field          | Token             |
-| -------- | ----- | ------------------------ | -------------- | ----------------- |
-| Size     | small | Notification Indicator   | padding.left   | space.2xs         |
-| Size     | small | Notification Indicator   | padding.right  | space.2xs         |
-| Size     | small | Notification Indicator   | padding.top    | space.2xs         |
-| Size     | small | Notification Indicator   | padding.bottom | space.2xs         |
-| Size     | small | Notification Indicator/2 | fill[0]        | —                 |
-| Size     | small | Notification Indicator/2 | fontSize       | —                 |
-| Size     | small | Notification Indicator/2 | lineHeight     | —                 |
-| Size     | small | Notification Indicator/2 | letterSpacing  | —                 |
-| Size     | large | Notification Indicator   | cornerRadius   | radius.element-sm |
-| Size     | large | Notification Indicator   | padding.left   | space.2xs         |
-| Size     | large | Notification Indicator   | padding.right  | space.2xs         |
-| Size     | large | Notification Indicator   | padding.top    | space.2xs         |
-| Size     | large | Notification Indicator   | padding.bottom | space.2xs         |
+| Property | Value | Layer                                    | Field   | Raw     | Token                                  |
+| -------- | ----- | ---------------------------------------- | ------- | ------- | -------------------------------------- |
+| Active   | true  | Navigation Item/Indicator/Icon/Star/Icon | fill[0] | #0e53e5 | interactive.ghost.foreground.default   |
+| Active   | true  | Navigation Item/Label                    | fill[0] | #1f69ff | interactive.subtle.foreground.default  |
+| Disabled | true  | Navigation Item/Indicator/Icon/Star/Icon | fill[0] | #8d95a3 | foreground.disabled                    |
+| Disabled | true  | Navigation Item/Label                    | fill[0] | #8d95a3 | interactive.subtle.foreground.disabled |
