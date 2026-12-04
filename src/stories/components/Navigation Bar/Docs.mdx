@@ -11,58 +11,55 @@ import * as NavigationBar from "./navigation-bar.stories";
 <ArgTypes of="zeta-navigation-bar" />
 <Stories of="zeta-navigation-bar" includePrimary={false} />
 
-## Dividers and Spacers
+## Shrink Items
 
-## Divider Example
+With `shrinkItems`, each item keeps its natural width and the groups sit against the ends of the bar. This suits a bar whose number of destinations can change, because adding one does not re-space the others.
 
-To implement a divider in the navigation bar insert the below code between your nav-items:
+Without it, the item row fills the width and the items are spread evenly across it, still at their natural width. This suits a fixed set of destinations, and looks unbalanced when the count changes.
 
-`<div class="divider"></div>`
+## Spacer and Divider
+
+Use `spacer` to split the destinations into two groups pushed to opposite ends of the bar. Put the first group in the default slot and the second group in the `right` slot. Spacer is intended for use with `shrinkItems`.
+
+Add `showDivider` alongside `spacer` to draw a vertical rule between the two groups. On its own, `showDivider` does nothing, because there is no split to divide. When `showActionSlot` is also set, a second rule separates the right group from the action.
 
 ```
-<zeta-navigation-bar>
+<zeta-navigation-bar shrinkItems spacer showDivider>
     <zeta-grid-menu-item
         icon="star"
         label="Label"
         .active=${selected === 0}
     >
     </zeta-grid-menu-item>
-    <div class="divider"></div>
     <zeta-grid-menu-item
         icon="star"
         label="Label"
         .active=${selected === 1}
     >
     </zeta-grid-menu-item>
-</zeta-navigation-bar>
-```
-
-## Spacer Example
-
-To implement a spacer in the navigation bar insert the below code between your nav-items:
-
-`<div class="spacer"></div>`
-
-If you want the spacer to push all the other elements away from it pass the prop `shrinkItems` to `zeta-navigation-bar` like this:
-
-`<zeta-navigation-bar shrinkItems>`
-
-```
-<zeta-navigation-bar shrinkItems>
-    <zeta-grid-menu-item
-        icon="star"
-        label="Label"
-        .active=${selected === 0}
-    >
-    </zeta-grid-menu-item>
-    <div class="spacer"></div>
-    <zeta-grid-menu-item
-        icon="star"
-        label="Label"
-        .active=${selected === 1}
-    >
+    <zeta-grid-menu-item slot="right" icon="star" label="Label">
     </zeta-grid-menu-item>
 </zeta-navigation-bar>
 ```
+
+The `right` slot is only rendered while `spacer` is set.
+
+## Action Slot
+
+Use `showActionSlot` to reveal a slot at the end of the bar for a call to action that is not a destination. Place the action in the `action` slot rather than among the destinations, so it does not read as another place to go.
+
+```
+<zeta-navigation-bar showActionSlot>
+    <zeta-grid-menu-item icon="star" label="Label" .active=${true}>
+    </zeta-grid-menu-item>
+    <zeta-button slot="action">Button</zeta-button>
+</zeta-navigation-bar>
+```
+
+The `action` slot is only rendered while `showActionSlot` is set.
+
+## Legacy markup
+
+Earlier versions placed `<div class="divider"></div>` and `<div class="spacer"></div>` directly between items. This still works, but prefer the `spacer` and `showDivider` attributes for new code.
 
 ---
