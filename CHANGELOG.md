@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.8](https://github.com/ZebraDevs/zeta-web/compare/zeta-web-v1.5.7...zeta-web-v1.5.8) (2026-12-09)
+
+
+### ⛓️ Dependencies
+
+* update ([#348](https://github.com/ZebraDevs/zeta-web/issues/348)) ([eadedcc](https://github.com/ZebraDevs/zeta-web/commit/eadedccbdd89e24bd32585bfdd9957ff5594e6fa))
+
 ## [1.5.7](https://github.com/ZebraDevs/zeta-web/compare/zeta-web-v1.5.6...zeta-web-v1.5.7) (2026-12-09)
 
 
