@@ -14,6 +14,9 @@
 <trans-unit id="s08b05407b5565ca4">
   <source>or</source>
 </trans-unit>
+<trans-unit id="s022cb7e667bacbae">
+  <source>Select Files</source>
+</trans-unit>
 </body>
 </file>
 </xliff>
