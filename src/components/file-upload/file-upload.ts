@@ -15,6 +15,7 @@ import "../button/button.js";
 @customElement("zeta-file-upload")
 export class ZetaFileUpload extends Contourable(LitElement) {
   private defaultHeadline = msg("Drop files here to upload");
+  private defaultButtonText = msg("Select Files");
   private errorMsg: string = "";
 
   /** The headline text. */
@@ -22,6 +23,9 @@ export class ZetaFileUpload extends Contourable(LitElement) {
 
   /** The caption text. */
   @property({ type: String, reflect: true }) caption?: string;
+
+  /** The button text. */
+  @property({ type: String }) buttonText: string = this.defaultButtonText;
 
   /**
    * A comma separated list of accepted file formats.
@@ -136,7 +140,7 @@ export class ZetaFileUpload extends Contourable(LitElement) {
         <div class="main-content">
           <h1>${this.headline}</h1>
           <h2>${msg("or")}</h2>
-          <zeta-button shape=${this.rounded ? "rounded" : "sharp"} @click=${this.openFileInput}>Select Files</zeta-button>
+          <zeta-button shape=${this.rounded ? "rounded" : "sharp"} @click=${this.openFileInput}>${this.buttonText}</zeta-button>
         </div>
         ${this.errorMsg || this.caption ? html`<h2 class="caption">${this.errorMsg || this.caption}</h2>` : nothing}
         <input type="file" id=${this.id} name=${ifDefined(this.name)} accept=${ifDefined(this.accept)} .multiple=${this.multiple} />

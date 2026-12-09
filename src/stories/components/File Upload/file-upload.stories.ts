@@ -7,6 +7,7 @@ const meta: Meta<ZetaFileUpload> = {
   args: {
     rounded: true,
     headline: "Drop files here to upload",
+    buttonText: "Select Files",
     caption: "Supports: JPG, JPEG2000, PNG. Max file size 100mb",
     multiple: true,
     accept: "",
