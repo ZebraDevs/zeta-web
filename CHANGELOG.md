@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.8](https://github.com/ZebraDevs/zeta-web/compare/zeta-web-v1.5.7...zeta-web-v1.5.8) (2026-12-17)
+
+
+### ⛓️ Dependencies
+
+* update ([#348](https://github.com/ZebraDevs/zeta-web/issues/348)) ([eadedcc](https://github.com/ZebraDevs/zeta-web/commit/eadedccbdd89e24bd32585bfdd9957ff5594e6fa))
+
+
+### 👷 Continuous Integration
+
+* bump actions/setup-node from 7.1.0 to 7.2.0 in the actions group ([#350](https://github.com/ZebraDevs/zeta-web/issues/350)) ([cad474b](https://github.com/ZebraDevs/zeta-web/commit/cad474b434b7155d4ab7db40d2d09eb44a7f6db4))
+* bump the actions group with 3 updates ([#351](https://github.com/ZebraDevs/zeta-web/issues/351)) ([19adc35](https://github.com/ZebraDevs/zeta-web/commit/19adc35fd6011ef476819c3ae3a990d01efbf525))
+
 ## [1.5.7](https://github.com/ZebraDevs/zeta-web/compare/zeta-web-v1.5.6...zeta-web-v1.5.7) (2026-12-09)
 
 
